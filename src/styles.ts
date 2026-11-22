@@ -1,4 +1,6 @@
 import { css } from "lit";
+import { paletteStyles } from "ha-dashboard-kit/palette";
+import { typographyStyles } from "ha-dashboard-kit/typography";
 
 /*
  * Look of the card (CURRENT_SPEC.md, Vzhled podle Apple HIG): the card draws its own surfaces,
@@ -6,91 +8,63 @@ import { css } from "lit";
  * default, `:host([data-light])` is the light set. The colours of the sources and the accent come
  * from the card configuration (set as --ed-sun … on the root element in the component).
  */
-export const styles = css`
+export const styles = [
+  typographyStyles,
+  paletteStyles("ed"),
+  css`
   :host {
     display: block;
-    --ed-card: #1c1c1e;
-    --ed-tile: #2c2c2e;
+    /* The shared surfaces, texts and colours of the controls are the kit's (paletteStyles, CURRENT_SPEC.md kitu, Barvy). */
+    --ed-card: var(--hdk-card);
+    --ed-tile: var(--hdk-el);
     --ed-tint-base: #000000;
-    --ed-track: #2c2c2e;
+    --ed-track: var(--hdk-track);
     --ed-track-page: #2c2c2e;
-    --ed-text: #ffffff;
-    --ed-secondary: #98989f;
+    --ed-text: var(--hdk-text);
+    --ed-secondary: var(--hdk-secondary);
     --ed-off: #8e8e93;
     /* No data ("––"): DASHBOARD_UX_SYSTEM.md, Text. */
-    --ed-nodata: #8e8e93;
-    --ed-sep: rgb(84 84 88 / 65%);
-    --ed-bar: rgb(255 255 255 / 14%);
-    --ed-tick: rgb(255 255 255 / 28%);
-    --ed-switch-off: rgb(120 120 128 / 36%);
-    /* Selected segment: grey #636366 with white text in the dark, white with black in the light (uživatel 16. 11. 2026: „Q289 dark V4, light V0“). */
-    --ed-seg-thumb: #636366;
-    --ed-seg-text: #ebebf5;
-    --ed-seg-selected: #ffffff;
+    --ed-nodata: var(--hdk-nodata);
+    --ed-sep: var(--hdk-sep);
+    --ed-bar: var(--hdk-bar);
+    --ed-tick: var(--hdk-tick);
+    --ed-switch-off: var(--hdk-switch-off);
+    /* Selected segment: grey #636366 with white text in the dark, white with black in the light (uživatel 16. 11. 2026: „Q289 dark V4, light V0“): the kit's. */
+    --ed-seg-thumb: var(--hdk-seg-thumb);
+    --ed-seg-text: var(--hdk-seg-text);
+    --ed-seg-selected: var(--hdk-seg-selected);
     --ed-btn: rgb(118 118 128 / 24%);
     --ed-badge: rgb(255 255 255 / 8%);
     --ed-fill-idle: rgb(255 255 255 / 17%);
     --ed-gauge-track: rgb(255 255 255 / 14%);
-    --ed-track-compact: #3a3a3c;
+    --ed-track-compact: var(--hdk-track-compact);
     --ed-pop: #3a3a3c;
     --ed-pop-sec: #c7c7cc;
     --ed-pop-line: rgb(255 255 255 / 14%);
-    --ed-pop-shadow: rgb(0 0 0 / 55%);
-    --ed-bubble: #3a3a3c;
-    --ed-bubble-text: #ffffff;
+    --ed-pop-shadow: var(--hdk-pop-shadow);
+    --ed-bubble: var(--hdk-bubble);
+    --ed-bubble-text: var(--hdk-bubble-text);
     color: var(--ed-text);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, Roboto, "Helvetica Neue", sans-serif;
-    font-feature-settings: "tnum" 1;
-    -webkit-font-smoothing: antialiased;
   }
 
   :host([data-light]) {
-    --ed-card: #ffffff;
-    --ed-tile: #f2f2f7;
     --ed-tint-base: #ffffff;
-    --ed-track: #f2f2f7;
     /* The track of a control that stands on the page itself (the detail), not on a white card: it would vanish on #f2f2f7. */
     --ed-track-page: #e3e3e8;
-    --ed-text: #000000;
-    --ed-secondary: #5f5f66;
-    --ed-off: #8e8e93;
-    --ed-nodata: #6e6e73;
-    --ed-sep: rgb(60 60 67 / 29%);
-    --ed-bar: rgb(60 60 67 / 18%);
-    --ed-tick: rgb(60 60 67 / 30%);
-    --ed-switch-off: rgb(120 120 128 / 32%);
-    --ed-seg-thumb: #ffffff;
-    --ed-seg-selected: #000000;
-    --ed-seg-text: #000000;
     --ed-badge: rgb(60 60 67 / 8%);
     --ed-fill-idle: rgb(60 60 67 / 16%);
     --ed-gauge-track: rgb(60 60 67 / 16%);
-    --ed-track-compact: #e5e5ea;
     --ed-pop: #ffffff;
     --ed-pop-sec: #5f5f66;
     --ed-pop-line: rgb(60 60 67 / 18%);
-    --ed-pop-shadow: rgb(0 0 0 / 22%);
-    --ed-bubble: #1c1c1e;
-    --ed-bubble-text: #ffffff;
   }
 
   .page {
     display: grid;
     gap: 12px;
     min-width: 0;
-    /* Colours of the controls of the kit (ha-dashboard-kit, Ovládací prvky), mapped to this card's. */
+    /* The accent of the controls of the kit is the card's (configuration). */
     --hdk-accent: var(--ed-accent);
-    --hdk-switch-off: var(--ed-switch-off);
-    --hdk-track: var(--ed-track);
-    --hdk-track-compact: var(--ed-track-compact);
-    --hdk-bar: var(--ed-bar);
-    --hdk-tick: var(--ed-tick);
-    --hdk-secondary: var(--ed-secondary);
-    --hdk-seg-thumb: var(--ed-seg-thumb);
-    --hdk-seg-text: var(--ed-seg-text);
-    --hdk-seg-selected: var(--ed-seg-selected);
-    --hdk-bubble: var(--ed-bubble);
-    --hdk-bubble-text: var(--ed-bubble-text);
   }
 
   h1,
@@ -2184,48 +2158,6 @@ export const styles = css`
     font-size: 13px;
   }
 
-  /* The small (i) that opens a bubble over the card: a hint never takes room in a panel. */
-  .sun-hint {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    margin: -13px -13px -13px 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
-  }
-
-  .sun-hint svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: var(--ed-secondary);
-    stroke-width: 1.8;
-    stroke-linecap: round;
-  }
-
-  .sun-hint circle:last-child {
-    fill: var(--ed-secondary);
-    stroke: none;
-  }
-
-  .sun-note {
-    position: absolute;
-    z-index: 5;
-    inset: 48px 12px auto;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: var(--ed-bubble);
-    box-shadow: 0 8px 24px var(--ed-pop-shadow);
-    color: var(--ed-bubble-text);
-    font-size: 13px;
-    line-height: 19px;
-    cursor: pointer;
-  }
-
   /* The ring is the shared one of the kit; the card gives it its colours. */
   ed-ring {
     --hdk-ring-track: var(--sun-track, var(--ed-tile));
@@ -2573,4 +2505,5 @@ export const styles = css`
     font-weight: 700;
     white-space: nowrap;
   }
-`;
+`,
+];

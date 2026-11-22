@@ -2515,11 +2515,11 @@ test.describe("baterie (CURRENT_SPEC.md, Baterie)", () => {
       await expect(detail.locator(".sun-legend").last()).toContainText("Baterie5,20");
       // Nápověda jen po klepnutí, druhé klepnutí ji zavře, nic neposune.
       const before = await detail.evaluate((el) => el.getBoundingClientRect().height);
-      await detail.locator(".sun-hint").first().click();
-      await expect(detail.locator(".sun-note")).toContainText("Křivka „možné“");
+      await detail.locator("ed-info button").first().click();
+      await expect(detail.locator("ed-info .note")).toContainText("Křivka „možné“");
       expect(await detail.evaluate((el) => el.getBoundingClientRect().height)).toBe(before);
-      await detail.locator(".sun-hint").first().click();
-      await expect(detail.locator(".sun-note")).toHaveCount(0);
+      await detail.locator("ed-info button").first().click();
+      await expect(detail.locator("ed-info .note")).toHaveCount(0);
       await page.getByRole("button", { name: "‹ Zpět" }).click();
       await expect(page.locator(".sun-detail")).toHaveCount(0);
       await openSun(page);
@@ -2633,9 +2633,9 @@ test.describe("baterie (CURRENT_SPEC.md, Baterie)", () => {
         await page.locator(".sun-pop .bat-open").click();
         for (const index of [0, 1, 2]) {
           await page.locator("ed-segmented").first().getByRole("radio").nth(index).click();
-          await page.locator(".sun-hint").first().click();
+          await page.locator("ed-info button").first().click();
           await settle(page);
-          const text = await page.locator(".sun-detail").evaluate((el) => el.textContent ?? "");
+          const text = await page.locator(".sun-detail").evaluate((el) => `${el.textContent ?? ""} ${[...el.querySelectorAll("ed-info")].map((info) => info.getAttribute("text") ?? "").join(" ")}`);
           expect(text, `${lang} ${index}`).not.toMatch(/[áčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]/);
         }
       }
@@ -2648,14 +2648,15 @@ test.describe("baterie (CURRENT_SPEC.md, Baterie)", () => {
           await openSun(page, "day&forecast=1", width, theme);
           for (const name of ["Dnes", "Historie", "Výhled"]) {
             await tab(page, name).click();
-            await page.locator(".sun-hint").first().click();
+            await page.locator("ed-info button").first().click();
             await settle(page);
             const at = `${theme} ${width} ${name}`;
             const layout = await page.evaluate((tag) => {
               const root = document.querySelector(tag)!.shadowRoot!;
               const page = root.querySelector(".page")!.getBoundingClientRect();
               const over = [...root.querySelectorAll<HTMLElement>(".sun-detail *")].filter((el) => !el.closest("svg") && el.getBoundingClientRect().width > 0 && (el.getBoundingClientRect().right > page.right + 0.5 || el.getBoundingClientRect().left < page.left - 0.5)).length;
-              const targets = [...root.querySelectorAll<HTMLElement>(".bat-link, .sun-hint")].map((el) => el.getBoundingClientRect().height);
+              const infos = [...root.querySelectorAll("ed-info")].map((info) => info.shadowRoot!.querySelector("button")!);
+              const targets = [...root.querySelectorAll<HTMLElement>(".bat-link"), ...infos].map((el) => el.getBoundingClientRect().height);
               return { scrollWidth: document.documentElement.scrollWidth, over, targets };
             }, CARD);
             expect(layout.scrollWidth, at).toBeLessThanOrEqual(width);

@@ -15,9 +15,9 @@ export const withControls = <T extends Constructor<CardBase>>(Base: T) =>
       return this._optimistic[id] ?? readText(this.hass, id);
     }
 
-    /** A change on its way (spec kitu, Odezva): chosen here, not yet reported by Home Assistant. The control pulses. */
+    /** A change on its way (spec kitu, Odezva; ha-dashboard-kit/pending): chosen here, not yet reported by Home Assistant. The control pulses. */
     isPending(id: string | undefined): boolean {
-      return id !== undefined && this._optimistic[id] !== undefined;
+      return id !== undefined && this.pending.has(id);
     }
 
     toggle(panel: Panel): void {
@@ -39,19 +39,15 @@ export const withControls = <T extends Constructor<CardBase>>(Base: T) =>
 
     choose(id: string, value: string): void {
       this._optimistic = { ...this._optimistic, [id]: value };
-      window.clearTimeout(this._timers.get(id));
-      // If Home Assistant never reports it, fall back to the real state after the configured time.
-      this._timers.set(id, window.setTimeout(() => {
-        const next = { ...this._optimistic };
-        delete next[id];
-        this._optimistic = next;
-      }, (this._config?.num.ui.revert_after ?? 6) * 1000));
+      // Until Home Assistant reports it; when nothing changes for the configured time, the real state again.
+      this.pending.start(id, this.hass, { entities: [id], done: (hass) => hass.states[id]?.state === value, stallMs: (this._config?.num.ui.revert_after ?? 6) * 1000 });
     }
 
     /** Calls a service on an entity that is reported; never on a missing or unavailable one (CURRENT_SPEC.md, Pojistky). */
     async call(domain: string, service: string, data: Record<string, unknown>, id: string, what: string): Promise<boolean> {
       if (!this.hass || readText(this.hass, id) === undefined) {
         this._feedback = this.t.feedback.noData(what);
+        this.pending.stop(id);
         return false;
       }
       try {
@@ -59,6 +55,8 @@ export const withControls = <T extends Constructor<CardBase>>(Base: T) =>
         return true;
       } catch {
         this._feedback = this.t.feedback.rejected(what);
+        // A refused call ends the pulse at once (spec kitu, Odezva): the real state again.
+        this.pending.stop(id);
         return false;
       }
     }

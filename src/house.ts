@@ -8,13 +8,15 @@ import type { Chart } from "./battery";
 import type { GroupConfig, Settings } from "./types";
 import { allTexts } from "ha-dashboard-kit/config";
 import type { LocalizedText } from "ha-dashboard-kit/config";
-import { DAY, HOUR, RANGES, W, bin, fetchStatistics, formatDuration, hasValues, niceCeil } from "./battery-data";
+import { DAY, HOUR, RANGES, W, bin, fetchStatistics, hasValues, niceCeil } from "./battery-data";
 import type { Period, Range, StatRow, Stats } from "./battery-data";
 import { GUTTER, timeTicks } from "./chart-grid";
 import { formatClock, formatDayName, formatKwh, formatNumber, formatPower, powerUnit, readEnergy, readNumber, readText } from "./utils";
 import type { PowerUnit } from "./utils";
 import { NO_DATA } from "./view";
 import type { Alert, BatEntry, Constructor, Tile } from "./view";
+import { fetchHistory } from "ha-dashboard-kit/history";
+import { formatDuration } from "ha-dashboard-kit/i18n";
 import { joined, joinedText } from "ha-dashboard-kit/joined";
 
 /** How long a loaded history is used before it is fetched again (ms). */
@@ -502,27 +504,15 @@ export const withHouse = <T extends Constructor<Sunned>>(Base: T) =>
       const ids = [...this.appliances(s).map((a) => a.running), ...s.groups.flatMap((g) => g.appliances.map((m) => m.running))].filter((id, at, list): id is string => !!id && list.indexOf(id) === at);
       if (!ids.length) return;
       try {
-        const result = await hass.callWS<Record<string, Array<{ s?: string; state?: string; lu?: number; last_updated?: number | string }>> | null>({
-          type: "history/history_during_period",
-          start_time: new Date(at - CYCLE_DAYS * DAY).toISOString(),
-          end_time: new Date(at).toISOString(),
-          entity_ids: ids,
-          minimal_response: true,
-          no_attributes: true,
-          significant_changes_only: false,
-        });
+        const history = await fetchHistory(hass, ids, at - CYCLE_DAYS * DAY, at);
         const byId: Record<string, { starts: number[]; ends: number[] }> = {};
-        for (const [id, list] of Object.entries(result ?? {})) {
+        for (const [id, points] of Object.entries(history)) {
           const starts: number[] = [];
           const ends: number[] = [];
           let known: string | undefined;
           let gap: number | undefined;
-          for (const item of list) {
-            const state = item.s ?? item.state;
-            const raw = item.lu ?? item.last_updated;
-            const time = typeof raw === "number" ? raw * 1000 : raw ? Date.parse(raw) : NaN;
-            if (!Number.isFinite(time)) continue;
-            if (state === undefined || state === "unavailable" || state === "unknown") {
+          for (const { state, time } of points) {
+            if (state === "unavailable" || state === "unknown") {
               if (known !== undefined && gap === undefined) gap = time;
               continue;
             }

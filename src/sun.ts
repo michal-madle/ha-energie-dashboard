@@ -180,14 +180,12 @@ export const withSun = <T extends Constructor<Batteried>>(Base: T) =>
     openSunDetail(): void {
       this._sunDetail = true;
       this._sunTab = "today";
-      this._sunHint = undefined;
       this._batScrub = {};
     }
 
     /** "Zpět" and "Hotovo" both return to the card; the popup the detail was opened from is closed too. */
     closeSunDetail(): void {
       this._sunDetail = false;
-      this._sunHint = undefined;
       this._pop = undefined;
       this.updateComplete.then(() => this.scrollIntoView({ block: "nearest" }));
     }
@@ -307,12 +305,9 @@ export const withSun = <T extends Constructor<Batteried>>(Base: T) =>
 
     // ----------------------------------------------------------------- shared pieces
 
-    /** The small ⓘ and the bubble it opens over the card (a second tap closes it); the hint never takes room in a panel. */
-    hint(key: string, text: string): TemplateResult {
-      const open = this._sunHint === key;
-      return html`<button type="button" class="sun-hint" aria-label=${this.t.sun.info} aria-expanded=${open ? "true" : "false"} @click=${() => { this._sunHint = open ? undefined : key; }}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"></circle><path d="M12 11v5.2"></path><circle cx="12" cy="7.6" r="0.7"></circle></svg>
-        </button>${open ? html`<div class="sun-note" role="note" @click=${() => { this._sunHint = undefined; }}>${text}</div>` : nothing}`;
+    /** The small ⓘ and the bubble it opens over the card: the shared ⓘ of the kit (`<ed-info>`); a hint never takes room in a panel. */
+    hint(text: string): TemplateResult {
+      return html`<ed-info label=${this.t.sun.info} text=${text}></ed-info>`;
     }
 
     /** A ring with the number centred in it and the unit under the number: the shared ring of the kit (`<ed-ring>`). */
@@ -398,7 +393,7 @@ export const withSun = <T extends Constructor<Batteried>>(Base: T) =>
           <h2>${t.sun.title}</h2>
           <button type="button" class="bat-link end" @click=${() => this.closeSunDetail()}>${t.sun.done}</button>
         </div>
-        <ed-segmented .options=${tabs} .value=${this._sunTab} label=${t.sun.tabsLabel} @hdk-select=${(event: CustomEvent<{ value: string }>) => { this._sunTab = event.detail.value as SunTab; this._sunHint = undefined; this._batScrub = {}; }}></ed-segmented>
+        <ed-segmented .options=${tabs} .value=${this._sunTab} label=${t.sun.tabsLabel} @hdk-select=${(event: CustomEvent<{ value: string }>) => { this._sunTab = event.detail.value as SunTab; this._batScrub = {}; }}></ed-segmented>
         ${this._sunTab === "today" ? this.renderSunToday(s, model, v) : this._sunTab === "hist" ? this.renderSunHistory(s, v) : this.renderSunOutlook(s, v)}
       </section>`;
     }
@@ -508,7 +503,7 @@ export const withSun = <T extends Constructor<Batteried>>(Base: T) =>
           ${isOn(model.sun, s.num.flows.idle_threshold) ? this.renderSunFlow(model, s, true) : nothing}
         </div>
         <div class="bat-card rel">
-          <div class="bat-card-bar"><span class="sun-title">${t.sun.chartTitle}</span><span class="sun-unit">${t.sun.chartUnit}${this.hint("chart", t.sun.hints.chart)}</span></div>
+          <div class="bat-card-bar"><span class="sun-title">${t.sun.chartTitle}</span><span class="sun-unit">${t.sun.chartUnit}${this.hint(t.sun.hints.chart)}</span></div>
           ${this.renderChartOrEmpty("sun:five", 170, chart)}
         </div>
         <div class="bat-kpis">
@@ -519,7 +514,7 @@ export const withSun = <T extends Constructor<Batteried>>(Base: T) =>
         </div>
         ${where
           ? html`<div class="bat-card rel">
-              <div class="bat-card-bar"><span class="bat-cap">${t.sun.whereTitle}</span>${this.hint("where", t.sun.hints.where)}</div>
+              <div class="bat-card-bar"><span class="bat-cap">${t.sun.whereTitle}</span>${this.hint(t.sun.hints.where)}</div>
               <div class="mix-bar sun-bar large" aria-hidden="true">${where.map((part) => html`<div style="flex:${part.kwh.toFixed(3)} 1 0;background:var(${TILE_VAR[part.key]})"></div>`)}</div>
               <div class="sun-legend" role="group" aria-label=${t.sun.whereTitle}>${where.map((part) => html`<span><span class="name"><i style="background:var(${TILE_VAR[part.key]})"></i>${t.tile[part.key]}</span><b>${formatKwh(part.kwh)}</b></span>`)}</div>
               <span class="bat-sub">${total > 0 ? t.sun.whereUnit : NO_DATA}</span>
@@ -695,7 +690,7 @@ export const withSun = <T extends Constructor<Batteried>>(Base: T) =>
       const bw = 14;
       const step = width / pairs.length;
       return html`<div class="bat-card rel">
-        <div class="bat-card-bar"><span class="bat-cap">${t.hist.accuracyTitle}</span>${this.hint("acc", t.hints.acc)}</div>
+        <div class="bat-card-bar"><span class="bat-cap">${t.hist.accuracyTitle}</span>${this.hint(t.hints.acc)}</div>
         <div class="sun-acc"><b>±${formatPercent(Math.round(v.deviation * 100))}</b><span class="bat-sub">${t.hist.accuracyAverage(v.pairs.length)}</span></div>
         <svg viewBox="0 0 ${width + GUTTER} 80" class="sun-pairs" role="img" aria-label=${t.hist.accuracyLabel}>
           ${Array.from({ length: pairs.length + 1 }, (_, i) => svg`<line x1=${round1(i * step)} y1="0" x2=${round1(i * step)} y2=${base} class="grid"></line>`)}
@@ -758,14 +753,14 @@ export const withSun = <T extends Constructor<Batteried>>(Base: T) =>
               <span class="bat-cap">${o.heroTitle}</span>
               <span class="sun-est"><span class="approx">≈</span> ${est ? `${formatKwh(est.value)} kWh` : NO_DATA}</span>
               <span class="bat-sub">${est ? o.between(formatKwh(est.low), formatKwh(est.high)) : ""}</span>
-              ${est ? html`<span class="sun-conf"><span class="level" aria-hidden="true">${[1, 2, 3].map((k) => html`<i class=${k <= level ? "on" : ""}></i>`)}</span><b>${o.certainty[est.certainty]}</b>${this.hint("conf", t.hints.conf)}</span>` : nothing}
+              ${est ? html`<span class="sun-conf"><span class="level" aria-hidden="true">${[1, 2, 3].map((k) => html`<i class=${k <= level ? "on" : ""}></i>`)}</span><b>${o.certainty[est.certainty]}</b>${this.hint(t.hints.conf)}</span>` : nothing}
             </div>
             ${percent === undefined ? nothing : this.ring(percent / 100, 76, 8, String(percent), "", t.ringLabel(formatPercent(percent)))}
           </div>
         </div>
         ${rows.length > 1
           ? html`<div class="bat-card rel">
-              <div class="bat-card-bar"><span class="bat-cap">${o.fiveTitle}</span>${this.hint("five", t.hints.five(strongText))}</div>
+              <div class="bat-card-bar"><span class="bat-cap">${o.fiveTitle}</span>${this.hint(t.hints.five(strongText))}</div>
               <div class="sun-five">
                 <div class="sun-five-head"><span class="day"></span><span class="strip">${hoursRange.map((h) => html`<span>${h % 3 === 0 ? h : ""}</span>`)}</span><span class="end">kWh</span></div>
                 ${rows.map((row) => {
@@ -786,7 +781,7 @@ export const withSun = <T extends Constructor<Batteried>>(Base: T) =>
           : nothing}
         ${evening
           ? html`<div class="bat-card rel">
-              <div class="bat-card-bar"><span class="bat-cap">${o.eveningTitle}</span>${this.hint("eve", t.hints.eve)}</div>
+              <div class="bat-card-bar"><span class="bat-cap">${o.eveningTitle}</span>${this.hint(t.hints.eve)}</div>
               <div class="bat-list">${evening.map((row) => html`<div class="bat-line sun-line"><span><i style="background:var(${row.color})"></i>${row.label}</span><b>${joinedText(row.value)}</b></div>`)}
               </div>
             </div>`

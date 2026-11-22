@@ -15,6 +15,8 @@ import { LitElement } from "lit";
 import { property, state } from "lit/decorators.js";
 import { HEATING_KEY, NO_DATA, SOURCE_VAR, attribute } from "./view";
 import { fitJoined, joined } from "ha-dashboard-kit/joined";
+import { Appearance } from "ha-dashboard-kit/palette";
+import { Pending } from "ha-dashboard-kit/pending";
 import type { BatEntry, BatRow, BatTab, Panel, SunTab, TileKey } from "./view";
 import type { Range } from "./battery-data";
 
@@ -22,8 +24,12 @@ export class CardBase extends LitElement {
   @state() _config?: Settings;
   @property({ attribute: false }) hass?: HomeAssistant;
   @state() _width = 329;
-  /** A chosen value shown at once until Home Assistant reports it (entity → value). */
+  /** A chosen value shown at once until Home Assistant reports it (entity → value); its control pulses meanwhile. */
   @state() _optimistic: Record<string, string> = {};
+  /** The command behind a chosen value (ha-dashboard-kit/pending): it ends when Home Assistant reports the value, the call fails, or nothing changes for `ui.revert_after`. */
+  readonly pending = new Pending(() => this.dropEnded());
+  /** Dark or light like Home Assistant (ha-dashboard-kit/palette). */
+  readonly appearance = new Appearance(this, () => this.appearance.apply(this.hass));
   @state() _feedback = "";
   @state() _open: Partial<Record<Panel, boolean>> = {};
   /** The tile whose popup is open, and the big popup of the heading. */
@@ -54,7 +60,6 @@ export class CardBase extends LitElement {
   @state() _sunTab: SunTab = "today";
   @state() _sunRange?: "7d" | "30d";
   @state() _sunMode: "total" | "parts" = "total";
-  @state() _sunHint?: string;
   /** The daily forecast of the weather entity (condition by day), asked for when the outlook is open. */
   @state() _sunWeather?: { at: number; days: Array<{ day: number; condition?: string }> };
   /** The house detail (a page of its own inside the card), its history range, the open appliance, the loaded history by view, and the cycles of the helpers. */
@@ -99,6 +104,7 @@ export class CardBase extends LitElement {
 
   connectedCallback(): void {
     super.connectedCallback();
+    this.appearance.connect();
     try {
       this._lastHeating = Math.max(this._lastHeating, Number(localStorage.getItem(HEATING_KEY)) || 0);
     } catch {
@@ -112,6 +118,8 @@ export class CardBase extends LitElement {
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
+    this.appearance.disconnect();
+    this.pending.clear();
     this._observer?.disconnect();
     this._observer = undefined;
     this._timers.forEach((timer) => window.clearTimeout(timer));
@@ -140,8 +148,8 @@ export class CardBase extends LitElement {
     this._i18n = getI18n(cardLanguage(this._config?.language ?? "auto", this.hass), this.hass);
     useFormat(this._i18n, this._config?.powerDecimals);
     if (this.lang !== this._i18n.language) this.lang = this._i18n.language;
-    // Only the dark / light mode of Home Assistant is followed; the surfaces are the card's own.
-    this.toggleAttribute("data-light", this.hass?.themes?.darkMode === false);
+    // Only the dark / light mode of Home Assistant is followed; the surfaces are the kit's.
+    this.appearance.apply(this.hass);
     const s = this._config;
     if (s && isOn(readNumber(this.hass, s.entities.boiler.power), s.num.flows.idle_threshold)) {
       this._lastHeating = Date.now();
@@ -154,6 +162,17 @@ export class CardBase extends LitElement {
         }
       }
     }
+  }
+
+  /** The chosen values whose command has ended fall back to the state of Home Assistant. */
+  dropEnded(): void {
+    const ended = Object.keys(this._optimistic).filter((id) => !this.pending.has(id));
+    if (ended.length) {
+      const next = { ...this._optimistic };
+      ended.forEach((id) => delete next[id]);
+      this._optimistic = next;
+    }
+    this.requestUpdate();
   }
 
   /** Overridden by the battery part: loads the history of what is open, and moves the focus to the detail. */
@@ -173,15 +192,8 @@ export class CardBase extends LitElement {
       this._observer.observe(flow);
     }
     this.fitJoined();
-    if (changed.has("hass")) {
-      // Drop a chosen value as soon as Home Assistant reports it.
-      const settled = Object.entries(this._optimistic).filter(([id, value]) => this.hass?.states?.[id]?.state === value);
-      if (settled.length) {
-        const next = { ...this._optimistic };
-        settled.forEach(([id]) => delete next[id]);
-        this._optimistic = next;
-      }
-    }
+    // A chosen value ends as soon as Home Assistant reports it (or nothing changes for a while).
+    if (changed.has("hass")) this.pending.check(this.hass);
     if (changed.has("hass") && this._tankTemp && attribute(entityState(this.hass, this._tankTemp.id), "temperature") === this._tankTemp.value) {
       this._tankTemp = undefined;
     }

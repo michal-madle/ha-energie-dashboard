@@ -9,10 +9,11 @@ import type { PowerUnit } from "./utils";
 import { CardBase } from "./base";
 import { BATTERY_RANGE_KEY, NO_DATA, clamp, mix } from "./view";
 import type { BatEntry, BatRow, BatTab, Constructor, Tile } from "./view";
-import { DAY, HOUR, RANGES, RANGE_DAYS, W, areaPath, bandPath, bin, domain, fetchStatistics, formatDuration, hasValues, linePath, minutesLeft, niceCeil, round1 } from "./battery-data";
+import { DAY, HOUR, RANGES, RANGE_DAYS, W, areaPath, bandPath, bin, domain, fetchStatistics, hasValues, linePath, minutesLeft, niceCeil, round1 } from "./battery-data";
 import type { Period, Range, StatType, Stats } from "./battery-data";
 import { GUTTER, fillGrid, niceStep, tickPitch, timeTicks } from "./chart-grid";
 import type { TimeAxis } from "./chart-grid";
+import { formatDuration } from "ha-dashboard-kit/i18n";
 import { joined, joinedText } from "ha-dashboard-kit/joined";
 
 /** How long a loaded history is used before it is fetched again (ms). */

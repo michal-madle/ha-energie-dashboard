@@ -179,9 +179,3 @@ export function minutesLeft(percentLeft: number, capacityKwh: number, watts: num
   return minutes >= 5 && minutes < 48 * 60 ? minutes : undefined;
 }
 
-/** "7 h 30 min", "45 min", "3 h" (the same in all three languages). */
-export function formatDuration(minutes: number): string {
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  return h === 0 ? `${m} min` : m === 0 ? `${h} h` : `${h} h ${m} min`;
-}

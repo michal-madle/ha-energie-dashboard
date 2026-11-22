@@ -7,6 +7,7 @@ import type { Settings } from "./types";
 import { ago, entityState, formatClock, formatDayShort, formatNumber, formatPercent, formatPower, powerUnit, readNumber, readText } from "./utils";
 import type { PowerUnit } from "./utils";
 import { HoldOrDoubleTap } from "ha-dashboard-kit/gesture";
+import { fetchHistory } from "ha-dashboard-kit/history";
 import { ICON } from "./icons";
 import type { Controlled } from "./controls";
 import { NO_DATA, SOURCE_VAR, attribute, clamp, meterPosition, mix, percentages, segments } from "./view";
@@ -409,25 +410,12 @@ export const withCar = <T extends Constructor<Controlled>>(Base: T) =>
       const midnight = new Date(this._now);
       midnight.setHours(0, 0, 0, 0);
       try {
-        const result = await hass.callWS<Record<string, Array<{ s?: string; state?: string; lu?: number; last_updated?: number | string }>> | null>({
-          type: "history/history_during_period",
-          // From an hour before midnight, so the state at midnight is known (a Boost that ran over midnight).
-          start_time: new Date(midnight.getTime() - 3600000).toISOString(),
-          end_time: new Date().toISOString(),
-          entity_ids: wanted,
-          minimal_response: true,
-          no_attributes: true,
-          significant_changes_only: false,
-        });
+        // From an hour before midnight, so the state at midnight is known (a Boost that ran over midnight).
+        const history = await fetchHistory(hass, wanted, midnight.getTime() - 3600000, Date.now());
         const series: Series = {};
         for (const [key, id] of Object.entries(ids) as Array<[keyof Series, string | undefined]>) {
           if (!id) continue;
-          series[key] = (result?.[id] ?? []).flatMap((item): Point[] => {
-            const raw = item.lu ?? item.last_updated;
-            const at = typeof raw === "number" ? raw * 1000 : raw ? Date.parse(raw) : NaN;
-            const state = item.s ?? item.state;
-            return Number.isFinite(at) && state !== undefined ? [{ at, state }] : [];
-          });
+          series[key] = (history[id] ?? []).map((point): Point => ({ at: point.time, state: point.state }));
         }
         this._carTimeline = { status: "ready", rows: timeline(series, midnight.getTime(), this.t, (value) => formatPercent(value), (ms) => formatClock(ms)) };
       } catch {
