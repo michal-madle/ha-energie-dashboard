@@ -114,6 +114,7 @@ export const en: Texts = {
       ceka_baterie: "waiting for a charged house battery",
       ceka_voda: "waiting for hot water",
       ceka_slunce: "waiting for the sun",
+      ceka_rezervu: "waiting for the house battery to reach its reserve",
       start: "the house is starting the charge",
       nabiji: "the house is starting the charge",
       start_stin: "the house would start now, only a trial so far",

@@ -2412,6 +2412,7 @@ const Kn = {
       ceka_baterie: "čeká na nabitou baterii domu",
       ceka_voda: "čeká na dohřátou vodu",
       ceka_slunce: "čeká na slunce",
+      ceka_rezervu: "čeká na rezervu baterie domu",
       start: "dům zapíná nabíjení",
       nabiji: "dům zapíná nabíjení",
       start_stin: "dům by teď zapnul, zatím jen zkouška",
@@ -2929,6 +2930,7 @@ const Kn = {
       ceka_baterie: "waiting for a charged house battery",
       ceka_voda: "waiting for hot water",
       ceka_slunce: "waiting for the sun",
+      ceka_rezervu: "waiting for the house battery to reach its reserve",
       start: "the house is starting the charge",
       nabiji: "the house is starting the charge",
       start_stin: "the house would start now, only a trial so far",
@@ -3434,6 +3436,7 @@ const Kn = {
       ceka_baterie: "väntar på laddat husbatteri",
       ceka_voda: "väntar på varmvatten",
       ceka_slunce: "väntar på solen",
+      ceka_rezervu: "väntar på att husbatteriet når reserven",
       start: "huset startar laddningen",
       nabiji: "huset startar laddningen",
       start_stin: "huset skulle starta nu, ännu bara ett test",
@@ -10148,4 +10151,4 @@ window.customCards.some((a) => a.type === "ha-energie-dashboard") || window.cust
   description: Ue(Pn()).t.cardDescription,
   preview: !1
 });
-console.info("%c ENERGIE-DASHBOARD %c 0.8.0 · 2026-11-22 08:24 UTC · po c84a9c5 ", "color:#000;background:#FFD60A;font-weight:700", "color:inherit");
+console.info("%c ENERGIE-DASHBOARD %c 0.8.0 · 2026-11-24 12:15 UTC · po f9fdc6c ", "color:#000;background:#FFD60A;font-weight:700", "color:inherit");

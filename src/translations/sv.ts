@@ -114,6 +114,7 @@ export const sv: Texts = {
       ceka_baterie: "väntar på laddat husbatteri",
       ceka_voda: "väntar på varmvatten",
       ceka_slunce: "väntar på solen",
+      ceka_rezervu: "väntar på att husbatteriet når reserven",
       start: "huset startar laddningen",
       nabiji: "huset startar laddningen",
       start_stin: "huset skulle starta nu, ännu bara ett test",

@@ -133,6 +133,7 @@ export const cs = {
       ceka_baterie: "čeká na nabitou baterii domu",
       ceka_voda: "čeká na dohřátou vodu",
       ceka_slunce: "čeká na slunce",
+      ceka_rezervu: "čeká na rezervu baterie domu",
       start: "dům zapíná nabíjení",
       nabiji: "dům zapíná nabíjení",
       start_stin: "dům by teď zapnul, zatím jen zkouška",
