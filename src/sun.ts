@@ -809,7 +809,7 @@ export const withSun = <T extends Constructor<Batteried>>(Base: T) =>
       const house = this.sunHouseCurve();
       if (soc === undefined || !house.some((value) => value !== undefined) || !v.estimate) return undefined;
       const result = simulateEvening({
-        now: v.now, soc, capacity: s.num.battery.capacity, reserve: this.batteryReserve(s), sun: v.hours, house,
+        now: v.now, soc, capacity: s.num.battery.capacity, reserve: this.batteryEmpty(s), full: s.num.battery.full, sun: v.hours, house,
         efficiency: num.efficiency / 100, eveningHour: num.evening_hour, morningHour: num.morning_hour,
         car: model.wallbox.power && carLink(readText(this.hass, model.wallbox.status)) !== "disconnected" ? { startSoc: num.car_start_soc, stopSoc: num.car_stop_soc, minSun: num.car_min_sun, watts: s.num.wallbox.power_min } : undefined,
       });

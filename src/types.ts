@@ -101,7 +101,7 @@ export type SectionName = keyof EntitySections;
 
 /** Numeric settings (limits, thresholds, scales); every one has a default (config.ts, NUMBERS). */
 export interface NumberSettings {
-  battery: { reserve: number; full: number; capacity: number; imbalance_good: number; imbalance_warn: number; imbalance_fault: number };
+  battery: { reserve: number; reserve_margin: number; full: number; capacity: number; imbalance_good: number; imbalance_warn: number; imbalance_fault: number };
   car: { image_scale: number };
   wallbox: { phases: number; power_min: number; power_max: number; power_step: number; start_min: number; start_max: number; boost_grace: number };
   boiler: { target_min: number; target_max: number; target_step: number; hold_minutes: number; hot_margin: number };

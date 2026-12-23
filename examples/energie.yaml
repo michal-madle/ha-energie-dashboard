@@ -33,7 +33,8 @@ battery:
   state_of_charge: sensor.goodwe_battery_state_of_charge  # nabití baterie (%)
   depth_of_discharge: number.goodwe_depth_of_discharge_on_grid  # hloubka vybití ze střídače (%); rezerva = 100 − hodnota (80 % → rezerva 20 %)
   reserve: 20                                           # % rezerva baterie, jen když střídač hloubku vybití nehlásí (pod ní je výplň dlaždice Baterie oranžová)
-  full: 99                                              # % od kterého je baterie plná (důvod „baterie plná“ za „Přebytek jde do sítě“; uživatel: plná od 99 %)
+  reserve_margin: 2                                     # % nad rezervou, od kterých se baterie už nevybíjí (střídač se zastaví kousek nad limitem): platí jako „na rezervě“
+  full: 98                                              # % od kterého je baterie plná (kousek pod 100 % už se nemusí dobíjet; důvod „baterie plná“ za „Přebytek jde do sítě“)
   # Detail baterie (klepnutí na dlaždici Baterie → Detail baterie); všechno je volitelné, bez entity je hodnota „––“
   state_of_health: sensor.goodwe_battery_state_of_health  # zdraví baterie SOH (%)
   voltage: sensor.goodwe_battery_voltage                # napětí baterie (V)

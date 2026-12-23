@@ -224,18 +224,18 @@ export const withBattery = <T extends Constructor<CardBase>>(Base: T) =>
       return html`<div class="bat-gauge" role="img" aria-label=${label}>${pills}</div>`;
     }
 
-    /** "Plná za asi 7 h 30 min" / "Vydrží asi 3 h 30 min" at the present power, none while the battery rests. */
+    /** "Plná za asi 7 h 30 min" / "Vydrží asi 3 h 30 min" at the present power, none while the battery rests; full and empty are the levels where the battery stops. */
     batEstimate(model: FlowModel, s: Settings): string | undefined {
       const soc = model.soc;
       const state = this.batState(model, s);
       if (soc === undefined) return undefined;
       const capacity = s.num.battery.capacity;
       if (state === "charging") {
-        const minutes = minutesLeft(100 - soc, capacity, model.batIn ?? 0);
+        const minutes = minutesLeft(s.num.battery.full - soc, capacity, model.batIn ?? 0);
         return minutes === undefined ? undefined : this.t.bat.fullIn(formatDuration(minutes));
       }
       if (state === "discharging") {
-        const minutes = minutesLeft(soc - this.batteryReserve(s), capacity, model.batDis ?? 0);
+        const minutes = minutesLeft(soc - this.batteryEmpty(s), capacity, model.batDis ?? 0);
         return minutes === undefined ? undefined : this.t.bat.lastsFor(formatDuration(minutes));
       }
       return undefined;
@@ -254,7 +254,7 @@ export const withBattery = <T extends Constructor<CardBase>>(Base: T) =>
       const idle = s.num.flows.idle_threshold;
       const out = tile.key === "bat";
       const soc = model.soc;
-      const low = soc !== undefined && soc <= this.batteryReserve(s);
+      const low = soc !== undefined && soc <= this.batteryEmpty(s);
       const watts = out ? model.batDis : model.batIn;
       const on = isOn(watts, idle);
       const now = on

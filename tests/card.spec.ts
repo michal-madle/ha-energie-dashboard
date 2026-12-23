@@ -148,7 +148,7 @@ test.describe("konfigurace (CURRENT_SPEC.md, Konfigurace)", () => {
       const bare = structuredClone(config);
       for (const key of ["titles", "flows", "scale", "ui", "colors", "water"]) delete bare[key];
       for (const [section, keys] of Object.entries({
-        battery: ["reserve", "full"], car: ["image_scale"],
+        battery: ["reserve", "reserve_margin", "full"], car: ["image_scale"],
         wallbox: ["phases", "power_min", "power_max", "power_step", "start_min", "start_max", "boost_grace"],
         boiler: ["show", "target_min", "target_max", "target_step", "hold_minutes", "hot_margin"],
         tank: ["temp_min", "temp_max", "temp_step"],
@@ -581,6 +581,24 @@ test.describe("toky energie (CURRENT_SPEC.md, Karta Elektřina = Sankey)", () =>
       await expect(pop).toContainText("na rezervě");
       await expect(pop).not.toContainText("pod rezervou");
       await page.keyboard.press("Escape");
+    });
+    await test.step("střídač se zastaví kousek nad rezervou: do rezervy + 2 % je baterie na rezervě a odhad výdrže není (uživatel 23. 12. 2026)", async () => {
+      await open(page, "full");
+      await update(page, { "sensor.goodwe_battery_state_of_charge": "23" });
+      expect((await tile(page, "bat")).style).not.toContain("var(--ed-warning)");
+      await page.locator('.tile[data-tile="bat"]').click();
+      const pop = popup(page, "Baterie");
+      await expect(pop).toContainText("Vydrží asi 20 min");
+      await expect(pop).not.toContainText("na rezervě");
+      await update(page, { "sensor.goodwe_battery_state_of_charge": "22" });
+      await expect(pop).toContainText("na rezervě");
+      await expect(pop).not.toContainText("Vydrží");
+      await page.keyboard.press("Escape");
+      expect((await tile(page, "bat")).style).toContain("var(--ed-warning)");
+      await update(page, { "number.goodwe_depth_of_discharge_on_grid": "50", "sensor.goodwe_battery_state_of_charge": "53" });
+      expect((await tile(page, "bat")).style).not.toContain("var(--ed-warning)");
+      await update(page, { "sensor.goodwe_battery_state_of_charge": "52" });
+      expect((await tile(page, "bat")).style).toContain("var(--ed-warning)");
     });
     await test.step("rezerva baterie se bere z nastavení střídače (100 − hloubka vybití), jinak z battery.reserve", async () => {
       await open(page, "day");
@@ -1313,6 +1331,11 @@ test.describe("karty auto a teplá voda (CURRENT_SPEC.md, Auto, Wallbox, Bojler,
       await open(page, "day");
       // Full battery, the surplus to the grid, the boiler at its target, the car charges.
       await update(page, { "sensor.goodwe_battery_power": "0", "sensor.goodwe_battery_state_of_charge": "100", "sensor.tuv_power_total": "0", "sensor.tuv_temperature": "59", "sensor.goodwe_house_consumption": "4800", "sensor.goodwe_meter_active_power_total": "2000" });
+      await expect(stateLine(page, 0)).toHaveText("Přebytek jde do sítě · baterie plná");
+      // Full from 98 % (uživatel 23. 12. 2026): it stops a little below 100 % and does not charge any further.
+      await update(page, { "sensor.goodwe_battery_state_of_charge": "97" });
+      await expect(stateLine(page, 0)).toHaveText("Přebytek jde do sítě");
+      await update(page, { "sensor.goodwe_battery_state_of_charge": "98" });
       await expect(stateLine(page, 0)).toHaveText("Přebytek jde do sítě · baterie plná");
       await expect(stateLine(page, 2)).toHaveText("Bez ohřevu · nahřáto");
       await update(page, { "sensor.tuv_temperature": "45" });
@@ -2179,7 +2202,7 @@ test.describe("baterie (CURRENT_SPEC.md, Baterie)", () => {
     await expect(pop.locator(".pop-big")).toHaveText("88 %");
     await expect(pop.getByRole("img", { name: "Nabití 88 %, rezerva 20 %" })).toBeVisible();
     // (100 − 88) % z 11,2 kWh při 0,8 kW = 1,68 h, zaokrouhleno na 5 minut.
-    await expect(pop).toContainText("Plná za asi 1 h 40 min");
+    await expect(pop).toContainText("Plná za asi 1 h 25 min");
     await expect(pop).toContainText("Dnes nabito");
     await expect(pop).not.toContainText("Dnes vybito");
     await expect(pop.getByRole("button", { name: "Detail baterie" })).toBeVisible();
@@ -2208,7 +2231,7 @@ test.describe("baterie (CURRENT_SPEC.md, Baterie)", () => {
     await page.locator('.tile[data-tile="bat"]').click();
     const out = popup(page, "Baterie");
     await expect(out).toContainText("vybíjí 351 W");
-    await expect(out).toContainText("Vydrží asi 14 h 20 min");
+    await expect(out).toContainText("Vydrží asi 13 h 45 min");
     await expect(out).toContainText("Dnes vybito");
     await expect(out).not.toContainText("Dnes nabito");
     // Bez toku (pod prahem) věta s časem není; na rezervě je poznámka.

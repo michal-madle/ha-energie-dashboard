@@ -263,4 +263,12 @@ export class CardBase extends LitElement {
     const depth = readNumber(this.hass, s.entities.battery.depth_of_discharge);
     return depth !== undefined && depth >= 0 && depth <= 100 ? 100 - depth : s.num.battery.reserve;
   }
+
+  /**
+   * The level in % at which the battery discharges no further: the inverter stops a little above the reserve and does not
+   * start again for a small load (uživatel 23. 12. 2026: „u vybijeni uz se jako vybita chova treba 52% kdyz je limit 50%“).
+   */
+  batteryEmpty(s: Settings): number {
+    return this.batteryReserve(s) + s.num.battery.reserve_margin;
+  }
 }

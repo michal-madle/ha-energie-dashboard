@@ -245,9 +245,10 @@ export interface EveningInput {
   now: number;
   /** % */
   soc: number;
-  /** kWh usable capacity and the reserve in % */
+  /** kWh usable capacity, the % where the battery stops discharging and the % from which it counts as full */
   capacity: number;
   reserve: number;
+  full: number;
   /** kWh of the sun in each hour of today (from now on), 24 entries; the hours after today give nothing. */
   sun: Array<number | undefined>;
   /** kWh of the house in each hour of the day (the median of recent days), 24 entries. */
@@ -284,13 +285,14 @@ export function simulateEvening(input: EveningInput): Evening {
   const { capacity, efficiency } = input;
   let stored = (input.soc / 100) * capacity;
   const reserveKwh = (input.reserve / 100) * capacity;
+  const fullKwh = (input.full / 100) * capacity;
   const result: Evening = { carSun: 0, carTotal: 0, sunUntilEvening: 0, houseUntilEvening: 0 };
   let t = Math.ceil(input.now / (HOUR / 4)) * (HOUR / 4);
   const dayStart = midnight(input.now);
   const eveningAt = dayStart + input.eveningHour * HOUR;
   const end = addDays(dayStart, 1) + input.morningHour * HOUR;
   let carRunning = false;
-  let wasFull = stored >= capacity - 0.01;
+  let wasFull = stored >= fullKwh - 0.01;
   for (; t <= end; t += HOUR / 4) {
     if (!result.socAtEvening && t >= eveningAt && input.now < eveningAt) {
       result.socAtEvening = (stored / capacity) * 100;
@@ -326,10 +328,10 @@ export function simulateEvening(input: EveningInput): Evening {
       const fromBattery = Math.min(lack, available);
       stored -= fromBattery / efficiency;
     }
-    if (!wasFull && stored >= capacity - 0.01 && result.fullAt === undefined && t < eveningAt) {
+    if (!wasFull && stored >= fullKwh - 0.01 && result.fullAt === undefined && t < eveningAt) {
       result.fullAt = t;
     }
-    if (stored >= capacity - 0.01) wasFull = true;
+    if (stored >= fullKwh - 0.01) wasFull = true;
     if (t >= end) result.socAtMorning = (stored / capacity) * 100;
   }
   return result;
