@@ -1264,10 +1264,23 @@ test.describe("karty auto a teplá voda (CURRENT_SPEC.md, Auto, Wallbox, Bojler,
       await open(page, "full");
       await update(page, { "input_select.nabijeni_auta_rezim": "Boost", "switch.wallbox_boost": "on", "input_number.nabijeni_auta_cil_boost": "75.0" });
       await page.getByRole("button", { name: /BMW i3, Co se děje s autem/ }).click();
-      await expect(page.locator("ed-sheet .car-info")).toContainText("Boost skončí, až auto dosáhne 75 % (počítáno z energie z wallboxu)");
+      await expect(page.locator("ed-sheet .car-info")).toContainText("Boost skončí, až auto dosáhne 75 % (počítáno z energie z wallboxu; hlásí-li pak auto míň, dobije se znovu)");
       await expect(page.locator("ed-sheet .car-info")).toContainText("Dnes se s nabíjením nic nestalo.");
       await update(page, { "input_number.nabijeni_auta_cil_boost": "100.0" });
-      await expect(page.locator("ed-sheet .car-info")).toContainText("Boost skončí, až auto přestane brát.");
+      await expect(page.locator("ed-sheet .car-info")).toContainText("Boost skončí, až auto přestane brát. Pak se vrátí předchozí režim, po odpojení auta Auto.");
+    });
+    await test.step("topení v autě ze sítě nad cílem Auto: dál není „nic“, konec přijde s topením (uživatel 23. 12. 2026, Q19)", async () => {
+      await open(page, "full");
+      const step = (state: string, topeni_boost: boolean) => update(page, { "input_select.nabijeni_auta_rezim": "Auto", "input_number.nabijeni_auta_cil_auto": "75.0",
+        "sensor.nabijeni_auta_krok": { state, attributes: { posledni_konec: "", zimni_boost: topeni_boost, topeni_boost } } });
+      await update(page, { "sensor.vin_stav_nabiti_predikce_integrace": "90", "sensor.wallbox_charge_status": "Charging", "switch.wallbox_boost": "on" });
+      await step("nabiji", true);
+      await page.getByRole("button", { name: /BMW i3, Co se děje s autem/ }).click();
+      const info = page.locator("ed-sheet .car-info");
+      await expect(info).toContainText("Auto je na cíli, topí se v něm ze sítě. Dům nabíjení ukončí, až topení v autě skončí.");
+      await update(page, { "sensor.wallbox_charge_status": "Waiting", "switch.wallbox_boost": "off" });
+      await step("auto_nabite", false);
+      await expect(info).toContainText("Nic, auto je nabité do cíle.");
     });
     await test.step("Boost domu: mimo zimu končí i na dně baterie a bez slunce, zimní ne; čekání na rezervu (uživatel 23. 12. 2026: „Q15 oprav“)", async () => {
       await open(page, "full");

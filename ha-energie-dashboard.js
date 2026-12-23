@@ -279,8 +279,8 @@ class Ae {
     for (; (n = Xt.nextNode()) !== null && l.length < r; ) {
       if (n.nodeType === 1) {
         if (n.hasAttributes()) for (const c of n.getAttributeNames()) if (c.endsWith(Ss)) {
-          const u = h[i++], g = n.getAttribute(c).split(Vt), y = /([.?@])?(.*)/.exec(u);
-          l.push({ type: 1, index: o, name: y[2], strings: g, ctor: y[1] === "." ? fn : y[1] === "?" ? mn : y[1] === "@" ? vn : Qe }), n.removeAttribute(c);
+          const u = h[i++], g = n.getAttribute(c).split(Vt), v = /([.?@])?(.*)/.exec(u);
+          l.push({ type: 1, index: o, name: v[2], strings: g, ctor: v[1] === "." ? fn : v[1] === "?" ? mn : v[1] === "@" ? vn : Qe }), n.removeAttribute(c);
         } else c.startsWith(Vt) && (l.push({ type: 6, index: o }), n.removeAttribute(c));
         if (Ts.test(n.tagName)) {
           const c = n.textContent.split(Vt), u = c.length - 1;
@@ -2200,11 +2200,11 @@ const Nn = /* @__PURE__ */ new Set(["unavailable", "unknown", ""]);
 function Rn(e) {
   return Nn.has(e);
 }
-function pt(e, t) {
+function ht(e, t) {
   return t ? e?.states?.[t] : void 0;
 }
 function it(e, t) {
-  const a = pt(e, t)?.state;
+  const a = ht(e, t)?.state;
   return a === void 0 || Rn(a) ? void 0 : a;
 }
 function Hn(e, t) {
@@ -2271,11 +2271,11 @@ function Zn(e, t) {
   return (/* @__PURE__ */ new Date("January 1, 2023 22:00:00")).toLocaleString(a).includes("10");
 }
 function Kn(e, t, a, s, n, o) {
-  const i = Gn(a), r = s === "system" ? void 0 : s === "none" ? "en-US" : Un[s] ?? i, l = s === "none" ? { useGrouping: !1 } : {}, d = new Intl.NumberFormat(r, { minimumFractionDigits: 1, maximumFractionDigits: 1, ...l }), h = new Intl.NumberFormat(r, { minimumFractionDigits: 2, maximumFractionDigits: 2, ...l }), c = new Intl.NumberFormat(r, { maximumFractionDigits: 1, ...l }), u = new Intl.NumberFormat(r, { maximumFractionDigits: 0, ...l }), g = Zn(n, i), y = g ? "h12" : "h23", v = new Intl.DateTimeFormat(i, { hour: g ? "numeric" : "2-digit", minute: "2-digit", hourCycle: y }), b = new Intl.DateTimeFormat(i, g ? { hour: "numeric", hourCycle: y } : { hour: "2-digit", minute: "2-digit", hourCycle: y }), p = o === "system" ? void 0 : i, f = new Intl.DateTimeFormat(p, { day: "numeric", month: "numeric" }), x = (w) => {
+  const i = Gn(a), r = s === "system" ? void 0 : s === "none" ? "en-US" : Un[s] ?? i, l = s === "none" ? { useGrouping: !1 } : {}, d = new Intl.NumberFormat(r, { minimumFractionDigits: 1, maximumFractionDigits: 1, ...l }), h = new Intl.NumberFormat(r, { minimumFractionDigits: 2, maximumFractionDigits: 2, ...l }), c = new Intl.NumberFormat(r, { maximumFractionDigits: 1, ...l }), u = new Intl.NumberFormat(r, { maximumFractionDigits: 0, ...l }), g = Zn(n, i), v = g ? "h12" : "h23", y = new Intl.DateTimeFormat(i, { hour: g ? "numeric" : "2-digit", minute: "2-digit", hourCycle: v }), b = new Intl.DateTimeFormat(i, g ? { hour: "numeric", hourCycle: v } : { hour: "2-digit", minute: "2-digit", hourCycle: v }), p = o === "system" ? void 0 : i, f = new Intl.DateTimeFormat(p, { day: "numeric", month: "numeric" }), x = (w) => {
     if (!["DMY", "MDY", "YMD"].includes(o))
       return f.format(w);
-    const L = f.formatToParts(w), T = L.find((E) => E.type === "literal")?.value ?? "/", S = L[L.length - 1], A = S?.type === "literal" ? S.value : "", j = L.find((E) => E.type === "day")?.value ?? "", M = L.find((E) => E.type === "month")?.value ?? "";
-    return o === "DMY" ? `${j}${T}${M}${A}` : `${M}${T}${j}${A}`;
+    const E = f.formatToParts(w), T = E.find((L) => L.type === "literal")?.value ?? "/", S = E[E.length - 1], C = S?.type === "literal" ? S.value : "", j = E.find((L) => L.type === "day")?.value ?? "", M = E.find((L) => L.type === "month")?.value ?? "";
+    return o === "DMY" ? `${j}${T}${M}${C}` : `${M}${T}${j}${C}`;
   }, k = Wn.has(i.toLowerCase().split("-")[0]) ? " " : "";
   return {
     language: t,
@@ -2287,7 +2287,7 @@ function Kn(e, t, a, s, n, o) {
     tick: (w) => c.format(w),
     whole: (w) => u.format(w),
     percent: (w) => `${w}${k}%`,
-    time: (w) => v.format(w),
+    time: (w) => y.format(w),
     hour: (w) => b.format(w),
     day: x
   };
@@ -2437,8 +2437,8 @@ const Yn = {
       atEnd: (e) => `auto ${e}`,
       delivered: (e) => `dodáno ${e}`,
       socDrop: (e, t) => `Při konci bylo podle energie ${e}, auto teď hlásí ${t}.`,
-      nextBoost: (e) => `Boost skončí, až auto dosáhne ${e} (počítáno z energie z wallboxu), nebo když auto přestane brát. Pak se vrátí předchozí režim.`,
-      nextBoostFull: "Boost skončí, až auto přestane brát. Pak se vrátí předchozí režim.",
+      nextBoost: (e) => `Boost skončí, až auto dosáhne ${e} (počítáno z energie z wallboxu; hlásí-li pak auto míň, dobije se znovu), nebo když auto přestane brát. Pak se vrátí předchozí režim, po odpojení auta Auto.`,
+      nextBoostFull: "Boost skončí, až auto přestane brát. Pak se vrátí předchozí režim, po odpojení auta Auto.",
       nextSurplus: (e) => `Rozjede se samo z přetoku, až bude voda dohřátá a přetok aspoň ${e}. Přetoky nemají cíl: nabíjí, dokud je přetok.`,
       nextBlocked: "Nenabije se, dokud je nabíjení zablokované.",
       nextSolarBlocked: "Z přetoku se nenabije, dokud jsou přetoky zablokované; nabije jen Boost.",
@@ -2447,6 +2447,7 @@ const Yn = {
       nextAutoWait: "Dům zapne nabíjení sám, až baterie domu, přebytek a voda splní podmínky pravidla.",
       nextAutoCharging: (e) => `Dům ukončí nabíjení na ${e}, při poklesu baterie domu na dno, nebo když slunce nestačí.`,
       nextAutoWinter: (e) => `Dům ukončí nabíjení na ${e}, nebo když auto přestane brát. V zimě kvůli baterii domu ani slunci nekončí.`,
+      nextAutoHeating: "Auto je na cíli, topí se v něm ze sítě. Dům nabíjení ukončí, až topení v autě skončí.",
       nextAutoReserve: "Dům zapne nabíjení sám, až bude baterie domu na rezervě, nejpozději v nastavený čas.",
       nextShadow: "Pravidlo Auto zatím jen zkouší: nic nezapne, jen zapíše, kdy by nabíjelo.",
       nextDone: "Nic, auto je nabité do cíle.",
@@ -2539,6 +2540,7 @@ const Yn = {
       odmitlo: "auto přestalo brát",
       nezacalo: "auto nezačalo brát",
       odpojeno: "odpojeno",
+      topeni: "topení v autě skončilo",
       blokace: "zablokováno",
       rezim: "změna režimu",
       uzivatel: "Boost vypnut ručně",
@@ -2955,8 +2957,8 @@ const Yn = {
       atEnd: (e) => `car ${e}`,
       delivered: (e) => `delivered ${e}`,
       socDrop: (e, t) => `At the end the energy gave ${e}, the car now reports ${t}.`,
-      nextBoost: (e) => `Boost ends when the car reaches ${e} (counted from the energy of the wallbox), or when the car stops taking power. Then the previous mode returns.`,
-      nextBoostFull: "Boost ends when the car stops taking power. Then the previous mode returns.",
+      nextBoost: (e) => `Boost ends when the car reaches ${e} (counted from the energy of the wallbox; if the car then reports less, it charges again), or when the car stops taking power. Then the previous mode returns, after unplugging Auto.`,
+      nextBoostFull: "Boost ends when the car stops taking power. Then the previous mode returns, after unplugging Auto.",
       nextSurplus: (e) => `It starts by itself from the surplus once the water is hot and the surplus reaches ${e}. Surplus has no target: it charges while there is surplus.`,
       nextBlocked: "It will not charge while charging is blocked.",
       nextSolarBlocked: "It will not charge from the surplus while solar charging is blocked; only Boost charges.",
@@ -2965,6 +2967,7 @@ const Yn = {
       nextAutoWait: "The house starts charging by itself once the house battery, the surplus and the water meet the rule.",
       nextAutoCharging: (e) => `The house ends charging at ${e}, when the house battery falls to its floor, or when the sun is not enough.`,
       nextAutoWinter: (e) => `The house ends charging at ${e}, or when the car stops taking power. In winter it does not end because of the house battery or the sun.`,
+      nextAutoHeating: "The car is at its target and heats from the grid. The house ends charging when the heating of the car ends.",
       nextAutoReserve: "The house starts charging by itself once the house battery is at its reserve, at the latest at the set time.",
       nextShadow: "The rule Auto is only on trial: it starts nothing, it only notes when it would charge.",
       nextDone: "Nothing, the car is charged to the target.",
@@ -3051,6 +3054,7 @@ const Yn = {
       odmitlo: "car stopped taking power",
       nezacalo: "car did not start taking power",
       odpojeno: "unplugged",
+      topeni: "heating of the car ended",
       blokace: "blocked",
       rezim: "mode changed",
       uzivatel: "Boost switched off by hand",
@@ -3463,8 +3467,8 @@ const Yn = {
       atEnd: (e) => `bil ${e}`,
       delivered: (e) => `levererat ${e}`,
       socDrop: (e, t) => `Vid slutet gav energin ${e}, bilen rapporterar nu ${t}.`,
-      nextBoost: (e) => `Boost slutar när bilen når ${e} (räknat från laddboxens energi), eller när bilen slutar ta emot. Sedan återkommer föregående läge.`,
-      nextBoostFull: "Boost slutar när bilen slutar ta emot. Sedan återkommer föregående läge.",
+      nextBoost: (e) => `Boost slutar när bilen når ${e} (räknat från laddboxens energi; rapporterar bilen sedan mindre laddar den igen), eller när bilen slutar ta emot. Sedan återkommer föregående läge, efter urkoppling Auto.`,
+      nextBoostFull: "Boost slutar när bilen slutar ta emot. Sedan återkommer föregående läge, efter urkoppling Auto.",
       nextSurplus: (e) => `Den startar själv från överskottet när vattnet är varmt och överskottet når ${e}. Överskott har inget mål: den laddar så länge det finns överskott.`,
       nextBlocked: "Den laddar inte så länge laddningen är blockerad.",
       nextSolarBlocked: "Den laddar inte från överskottet så länge solladdning är blockerad; bara Boost laddar.",
@@ -3473,6 +3477,7 @@ const Yn = {
       nextAutoWait: "Huset startar laddningen själv när husbatteriet, överskottet och vattnet uppfyller regeln.",
       nextAutoCharging: (e) => `Huset avslutar laddningen vid ${e}, när husbatteriet når sin gräns, eller när solen inte räcker.`,
       nextAutoWinter: (e) => `Huset avslutar laddningen vid ${e}, eller när bilen slutar ta emot. På vintern slutar den inte på grund av husbatteriet eller solen.`,
+      nextAutoHeating: "Bilen är på målet och värms från elnätet. Huset avslutar laddningen när värmen i bilen slutar.",
       nextAutoReserve: "Huset startar laddningen själv när husbatteriet är nere på reserven, senast vid inställd tid.",
       nextShadow: "Regeln Auto testas bara: den startar inget, den noterar bara när den skulle ladda.",
       nextDone: "Inget, bilen är laddad till målet.",
@@ -3559,6 +3564,7 @@ const Yn = {
       odmitlo: "bilen slutade ta emot",
       nezacalo: "bilen började inte ta emot",
       odpojeno: "urkopplad",
+      topeni: "värmen i bilen slutade",
       blokace: "blockerad",
       rezim: "läget ändrat",
       uzivatel: "Boost avstängd för hand",
@@ -3851,7 +3857,7 @@ function Ue(e, t) {
 function V(e, t) {
   const a = Hn(e, t);
   if (a !== void 0)
-    return pt(e, t)?.attributes?.unit_of_measurement === "kW" ? a * 1e3 : a;
+    return ht(e, t)?.attributes?.unit_of_measurement === "kW" ? a * 1e3 : a;
 }
 let lt = Ue("cs"), Ve = "auto";
 function Qn(e, t = "auto") {
@@ -3897,7 +3903,7 @@ function U(e) {
   return lt.percent(typeof e == "number" ? O(e) : e);
 }
 function Qt(e, t) {
-  const a = pt(e, t), s = it(e, t);
+  const a = ht(e, t), s = it(e, t);
   if (s === void 0) return;
   const n = Number(s);
   if (!Number.isFinite(n)) return;
@@ -3930,28 +3936,28 @@ function ao(e, t, a, s, n) {
   };
 }
 function so(e, t, a) {
-  const s = t.entities, n = t.num.flows.idle_threshold, o = Ee(V(e, s.pv.power)), i = V(e, s.battery.power), r = V(e, s.grid.power), l = Ee(V(e, s.house.power)), d = Ee(V(e, s.wallbox.power)), h = Ee(V(e, s.boiler.power)), c = i === void 0 ? void 0 : Math.max(0, i), u = i === void 0 ? void 0 : Math.max(0, -i), g = r === void 0 ? void 0 : Math.max(0, -r), y = r === void 0 ? void 0 : Math.max(0, r), v = l === void 0 ? void 0 : Math.max(0, l - (d ?? 0) - (h ?? 0)), b = ($) => Q($, n) ? $ : 0, p = { sun: b(o), bat: b(c), grid: b(g) }, f = p.sun + p.bat + p.grid, x = [
-    ["house", v],
+  const s = t.entities, n = t.num.flows.idle_threshold, o = Ee(V(e, s.pv.power)), i = V(e, s.battery.power), r = V(e, s.grid.power), l = Ee(V(e, s.house.power)), d = Ee(V(e, s.wallbox.power)), h = Ee(V(e, s.boiler.power)), c = i === void 0 ? void 0 : Math.max(0, i), u = i === void 0 ? void 0 : Math.max(0, -i), g = r === void 0 ? void 0 : Math.max(0, -r), v = r === void 0 ? void 0 : Math.max(0, r), y = l === void 0 ? void 0 : Math.max(0, l - (d ?? 0) - (h ?? 0)), b = ($) => Q($, n) ? $ : 0, p = { sun: b(o), bat: b(c), grid: b(g) }, f = p.sun + p.bat + p.grid, x = [
+    ["house", y],
     ["car", d],
     ["boil", h],
     ["batIn", u],
-    ["gridOut", y]
+    ["gridOut", v]
   ], k = x.reduce(($, [, z]) => $ + b(z), 0), w = { sun: 0, bat: 0, grid: 0 };
   for (const $ of yt) w[$] = f > 0 ? p[$] * k / f : 0;
-  const L = [], T = {}, S = { sun: 0, bat: 0, grid: 0 };
+  const E = [], T = {}, S = { sun: 0, bat: 0, grid: 0 };
   for (const [$, z] of x) {
     if (!Q(z, n)) continue;
     let tt = z;
     const P = { sun: 0, bat: 0, grid: 0 };
     for (const D of yt) {
       const W = Math.min(w[D], tt);
-      w[D] -= W, tt -= W, P[D] = W / z, ($ === "house" || $ === "car" || $ === "boil") && (S[D] += W), W > 0.5 && L.push({ from: D, to: $, watts: W });
+      w[D] -= W, tt -= W, P[D] = W / z, ($ === "house" || $ === "car" || $ === "boil") && (S[D] += W), W > 0.5 && E.push({ from: D, to: $, watts: W });
     }
     T[$] = P;
   }
-  const A = S.sun + S.bat + S.grid, j = { sun: 0, bat: 0, grid: 0 };
-  if (A > 0)
-    for (const $ of yt) j[$] = S[$] / A;
+  const C = S.sun + S.bat + S.grid, j = { sun: 0, bat: 0, grid: 0 };
+  if (C > 0)
+    for (const $ of yt) j[$] = S[$] / C;
   else if (f > 0)
     for (const $ of yt) j[$] = p[$] / f;
   const M = { house: { ...j }, car: { ...j }, boil: { ...j } };
@@ -3959,20 +3965,20 @@ function so(e, t, a) {
     const z = T[$];
     z && z.sun + z.bat + z.grid > 0 && (M[$] = z);
   }
-  const E = V(e, s.battery.state_of_charge), R = {
+  const L = V(e, s.battery.state_of_charge), R = {
     sun: o,
     batDis: c,
     batIn: u,
     imp: g,
-    exp: y,
-    other: v,
+    exp: v,
+    other: y,
     car: d,
     boil: h,
     share: j,
     loadShare: M,
-    flows: L,
-    soc: E,
-    ...ao(E, u, c, Os(e, t), t.num.battery),
+    flows: E,
+    soc: L,
+    ...ao(L, u, c, Os(e, t), t.num.battery),
     carSoc: V(e, s.car.state_of_charge),
     carRange: V(e, s.car.range),
     boilTemp: V(e, s.boiler.temperature),
@@ -3981,16 +3987,16 @@ function so(e, t, a) {
   return Object.assign(R, no(R, t.num.flows, a)), R;
 }
 function no(e, t, a) {
-  const s = t.idle_threshold, n = (v) => Q(v, s);
-  if ([e.sun, e.batDis, e.imp, e.other].every((v) => v === void 0)) return {};
+  const s = t.idle_threshold, n = (y) => Q(y, s);
+  if ([e.sun, e.batDis, e.imp, e.other].every((y) => y === void 0)) return {};
   if (n(e.sun) && !n(e.imp) && !n(e.batDis)) {
-    let v;
-    return (e.exp ?? 0) > t.export_notice && (!n(e.batIn) || e.batFull) ? v = a.summary.exportSurplus : n(e.car) ? v = a.summary.sunChargesCar(n(e.batIn)) : n(e.batIn) ? v = a.summary.sunChargesBattery : v = a.summary.sunCoversHouse, { summary: v, summarySource: "sun" };
+    let y;
+    return (e.exp ?? 0) > t.export_notice && (!n(e.batIn) || e.batFull) ? y = a.summary.exportSurplus : n(e.car) ? y = a.summary.sunChargesCar(n(e.batIn)) : n(e.batIn) ? y = a.summary.sunChargesBattery : y = a.summary.sunCoversHouse, { summary: y, summarySource: "sun" };
   }
-  const r = [["house", e.other], ["car", e.car], ["boil", e.boil]].filter(([, v]) => n(v)).map(([v, b]) => [v, b]), l = r.reduce((v, [, b]) => v + b, 0), d = r.filter(([, v]) => v >= t.source_min_share / 100 * l).sort((v, b) => b[1] - v[1]);
+  const r = [["house", e.other], ["car", e.car], ["boil", e.boil]].filter(([, y]) => n(y)).map(([y, b]) => [y, b]), l = r.reduce((y, [, b]) => y + b, 0), d = r.filter(([, y]) => y >= t.source_min_share / 100 * l).sort((y, b) => b[1] - y[1]);
   if (d.length && !(d.length === 1 && d[0][0] === "house")) {
-    const v = d.reduce((f, [, x]) => f + x, 0), b = { sun: 0, bat: 0, grid: 0 };
-    for (const [f, x] of d) for (const k of yt) b[k] += e.loadShare[f][k] * x / v;
+    const y = d.reduce((f, [, x]) => f + x, 0), b = { sun: 0, bat: 0, grid: 0 };
+    for (const [f, x] of d) for (const k of yt) b[k] += e.loadShare[f][k] * x / y;
     const p = Ma(b, t, a);
     return { summary: a.summary.loadsTake(d.map(([f]) => f), p.text), summarySource: p.main };
   }
@@ -3998,8 +4004,8 @@ function no(e, t, a) {
   if (u > t.grid_deviation_share / 100) return { summary: a.summary.fromGrid, summarySource: "grid" };
   const g = t.source_min_share / 100;
   if (h < g && u < g && c > 0) return { summary: a.summary.fromBattery, summarySource: "bat" };
-  const y = Rs(e.loadShare.house, g);
-  return y.length ? { summary: a.summary.houseTakes(Ns(y, a)), summarySource: y[0] } : { summary: a.summary.nothing };
+  const v = Rs(e.loadShare.house, g);
+  return v.length ? { summary: a.summary.houseTakes(Ns(v, a)), summarySource: v[0] } : { summary: a.summary.nothing };
 }
 function Ns(e, t) {
   return t.from[e[0]] + e.slice(1).map((a) => ` ${t.and} ${t.alsoFrom[a]}`).join("");
@@ -4227,9 +4233,11 @@ const ho = [
     overflow: visible;
   }
 
-  /* The enlarged car picture must not reach over the edges of its card. */
+  /* The enlarged car picture must not reach over the edges of its card. „clip“, not only „hidden“: a hidden panel can still be
+     scrolled sideways by the browser (focus or a tap on a row below), and its content then stayed 28 px to the left. */
   .panel.car-panel {
     overflow: hidden;
+    overflow: clip;
   }
 
   .panel h2 {
@@ -6687,7 +6695,7 @@ const ea = {
   battery: {
     power: void 0,
     state_of_charge: void 0,
-    depth_of_discharge: "number",
+    depth_of_discharge: void 0,
     state_of_health: void 0,
     voltage: void 0,
     current: void 0,
@@ -6993,7 +7001,7 @@ function Ho(e) {
   const a = $o(e);
   return No(a), { language: bo(e.language), entities: t, titles: Oo(e), num: a, colors: ko(e), tempScale: _o(e), boilerShow: So(e), powerDecimals: jo(e), carLink: Bo(e), batteryRange: Mo(e), sunRange: To(e), houseLabel: Do(e), houseRange: Co(e), appliances: Lo(e), groups: Eo(e) };
 }
-const C = "––", Jt = { sun: "--ed-sun", bat: "--ed-battery", grid: "--ed-grid" }, ue = {
+const A = "––", Jt = { sun: "--ed-sun", bat: "--ed-battery", grid: "--ed-grid" }, ue = {
   sun: "--ed-sun",
   bat: "--ed-battery",
   grid: "--ed-grid",
@@ -7134,7 +7142,7 @@ class X extends Dt {
     a && !this._observer && (this._observer = new ResizeObserver(() => {
       const n = Math.round(a.getBoundingClientRect().width);
       n > 0 && n !== this._width && (this._width = n);
-    }), this._observer.observe(a)), this.fitJoined(), t.has("hass") && this.pending.check(this.hass), t.has("hass") && this._tankTemp && Tt(pt(this.hass, this._tankTemp.id), "temperature") === this._tankTemp.value && (this._tankTemp = void 0);
+    }), this._observer.observe(a)), this.fitJoined(), t.has("hass") && this.pending.check(this.hass), t.has("hass") && this._tankTemp && Tt(ht(this.hass, this._tankTemp.id), "temperature") === this._tankTemp.value && (this._tankTemp = void 0);
     const s = this._config;
     if (window.clearTimeout(this._timers.get("hold")), s && s.boilerShow === "heating" && this._lastHeating) {
       const n = this._lastHeating + s.num.boiler.hold_minutes * 6e4 - Date.now();
@@ -7161,7 +7169,7 @@ class X extends Dt {
   }
   /** "––" in the grey of no data, read as „bez dat“ (CURRENT_SPEC.md, Chybějící a zastaralá data; DASHBOARD_UX_SYSTEM.md, Text). */
   noData() {
-    return m`<span class="nodata">${C}<span class="sr-only">${this.t.noData}</span></span>`;
+    return m`<span class="nodata">${A}<span class="sr-only">${this.t.noData}</span></span>`;
   }
   carVisible(t, a) {
     return !(a.carLink === "disconnected" && !Q(a.car, t.num.flows.idle_threshold));
@@ -7302,7 +7310,7 @@ const Uo = (e) => class extends e {
   switchRow(t, a, s, n) {
     const o = this.shown(a);
     return m`<div class="switch-row">
-        <span class="switch-text"><span class="switch-title" id="l-${a.replace(/\W/g, "-")}">${t}</span><span class="hint ${n ? "warn" : ""}">${o === void 0 ? C : s}</span></span>
+        <span class="switch-text"><span class="switch-title" id="l-${a.replace(/\W/g, "-")}">${t}</span><span class="hint ${n ? "warn" : ""}">${o === void 0 ? A : s}</span></span>
         <ed-switch
           label=${t} .checked=${o === "on"} .pending=${this.isPending(a)} ?disabled=${o === void 0}
           @hdk-toggle=${(i) => this.setSwitch(a, i.detail.checked, t)}
@@ -7346,13 +7354,13 @@ const Uo = (e) => class extends e {
   }
   async setTank(t, a) {
     if (this._feedback = "", this.choose(t, a), !!await this.call("water_heater", "set_operation_mode", { entity_id: t, operation_mode: a }, t, this.t.tank.modeLabel) && a === "heat") {
-      const { min: s, max: n } = this.tankRange(this._config), o = Tt(pt(this.hass, t), "temperature");
+      const { min: s, max: n } = this.tankRange(this._config), o = Tt(ht(this.hass, t), "temperature");
       (o === void 0 || o < s || o > n) && await this.setTemperature(t, ot(o ?? s, s, n));
     }
   }
   /** The range of the tank temperature: the configured one, narrowed by what the entity allows. */
   tankRange(t) {
-    const a = pt(this.hass, t.entities.tank.water_heater);
+    const a = ht(this.hass, t.entities.tank.water_heater);
     return {
       min: Math.max(t.num.tank.temp_min, Tt(a, "min_temp") ?? t.num.tank.temp_min),
       max: Math.min(t.num.tank.temp_max, Tt(a, "max_temp") ?? t.num.tank.temp_max)
@@ -7402,8 +7410,8 @@ function Lt(e, t, a, s, n, o = "mean", i = 0) {
     const g = Math.floor((c.start - a + i) / h);
     if (g < 0 || g >= n) continue;
     l[g]++, r[g] += u;
-    const y = d[g];
-    o === "min" ? d[g] = y === void 0 ? u : Math.min(y, u) : o === "max" ? d[g] = y === void 0 ? u : Math.max(y, u) : o === "last" && (d[g] = u);
+    const v = d[g];
+    o === "min" ? d[g] = v === void 0 ? u : Math.min(v, u) : o === "max" ? d[g] = v === void 0 ? u : Math.max(v, u) : o === "last" && (d[g] = u);
   }
   return d.map((c, u) => {
     if (l[u])
@@ -7500,8 +7508,8 @@ function Ca(e) {
   const { start: t, end: a } = e, s = e.x0 ?? 0, n = e.x1 ?? Z, o = e.x ?? ((h) => s + (h - t) / (a - t) * (n - s)), i = Go(a - t), r = (h) => i < Bt ? st(h).replace(/^(\d{1,2}):00$/, "$1") : i === Bt && a - t <= 8 * Bt ? to(h) : zs(h), l = Zo(t, a, i).map((h) => {
     const c = Math.round(o(h) * 10) / 10;
     if (e.slot) {
-      const u = Math.round(o(h + e.slot / 2) * 10) / 10, g = r(h), y = g.length * 3.3;
-      return { x: c, text: u - y < s || u + y > n ? "" : g, labelX: u };
+      const u = Math.round(o(h + e.slot / 2) * 10) / 10, g = r(h), v = g.length * 3.3;
+      return { x: c, text: u - v < s || u + v > n ? "" : g, labelX: u };
     }
     return { x: c, text: c < s + 6 || c > n - 6 ? "" : r(h) };
   });
@@ -7521,12 +7529,12 @@ function qo(e) {
 function Xo(e, t, a, s) {
   const n = [...e].sort((r, l) => r.y - l.y), o = [...n], i = [];
   return n.slice(1).forEach((r, l) => {
-    const d = n[l].y, h = (r.y - d) / t, c = s ? Yo.filter((g) => g === 1 || qo(Math.abs(s(r.y) - s(d)) / g)) : Ko, u = c.reduce((g, y) => Math.abs(y - h) < Math.abs(g - h) ? y : g, c[0] ?? 1);
+    const d = n[l].y, h = (r.y - d) / t, c = s ? Yo.filter((g) => g === 1 || qo(Math.abs(s(r.y) - s(d)) / g)) : Ko, u = c.reduce((g, v) => Math.abs(v - h) < Math.abs(g - h) ? v : g, c[0] ?? 1);
     for (let g = 1; g < u; g++) {
-      const y = Math.round((d + (r.y - d) * g / u) * 10) / 10;
-      o.push({ y });
-      const v = a?.(y);
-      v && i.push({ y, text: v });
+      const v = Math.round((d + (r.y - d) * g / u) * 10) / 10;
+      o.push({ y: v });
+      const y = a?.(v);
+      y && i.push({ y: v, text: y });
     }
   }), { grid: o.sort((r, l) => r.y - l.y), labels: i };
 }
@@ -7661,17 +7669,17 @@ const Jo = 5 * 6e4, _e = 48, gs = 60, Qo = 0, ti = (e) => class extends e {
   }
   // ----------------------------------------------------------------- popup
   renderBatteryPopup(t, a, s, n) {
-    const o = this.t, i = a.num.flows.idle_threshold, r = t.key === "bat", l = s.soc, d = s.batAtReserve, h = r ? s.batDis : s.batIn, u = Q(h, i) ? r ? o.pop.discharging(rt(h, n)) : o.pop.charging(rt(h, n)) : s.batDis === void 0 && s.batIn === void 0 && l === void 0 ? C : r ? o.idle.bat : o.idle.batIn, g = this.today(a), y = r ? g.bdis : g.bchg, v = this.batEstimate(s, a);
+    const o = this.t, i = a.num.flows.idle_threshold, r = t.key === "bat", l = s.soc, d = s.batAtReserve, h = r ? s.batDis : s.batIn, u = Q(h, i) ? r ? o.pop.discharging(rt(h, n)) : o.pop.charging(rt(h, n)) : s.batDis === void 0 && s.batIn === void 0 && l === void 0 ? A : r ? o.idle.bat : o.idle.batIn, g = this.today(a), v = r ? g.bdis : g.bchg, y = this.batEstimate(s, a);
     return m`<ed-sheet open .heading=${t.name} .sub=${u} .closeLabel=${o.close} @hdk-close=${() => this._pop = void 0}><div class="pop bat-pop">
         <div class="pop-level">
           <div class="pop-level-row">
             <span class="pop-label">${o.pop.level}${d ? m`<span class="note"> ${o.pop.atReserve}</span>` : _}</span>
-            <span class="pop-big" style="color:${d ? "var(--ed-warning)" : "var(--ed-text)"}">${l === void 0 ? C : U(l)}</span>
+            <span class="pop-big" style="color:${d ? "var(--ed-warning)" : "var(--ed-text)"}">${l === void 0 ? A : U(l)}</span>
           </div>
           ${this.renderGauge(l, a, 12)}
         </div>
-        ${v ? m`<p class="bat-estimate"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"></circle><path d="M8 4.5V8l2.4 1.6"></path></svg>${v}</p>` : _}
-        <div class="pop-rows"><div class="pop-row"><span>${r ? o.pop.rows.discharged : o.pop.rows.charged}</span><b>${y === void 0 ? C : `${nt(y)} kWh`}</b></div></div>
+        ${y ? m`<p class="bat-estimate"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"></circle><path d="M8 4.5V8l2.4 1.6"></path></svg>${y}</p>` : _}
+        <div class="pop-rows"><div class="pop-row"><span>${r ? o.pop.rows.discharged : o.pop.rows.charged}</span><b>${v === void 0 ? A : `${nt(v)} kWh`}</b></div></div>
         <button type="button" class="bat-open" @click=${() => this.openBatteryDetail()}><span>${o.bat.open}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"></path></svg></button>
       </div></ed-sheet>`;
   }
@@ -7701,7 +7709,7 @@ const Jo = 5 * 6e4, _e = 48, gs = 60, Qo = 0, ti = (e) => class extends e {
       p.preventDefault();
       const x = n ? r : ot(r + f, 0, t.n - 1);
       this._batScrub = { ...this._batScrub, [t.id]: t.x(x) / Z * 100 };
-    }, h = t.x(r), c = t.dot?.(r), u = n && t.wholeText ? t.wholeText : t.read(r), g = (p) => `${(p / t.h * 100).toFixed(2)}%`, y = t.ticks ?? (t.time ? Ca(t.time) : void 0), v = Xo(t.grid, Ys(y), t.valueAt, t.valueNum), b = [...t.labels, ...v.labels.filter((p) => t.labels.every((f) => Math.abs(f.y - p.y) > 13))];
+    }, h = t.x(r), c = t.dot?.(r), u = n && t.wholeText ? t.wholeText : t.read(r), g = (p) => `${(p / t.h * 100).toFixed(2)}%`, v = t.ticks ?? (t.time ? Ca(t.time) : void 0), y = Xo(t.grid, Ys(v), t.valueAt, t.valueNum), b = [...t.labels, ...y.labels.filter((p) => t.labels.every((f) => Math.abs(f.y - p.y) > 13))];
     return m`${t.panel ? _ : m`<div class="bat-read">${It(u)}</div>`}
         <div class="bat-chart" style="aspect-ratio:${Z + Gt} / ${t.h}">
           <svg viewBox="0 0 ${Z + Gt} ${t.h}" aria-hidden="true">
@@ -7709,8 +7717,8 @@ const Jo = 5 * 6e4, _e = 48, gs = 60, Qo = 0, ti = (e) => class extends e {
               <linearGradient id="bf-${t.id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2=${o} y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#fff" stop-opacity="1"></stop></linearGradient>
               <mask id="bm-${t.id}" maskUnits="userSpaceOnUse" x="0" y="0" width=${Z} height=${t.h}><rect width=${Z} height=${t.h} fill="url(#bf-${t.id})"></rect></mask>
             </defs>
-            ${v.grid.map((p) => K`<line x1="0" y1=${p.y} x2=${Z} y2=${p.y} class=${p.strong ? "axis" : "grid"}></line>`)}
-            ${(y ?? []).map((p) => K`<line x1=${p.x} y1="0" x2=${p.x} y2=${t.h} class="grid"></line>`)}
+            ${y.grid.map((p) => K`<line x1="0" y1=${p.y} x2=${Z} y2=${p.y} class=${p.strong ? "axis" : "grid"}></line>`)}
+            ${(v ?? []).map((p) => K`<line x1=${p.x} y1="0" x2=${p.x} y2=${t.h} class="grid"></line>`)}
             <g mask=${o > 0 ? `url(#bm-${t.id})` : _}>${t.body}</g>
             ${n ? _ : K`<line x1=${h} y1="0" x2=${h} y2=${t.h} class="cursor"></line>`}
             ${c && !n ? K`<circle cx=${h} cy=${c.y} r="6" style="fill:var(--ed-text)"></circle>` : _}
@@ -7732,13 +7740,13 @@ const Jo = 5 * 6e4, _e = 48, gs = 60, Qo = 0, ti = (e) => class extends e {
       this._scrubTap?.id === t.id && this._scrubTap.index !== i(f) && (this._scrubTap.moved = !0), this._batScrub = { ...this._batScrub, [t.id]: f };
     }} @keydown=${d} />
         </div>
-        ${y ? m`<div class="bat-axis ticks">${y.map((p) => m`<span style="left:${((p.labelX ?? p.x) / (Z + Gt) * 100).toFixed(2)}%;transform:translateX(${p.labelX === void 0 && p.x < 8 ? "0" : p.labelX === void 0 && p.x > Z - 8 ? "-100%" : "-50%"})">${p.text}</span>`)}</div>` : m`<div class="bat-axis"><span>${t.from}</span><span>${t.to}</span></div>`}
+        ${v ? m`<div class="bat-axis ticks">${v.map((p) => m`<span style="left:${((p.labelX ?? p.x) / (Z + Gt) * 100).toFixed(2)}%;transform:translateX(${p.labelX === void 0 && p.x < 8 ? "0" : p.labelX === void 0 && p.x > Z - 8 ? "-100%" : "-50%"})">${p.text}</span>`)}</div>` : m`<div class="bat-axis"><span>${t.from}</span><span>${t.to}</span></div>`}
         ${t.panel ? n ? t.whole() : t.panel(r) : t.legend ?? _}`;
   }
   renderChartOrEmpty(t, a, s) {
     if (s) return this.renderChart(s);
     const n = this._batData[t]?.status === "loading" && !Object.keys(this._batData[t]?.parts ?? {}).length;
-    return m`<div class="bat-nodata" style="aspect-ratio:${Z} / ${a}">${n ? C : this.t.bat.noDataChart}</div>`;
+    return m`<div class="bat-nodata" style="aspect-ratio:${Z} / ${a}">${n ? A : this.t.bat.noDataChart}</div>`;
   }
   /** Nabití a výkon: the line of the charge above, the bars of the power around its own zero axis below. */
   levelChart(t) {
@@ -7748,11 +7756,11 @@ const Jo = 5 * 6e4, _e = 48, gs = 60, Qo = 0, ti = (e) => class extends e {
     if (!l.some((T) => T !== void 0) && !d.some((T) => T !== void 0)) return;
     const h = V(this.hass, a.state_of_charge), c = V(this.hass, a.power);
     h !== void 0 && (l[_e - 1] = h), c !== void 0 && (d[_e - 1] = -c / 1e3);
-    const u = _e, g = (T) => I(T / (u - 1) * Z), y = (T) => I(98 - ot(T, 0, 100) / 100 * 90), v = we(Math.max(1, ...d.map((T) => Math.abs(T ?? 0)))), b = 172, p = (T) => I(b - ot(T, -v, v) / v * 44), f = 4.2, x = d.map((T, S) => {
+    const u = _e, g = (T) => I(T / (u - 1) * Z), v = (T) => I(98 - ot(T, 0, 100) / 100 * 90), y = we(Math.max(1, ...d.map((T) => Math.abs(T ?? 0)))), b = 172, p = (T) => I(b - ot(T, -y, y) / y * 44), f = 4.2, x = d.map((T, S) => {
       if (T === void 0) return _;
-      const A = Math.min(b, p(T)), j = Math.max(1.5, Math.abs(p(T) - b));
-      return K`<rect x=${I(g(S) - f / 2)} y=${T >= 0 ? A : b} width=${f} height=${I(j)} rx="1.5" style="fill:${T >= 0 ? "var(--ed-battery)" : "var(--ed-discharge)"}"></rect>`;
-    }), k = ge(l, g, y), w = Ye(l, g, y, 98), L = (T) => `${q(T, T % 1 === 0 ? 0 : 1)} kW`;
+      const C = Math.min(b, p(T)), j = Math.max(1.5, Math.abs(p(T) - b));
+      return K`<rect x=${I(g(S) - f / 2)} y=${T >= 0 ? C : b} width=${f} height=${I(j)} rx="1.5" style="fill:${T >= 0 ? "var(--ed-battery)" : "var(--ed-discharge)"}"></rect>`;
+    }), k = ge(l, g, v), w = Ye(l, g, v, 98), E = (T) => `${q(T, T % 1 === 0 ? 0 : 1)} kW`;
     return {
       id: "level",
       h: 224,
@@ -7764,17 +7772,17 @@ const Jo = 5 * 6e4, _e = 48, gs = 60, Qo = 0, ti = (e) => class extends e {
         { y: 8, text: U(100) },
         { y: 53, text: U(50) },
         { y: 98, text: U(0) },
-        { y: b - 44, text: `+${L(v)}` },
+        { y: b - 44, text: `+${E(y)}` },
         { y: b, text: "0" },
-        { y: b + 44, text: `−${L(v)}` }
+        { y: b + 44, text: `−${E(y)}` }
       ],
       body: K`<defs><linearGradient id="bl-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.22"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient></defs>
           <path d=${w} fill="url(#bl-area)"></path>
           <path d=${k} fill="none" style="stroke:var(--ed-text)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>${x}`,
-      dot: (T) => l[T] === void 0 ? void 0 : { y: y(l[T]), color: "var(--ed-text)" },
+      dot: (T) => l[T] === void 0 ? void 0 : { y: v(l[T]), color: "var(--ed-text)" },
       read: (T) => {
-        const S = d[T], A = S === void 0 ? C : Math.abs(S) < t.num.flows.idle_threshold / 1e3 ? this.t.bat.status.idle.toLowerCase() : `${S > 0 ? this.t.bat.charging : this.t.bat.discharging} ${rt(Math.abs(S) * 1e3, "kW")}`;
-        return `${this.back((1 - T / (u - 1)) * o * 60)} · ${l[T] === void 0 ? C : U(l[T])} · ${A}`;
+        const S = d[T], C = S === void 0 ? A : Math.abs(S) < t.num.flows.idle_threshold / 1e3 ? this.t.bat.status.idle.toLowerCase() : `${S > 0 ? this.t.bat.charging : this.t.bat.discharging} ${rt(Math.abs(S) * 1e3, "kW")}`;
+        return `${this.back((1 - T / (u - 1)) * o * 60)} · ${l[T] === void 0 ? A : U(l[T])} · ${C}`;
       },
       from: `−${o} h`,
       to: this.t.bat.now,
@@ -7785,15 +7793,15 @@ const Jo = 5 * 6e4, _e = 48, gs = 60, Qo = 0, ti = (e) => class extends e {
   energyChart(t, a) {
     const s = t.entities.battery, n = `hist:${a}`, o = this._batData[n];
     if (!o) return;
-    const i = this.histWindow(a, o.at), r = a === "1d", l = i.bins, d = r ? at : Pt, h = i.start + l * d, c = r ? 0 : 6 * at, u = this.batRows(n, "energy", s.total_charge), g = this.batRows(n, "energy", s.total_discharge), y = Lt(u, "change", i.start, h, l, "sum", c), v = Lt(g, "change", i.start, h, l, "sum", c);
-    if (!y.some(($) => $ !== void 0) && !v.some(($) => $ !== void 0)) return;
-    const b = y.map(($) => $ ?? 0), p = v.map(($) => $ ?? 0), f = we(Math.max(0.5, ...b, ...p)), x = r ? 3 : l <= 7 ? 10 : 2, k = (Z - (l - 1) * x) / l, w = ($) => I($ * (k + x) + k / 2), L = 100, T = ($) => ot($, 0, f) / f * 92, S = b.flatMap(($, z) => {
+    const i = this.histWindow(a, o.at), r = a === "1d", l = i.bins, d = r ? at : Pt, h = i.start + l * d, c = r ? 0 : 6 * at, u = this.batRows(n, "energy", s.total_charge), g = this.batRows(n, "energy", s.total_discharge), v = Lt(u, "change", i.start, h, l, "sum", c), y = Lt(g, "change", i.start, h, l, "sum", c);
+    if (!v.some(($) => $ !== void 0) && !y.some(($) => $ !== void 0)) return;
+    const b = v.map(($) => $ ?? 0), p = y.map(($) => $ ?? 0), f = we(Math.max(0.5, ...b, ...p)), x = r ? 3 : l <= 7 ? 10 : 2, k = (Z - (l - 1) * x) / l, w = ($) => I($ * (k + x) + k / 2), E = 100, T = ($) => ot($, 0, f) / f * 92, S = b.flatMap(($, z) => {
       const tt = p[z], P = z === l - 1 ? 1 : 0.85;
       return [
-        K`<rect x=${I(z * (k + x))} y=${I(L - Math.max($ > 0 ? 1 : 0, T($)))} width=${I(k)} height=${I(Math.max($ > 0 ? 1 : 0, T($)))} rx="2" style="fill:var(--ed-battery);fill-opacity:${P}"></rect>`,
-        K`<rect x=${I(z * (k + x))} y=${L} width=${I(k)} height=${I(Math.max(tt > 0 ? 1 : 0, T(tt)))} rx="2" style="fill:var(--ed-discharge);fill-opacity:${P}"></rect>`
+        K`<rect x=${I(z * (k + x))} y=${I(E - Math.max($ > 0 ? 1 : 0, T($)))} width=${I(k)} height=${I(Math.max($ > 0 ? 1 : 0, T($)))} rx="2" style="fill:var(--ed-battery);fill-opacity:${P}"></rect>`,
+        K`<rect x=${I(z * (k + x))} y=${E} width=${I(k)} height=${I(Math.max(tt > 0 ? 1 : 0, T(tt)))} rx="2" style="fill:var(--ed-discharge);fill-opacity:${P}"></rect>`
       ];
-    }), A = ($) => I(L - ot($, -f, f) / f * 92), j = b.map(($, z) => $ - p[z]), M = r ? 2 : 1, E = ($) => `${$ >= 0 ? "+" : "−"}${q(Math.abs($), M)}`, R = ($) => r ? st(i.start + $ * at) : Te(i.start + $ * Pt);
+    }), C = ($) => I(E - ot($, -f, f) / f * 92), j = b.map(($, z) => $ - p[z]), M = r ? 2 : 1, L = ($) => `${$ >= 0 ? "+" : "−"}${q(Math.abs($), M)}`, R = ($) => r ? st(i.start + $ * at) : Te(i.start + $ * Pt);
     return {
       charged: b,
       discharged: p,
@@ -7802,17 +7810,17 @@ const Jo = 5 * 6e4, _e = 48, gs = 60, Qo = 0, ti = (e) => class extends e {
         h: 200,
         n: l,
         x: w,
-        grid: [{ y: L, strong: !0 }, { y: 8 }, { y: 192 }],
-        labels: [{ y: 8, text: `+${q(f, f % 1 === 0 ? 0 : 1)}` }, { y: L, text: "0" }, { y: 192, text: `−${q(f, f % 1 === 0 ? 0 : 1)}` }],
+        grid: [{ y: E, strong: !0 }, { y: 8 }, { y: 192 }],
+        labels: [{ y: 8, text: `+${q(f, f % 1 === 0 ? 0 : 1)}` }, { y: E, text: "0" }, { y: 192, text: `−${q(f, f % 1 === 0 ? 0 : 1)}` }],
         time: { start: i.start, end: h, slot: d },
-        valueNum: ($) => (L - $) / 92 * f,
+        valueNum: ($) => (E - $) / 92 * f,
         valueAt: ($) => {
-          const z = (L - $) / 92 * f;
+          const z = (E - $) / 92 * f;
           return Math.abs(z) < 1e-9 ? void 0 : `${z > 0 ? "+" : "−"}${q(Math.abs(z), Math.abs(z) % 1 === 0 ? 0 : Math.abs(z * 10) % 1 < 1e-6 ? 1 : 2)}`;
         },
-        body: K`${S}<path d=${ge(j, w, A)} fill="none" style="stroke:var(--ed-text)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>`,
-        dot: ($) => ({ y: A(j[$]), color: "var(--ed-text)" }),
-        read: ($) => `${R($)} · ${E(b[$])} / ${E(-p[$])} · ${this.t.bat.net} ${E(j[$])} kWh`,
+        body: K`${S}<path d=${ge(j, w, C)} fill="none" style="stroke:var(--ed-text)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>`,
+        dot: ($) => ({ y: C(j[$]), color: "var(--ed-text)" }),
+        read: ($) => `${R($)} · ${L(b[$])} / ${L(-p[$])} · ${this.t.bat.net} ${L(j[$])} kWh`,
         from: r ? "−24 h" : Te(i.start),
         to: this.t.bat.today,
         legend: m`<div class="bat-legend wrap"><span><i class="dot" style="background:var(--ed-battery)"></i>${this.t.bat.charged.toLowerCase()}</span><span><i class="dot" style="background:var(--ed-discharge)"></i>${this.t.bat.discharged.toLowerCase()}</span><span><i class="bar" style="background:var(--ed-text)"></i>${this.t.bat.net}</span></div>`
@@ -7827,31 +7835,31 @@ const Jo = 5 * 6e4, _e = 48, gs = 60, Qo = 0, ti = (e) => class extends e {
   balanceChart(t, a) {
     const s = t.entities.battery, n = `health:${a}`, o = this._batData[n];
     if (!o) return;
-    const i = ie[a], r = o.at, l = r - i * Pt, d = gs, h = (M) => Lt(this.batRows(n, "health", M), "mean", l, r, d), c = h(s.min_cell_voltage), u = h(s.max_cell_voltage), g = c.map((M, E) => M === void 0 || u[E] === void 0 ? void 0 : Math.max(0, (u[E] - M) * 1e3)), y = g.filter((M) => M !== void 0);
-    if (!y.length) return;
-    const { imbalance_good: v, imbalance_warn: b } = t.num.battery, p = Math.max(v > 0 ? v * 1.5 : 10, Math.max(...y) * 1.2), f = (M) => I(130 - ot(M, 0, p) / p * 120), x = (M) => I(M / (d - 1) * Z), k = (M) => this.back((1 - M / (d - 1)) * i * 24 * 60), w = this.t.bat.health, L = "var(--ed-battery)", T = "var(--ed-warning)", S = (M) => M > b ? T : L, A = `bg-${a}`, j = ot(1 - (130 - f(b)) / 120, 0, 1);
+    const i = ie[a], r = o.at, l = r - i * Pt, d = gs, h = (M) => Lt(this.batRows(n, "health", M), "mean", l, r, d), c = h(s.min_cell_voltage), u = h(s.max_cell_voltage), g = c.map((M, L) => M === void 0 || u[L] === void 0 ? void 0 : Math.max(0, (u[L] - M) * 1e3)), v = g.filter((M) => M !== void 0);
+    if (!v.length) return;
+    const { imbalance_good: y, imbalance_warn: b } = t.num.battery, p = Math.max(y > 0 ? y * 1.5 : 10, Math.max(...v) * 1.2), f = (M) => I(130 - ot(M, 0, p) / p * 120), x = (M) => I(M / (d - 1) * Z), k = (M) => this.back((1 - M / (d - 1)) * i * 24 * 60), w = this.t.bat.health, E = "var(--ed-battery)", T = "var(--ed-warning)", S = (M) => M > b ? T : E, C = `bg-${a}`, j = ot(1 - (130 - f(b)) / 120, 0, 1);
     return {
       id: "health-gap",
       h: 140,
       n: d,
       x,
       time: { start: l, end: r },
-      grid: [{ y: 10 }, { y: f(v) }, { y: 130, strong: !0 }],
-      labels: [{ y: 10, text: `${O(p)} mV` }, { y: f(v), text: `${O(v)} mV` }, { y: 130, text: "0" }],
+      grid: [{ y: 10 }, { y: f(y) }, { y: 130, strong: !0 }],
+      labels: [{ y: 10, text: `${O(p)} mV` }, { y: f(y), text: `${O(y)} mV` }, { y: 130, text: "0" }],
       body: K`<defs>
-            <linearGradient id=${A} gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="130">
+            <linearGradient id=${C} gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="130">
               <stop offset=${j} stop-color="#FF9230"></stop><stop offset=${j} stop-color="#30D158"></stop>
             </linearGradient>
-            <linearGradient id=${A}-area x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.18"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+            <linearGradient id=${C}-area x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.18"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
           </defs>
-          <rect x="0" y=${f(v)} width=${Z} height=${I(130 - f(v))} style="fill:${L};fill-opacity:0.12"></rect>
-          <path d=${Ye(g, x, f, 130)} fill="url(#${A}-area)"></path>
-          <path d=${ge(g, x, f)} fill="none" stroke="url(#${A})" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>`,
+          <rect x="0" y=${f(y)} width=${Z} height=${I(130 - f(y))} style="fill:${E};fill-opacity:0.12"></rect>
+          <path d=${Ye(g, x, f, 130)} fill="url(#${C}-area)"></path>
+          <path d=${ge(g, x, f)} fill="none" stroke="url(#${C})" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>`,
       dot: (M) => g[M] === void 0 ? void 0 : { y: f(g[M]), color: S(g[M]) },
-      read: (M) => g[M] === void 0 ? `${k(M)} · ${C}` : `${k(M)} · ${w.difference} ${O(g[M])} mV · ${w.min} ${q(c[M], 3)} V · ${w.max} ${q(u[M], 3)} V`,
+      read: (M) => g[M] === void 0 ? `${k(M)} · ${A}` : `${k(M)} · ${w.difference} ${O(g[M])} mV · ${w.min} ${q(c[M], 3)} V · ${w.max} ${q(u[M], 3)} V`,
       from: i === 1 ? "−24 h" : `−${i} d`,
       to: this.t.bat.today,
-      legend: m`<div class="bat-legend"><span><i class="swatch" style="background:${L};opacity:0.35"></i>${w.excellentZone(`${O(v)} mV`)}</span></div>`
+      legend: m`<div class="bat-legend"><span><i class="swatch" style="background:${E};opacity:0.35"></i>${w.excellentZone(`${O(y)} mV`)}</span></div>`
     };
   }
   /** A line (and band) chart of the health rows (temperature, life) with an auto-scaled vertical axis. */
@@ -7859,21 +7867,21 @@ const Jo = 5 * 6e4, _e = 48, gs = 60, Qo = 0, ti = (e) => class extends e {
     if (t === "gap") return this.balanceChart(a, s);
     const n = a.entities.battery, o = `health:${s}`, i = this._batData[o];
     if (!i) return;
-    const r = ie[s], l = i.at, d = l - r * Pt, h = gs, c = (j) => this.batRows(o, "health", j), u = (j) => Lt(c(j), "mean", d, l, h), g = (j) => I(j / (h - 1) * Z), y = (j) => this.back((1 - j / (h - 1)) * r * 24 * 60), v = r === 1 ? "−24 h" : `−${r} d`;
+    const r = ie[s], l = i.at, d = l - r * Pt, h = gs, c = (j) => this.batRows(o, "health", j), u = (j) => Lt(c(j), "mean", d, l, h), g = (j) => I(j / (h - 1) * Z), v = (j) => this.back((1 - j / (h - 1)) * r * 24 * 60), y = r === 1 ? "−24 h" : `−${r} d`;
     let b;
     if (t === "temp") {
-      const j = u(n.min_cell_temperature), M = u(n.max_cell_temperature), E = u(n.temperature);
+      const j = u(n.min_cell_temperature), M = u(n.max_cell_temperature), L = u(n.temperature);
       b = {
         low: j,
         high: M,
-        line: E,
+        line: L,
         minSpan: 6,
         colour: "var(--ed-sun)",
         text: (R) => `${O(R)} °C`,
         mid: (R) => `${O(R)} °C`,
         read: (R) => {
-          const $ = [j[R] === void 0 ? void 0 : `${this.t.bat.health.min} ${q(j[R], 1)}`, E[R] === void 0 ? void 0 : `${this.t.bat.health.battery.toLowerCase()} ${q(E[R], 1)}`, M[R] === void 0 ? void 0 : `${this.t.bat.health.max} ${q(M[R], 1)}`].filter(Boolean);
-          return `${y(R)} · ${$.length ? `${$.join(" · ")} °C` : C}`;
+          const $ = [j[R] === void 0 ? void 0 : `${this.t.bat.health.min} ${q(j[R], 1)}`, L[R] === void 0 ? void 0 : `${this.t.bat.health.battery.toLowerCase()} ${q(L[R], 1)}`, M[R] === void 0 ? void 0 : `${this.t.bat.health.max} ${q(M[R], 1)}`].filter(Boolean);
+          return `${v(R)} · ${$.length ? `${$.join(" · ")} °C` : A}`;
         },
         legend: m`<div class="bat-legend"><span><i class="swatch" style="background:var(--ed-sun)"></i>${this.t.bat.health.rangeLegend}</span><span><i class="bar" style="background:var(--ed-sun)"></i>${this.t.bat.health.battery.toLowerCase()}</span></div>`
       };
@@ -7887,7 +7895,7 @@ const Jo = 5 * 6e4, _e = 48, gs = 60, Qo = 0, ti = (e) => class extends e {
         colour: "var(--ed-battery)",
         text: (M) => O(M, 1),
         mid: (M) => O(M, 1),
-        read: (M) => `${y(M)} · ${j[M] === void 0 ? C : this.t.bat.health.cycles(q(j[M], 1))}`
+        read: (M) => `${v(M)} · ${j[M] === void 0 ? A : this.t.bat.health.cycles(q(j[M], 1))}`
       };
     }
     const p = Vo([...b.low, ...b.high], b.minSpan);
@@ -7895,7 +7903,7 @@ const Jo = 5 * 6e4, _e = 48, gs = 60, Qo = 0, ti = (e) => class extends e {
     const f = qs(p.hi - p.lo, 4), x = Math.floor(p.lo / f + 1e-9) * f;
     let k = Math.ceil(p.hi / f - 1e-9) * f;
     Math.round((k - x) / f) % 2 === 1 && (k += f);
-    const w = { lo: x, hi: k }, L = (j) => I(130 - (ot(j, w.lo, w.hi) - w.lo) / (w.hi - w.lo) * 120), T = t === "life" ? "" : Zs(b.low, b.high, g, L), S = b.line ? ge(b.line, g, L) : "", A = b.colour;
+    const w = { lo: x, hi: k }, E = (j) => I(130 - (ot(j, w.lo, w.hi) - w.lo) / (w.hi - w.lo) * 120), T = t === "life" ? "" : Zs(b.low, b.high, g, E), S = b.line ? ge(b.line, g, E) : "", C = b.colour;
     return {
       id: `health-${t}`,
       h: 140,
@@ -7904,10 +7912,10 @@ const Jo = 5 * 6e4, _e = 48, gs = 60, Qo = 0, ti = (e) => class extends e {
       time: { start: d, end: l },
       grid: [{ y: 10 }, { y: 70 }, { y: 130 }],
       labels: [{ y: 10, text: b.text(w.hi) }, { y: 70, text: b.mid((w.hi + w.lo) / 2) }, { y: 130, text: b.text(w.lo) }],
-      body: K`<path d=${T} style="fill:${A};fill-opacity:0.22"></path><path d=${S} fill="none" style="stroke:${A}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>`,
-      dot: (j) => b.line?.[j] === void 0 ? void 0 : { y: L(b.line[j]), color: A },
+      body: K`<path d=${T} style="fill:${C};fill-opacity:0.22"></path><path d=${S} fill="none" style="stroke:${C}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>`,
+      dot: (j) => b.line?.[j] === void 0 ? void 0 : { y: E(b.line[j]), color: C },
       read: b.read,
-      from: v,
+      from: y,
       to: this.t.bat.today,
       legend: b.legend
     };
@@ -7933,113 +7941,113 @@ const Jo = 5 * 6e4, _e = 48, gs = 60, Qo = 0, ti = (e) => class extends e {
     return m`<ed-segmented .options=${s} .value=${this.batRange(t)} label=${a.bat.rangeLabel} @hdk-select=${(n) => this.setBatRange(n.detail.value)}></ed-segmented>`;
   }
   renderBatteryNow(t, a) {
-    const s = this.t, n = t.entities.battery, o = a.soc, i = this.batState(a, t), r = this.batSigned(a), l = r === void 0 ? void 0 : Math.abs(r) * 1e3, d = "kW", h = V(this.hass, n.current), c = V(this.hass, n.voltage), u = l === void 0 ? void 0 : l / 1e3 / t.num.battery.capacity, g = i === "idle", y = i === "charging" ? s.pop.charging(rt(a.batIn ?? 0, d)) : i === "discharging" ? s.pop.discharging(rt(a.batDis ?? 0, d)) : i === "idle" ? s.bat.status.idle.toLowerCase() : s.noData, v = this.batEstimate(a, t), b = this.today(t), p = [
-      { label: s.bat.live.power, value: l === void 0 ? C : g ? "0 kW" : rt(l, d), sub: i === void 0 ? "" : s.bat.status[i] },
-      { label: s.bat.live.current, value: h === void 0 ? C : `${q(Math.abs(h), 1)} A`, sub: h === void 0 || g || i === void 0 ? "" : i === "charging" ? s.bat.live.chargeCurrent : s.bat.live.dischargeCurrent },
-      { label: s.bat.live.voltage, value: c === void 0 ? C : `${q(c, 1)} V`, sub: s.bat.live.ofBattery },
-      { label: s.bat.live.load, value: u === void 0 ? C : `${q(u, 2)} C`, sub: s.bat.live.loadSub }
-    ], f = b.bchg, x = b.bdis, k = f !== void 0 && x !== void 0 ? f - x : void 0, w = ["6h", "24h"].map((L) => ({ value: L, label: s.bat.spans[L] }));
+    const s = this.t, n = t.entities.battery, o = a.soc, i = this.batState(a, t), r = this.batSigned(a), l = r === void 0 ? void 0 : Math.abs(r) * 1e3, d = "kW", h = V(this.hass, n.current), c = V(this.hass, n.voltage), u = l === void 0 ? void 0 : l / 1e3 / t.num.battery.capacity, g = i === "idle", v = i === "charging" ? s.pop.charging(rt(a.batIn ?? 0, d)) : i === "discharging" ? s.pop.discharging(rt(a.batDis ?? 0, d)) : i === "idle" ? s.bat.status.idle.toLowerCase() : s.noData, y = this.batEstimate(a, t), b = this.today(t), p = [
+      { label: s.bat.live.power, value: l === void 0 ? A : g ? "0 kW" : rt(l, d), sub: i === void 0 ? "" : s.bat.status[i] },
+      { label: s.bat.live.current, value: h === void 0 ? A : `${q(Math.abs(h), 1)} A`, sub: h === void 0 || g || i === void 0 ? "" : i === "charging" ? s.bat.live.chargeCurrent : s.bat.live.dischargeCurrent },
+      { label: s.bat.live.voltage, value: c === void 0 ? A : `${q(c, 1)} V`, sub: s.bat.live.ofBattery },
+      { label: s.bat.live.load, value: u === void 0 ? A : `${q(u, 2)} C`, sub: s.bat.live.loadSub }
+    ], f = b.bchg, x = b.bdis, k = f !== void 0 && x !== void 0 ? f - x : void 0, w = ["6h", "24h"].map((E) => ({ value: E, label: s.bat.spans[E] }));
     return m`<div class="bat-card">
-          <div class="bat-card-head"><div><span class="bat-cap">${s.bat.level}</span><span class="bat-sub">${y}</span></div><span class="bat-huge">${o === void 0 ? C : U(o)}</span></div>
+          <div class="bat-card-head"><div><span class="bat-cap">${s.bat.level}</span><span class="bat-sub">${v}</span></div><span class="bat-huge">${o === void 0 ? A : U(o)}</span></div>
           ${this.renderGauge(o, t, 32)}
-          ${v ? m`<p class="bat-estimate plain">${v}</p>` : _}
+          ${y ? m`<p class="bat-estimate plain">${y}</p>` : _}
         </div>
-        <div class="bat-kpis">${p.map((L) => m`<div class="bat-kpi"><span class="sub">${L.label}</span><span class="val">${L.value}</span><span class="sub">${L.sub}</span></div>`)}</div>
+        <div class="bat-kpis">${p.map((E) => m`<div class="bat-kpi"><span class="sub">${E.label}</span><span class="val">${E.value}</span><span class="sub">${E.sub}</span></div>`)}</div>
         <div class="bat-card">
           <span class="bat-cap">${s.bat.levelChart}</span>
-          <ed-segmented .options=${w} .value=${this._batSpan} label=${s.bat.spanLabel} @hdk-select=${(L) => {
-      this._batSpan = L.detail.value, this._batScrub = { ...this._batScrub, level: 100 };
+          <ed-segmented .options=${w} .value=${this._batSpan} label=${s.bat.spanLabel} @hdk-select=${(E) => {
+      this._batSpan = E.detail.value, this._batScrub = { ...this._batScrub, level: 100 };
     }}></ed-segmented>
           ${this.renderChartOrEmpty(`day:${this._batSpan}`, 210, this.levelChart(t))}
         </div>
         <div class="bat-card">
           <span class="bat-cap">${s.bat.energyToday}</span>
-          <div class="bat-two"><div><span class="sub">${s.bat.charged}</span><span class="val">${f === void 0 ? C : `${nt(f)} kWh`}</span></div><div><span class="sub">${s.bat.discharged}</span><span class="val">${x === void 0 ? C : `${nt(x)} kWh`}</span></div></div>
+          <div class="bat-two"><div><span class="sub">${s.bat.charged}</span><span class="val">${f === void 0 ? A : `${nt(f)} kWh`}</span></div><div><span class="sub">${s.bat.discharged}</span><span class="val">${x === void 0 ? A : `${nt(x)} kWh`}</span></div></div>
           <div class="bat-split" aria-hidden="true">${f !== void 0 && x !== void 0 && f + x > 0 ? m`${f > 0 ? m`<i style="flex:${f.toFixed(3)} 1 0;background:var(--ed-battery)"></i>` : _}${x > 0 ? m`<i style="flex:${x.toFixed(3)} 1 0;background:var(--ed-discharge)"></i>` : _}` : _}</div>
-          <p class="bat-sub">${k === void 0 ? C : s.bat.netStored(`${k >= 0 ? "+" : "−"}${nt(Math.abs(k))} kWh`)}</p>
+          <p class="bat-sub">${k === void 0 ? A : s.bat.netStored(`${k >= 0 ? "+" : "−"}${nt(Math.abs(k))} kWh`)}</p>
         </div>`;
   }
   renderBatteryHistory(t, a) {
-    const s = this.t, n = t.entities.battery, o = this.batRange(t), i = `hist:${o}`, r = this.energyChart(t, o), l = r ? r.charged.reduce((S, A) => S + A, 0) : void 0, d = r ? r.discharged.reduce((S, A) => S + A, 0) : void 0, h = s.bat.kpi.over(o === "1d" ? "24 h" : s.bat.ranges[o].toLowerCase()), c = this._batData[i], u = ie[o], g = this.batRows(i, "level", n.state_of_charge), y = this.batRows(i, "level", n.power), v = Et(g, "min") ? Math.min(...(g ?? []).map((S) => S.min).filter((S) => typeof S == "number")) : void 0, b = Et(y, "max") || Et(y, "min") ? Math.max(...(y ?? []).flatMap((S) => [S.max, S.min]).filter((S) => typeof S == "number").map((S) => Math.abs(S))) : void 0, p = `${q(t.num.battery.capacity, t.num.battery.capacity % 1 === 0 ? 0 : 1)} kWh`, f = C, x = [
+    const s = this.t, n = t.entities.battery, o = this.batRange(t), i = `hist:${o}`, r = this.energyChart(t, o), l = r ? r.charged.reduce((S, C) => S + C, 0) : void 0, d = r ? r.discharged.reduce((S, C) => S + C, 0) : void 0, h = s.bat.kpi.over(o === "1d" ? "24 h" : s.bat.ranges[o].toLowerCase()), c = this._batData[i], u = ie[o], g = this.batRows(i, "level", n.state_of_charge), v = this.batRows(i, "level", n.power), y = Et(g, "min") ? Math.min(...(g ?? []).map((S) => S.min).filter((S) => typeof S == "number")) : void 0, b = Et(v, "max") || Et(v, "min") ? Math.max(...(v ?? []).flatMap((S) => [S.max, S.min]).filter((S) => typeof S == "number").map((S) => Math.abs(S))) : void 0, p = `${q(t.num.battery.capacity, t.num.battery.capacity % 1 === 0 ? 0 : 1)} kWh`, f = A, x = [
       { label: s.bat.charged, value: l === void 0 ? f : `${q(l, o === "1d" ? 1 : 0)} kWh`, sub: h },
       { label: s.bat.discharged, value: d === void 0 ? f : `${q(d, o === "1d" ? 1 : 0)} kWh`, sub: h },
       { label: s.bat.kpi.efficiency, value: l && d !== void 0 ? U(q(d / l * 100, 1)) : f, sub: s.bat.kpi.efficiencySub },
       { label: s.bat.kpi.cycles, value: d === void 0 ? f : q(d / t.num.battery.capacity, 1), sub: s.bat.kpi.cyclesSub(p) },
-      { label: s.bat.kpi.lowest, value: v === void 0 ? f : U(v), sub: s.bat.kpi.lowestSub },
+      { label: s.bat.kpi.lowest, value: y === void 0 ? f : U(y), sub: s.bat.kpi.lowestSub },
       { label: s.bat.kpi.peak, value: b === void 0 ? f : rt(b, "kW"), sub: s.bat.kpi.peakSub }
-    ], w = Lt(g, "mean", this.histWindow(o, c?.at ?? Date.now()).start, c?.at ?? Date.now(), Math.max(1, u * 24)).filter((S) => S !== void 0), L = [0, 20, 40, 60, 80, 100], T = L.slice(0, 5).map((S, A) => w.length ? Math.round(w.filter((j) => A === 4 ? j >= S : j >= S && j < L[A + 1]).length / w.length * 100) : void 0);
+    ], w = Lt(g, "mean", this.histWindow(o, c?.at ?? Date.now()).start, c?.at ?? Date.now(), Math.max(1, u * 24)).filter((S) => S !== void 0), E = [0, 20, 40, 60, 80, 100], T = E.slice(0, 5).map((S, C) => w.length ? Math.round(w.filter((j) => C === 4 ? j >= S : j >= S && j < E[C + 1]).length / w.length * 100) : void 0);
     return m`${this.renderRange(t)}
         <div class="bat-card"><span class="bat-cap">${Ct([o === "1d" ? s.bat.energyHours : s.bat.energyDays, m`<span class="unit">kWh</span>`])}</span>${this.renderChartOrEmpty(i, 200, r?.chart)}</div>
         <div class="bat-kpis">${x.map((S) => m`<div class="bat-kpi"><span class="sub">${S.label}</span><span class="val">${S.value}</span><span class="sub">${S.sub}</span></div>`)}</div>
         <div class="bat-card">
           <span class="bat-cap">${s.bat.bandsTitle}</span>
-          ${T.map((S, A) => m`<div class="bat-band"><span class="name">${L[A]}–${L[A + 1]} %</span><span class="track"><i style="width:${S ?? 0}%;background:${A === 0 ? "var(--ed-warning)" : "var(--ed-battery)"}"></i></span><span class="pct">${S === void 0 ? C : U(S)}</span></div>`)}
+          ${T.map((S, C) => m`<div class="bat-band"><span class="name">${E[C]}–${E[C + 1]} %</span><span class="track"><i style="width:${S ?? 0}%;background:${C === 0 ? "var(--ed-warning)" : "var(--ed-battery)"}"></i></span><span class="pct">${S === void 0 ? A : U(S)}</span></div>`)}
           <p class="bat-sub">${s.bat.bandsNote}</p>
         </div>`;
   }
   /** Text of an error or a warning entity: "" = none, undefined = no data. */
   batProblem(t) {
-    const a = pt(this.hass, t)?.state;
+    const a = ht(this.hass, t)?.state;
     if (!(a === void 0 || a === "unavailable" || a === "unknown"))
       return a === "" || a === "0" ? "" : a;
   }
   renderBatteryHealth(t, a) {
-    const s = this.t, n = t.entities.battery, o = s.bat.health, i = this.batRange(t), r = (E) => V(this.hass, E), l = r(n.state_of_health), d = r(n.min_cell_voltage), h = r(n.max_cell_voltage), c = r(n.min_cell_temperature), u = r(n.max_cell_temperature), g = this.batProblem(n.error), y = this.batProblem(n.warning), v = Qt(this.hass, n.total_charge), b = Qt(this.hass, n.total_discharge), p = t.num.battery, f = d !== void 0 && h !== void 0 ? (h - d) * 1e3 : void 0, x = f === void 0 ? void 0 : f <= p.imbalance_good ? "good" : f <= p.imbalance_warn ? "ok" : f <= p.imbalance_fault ? "warn" : "fault", k = x === "warn" || x === "fault" ? "var(--ed-warning)" : "var(--ed-pop-sec)", T = [l, d, h, c, u, a.soc].every((E) => E === void 0) && g === void 0 && y === void 0 ? { title: o.noData, sub: o.noDataSub, tone: "off", icon: "M5 12h14" } : g || y ? { title: g ? o.error(g) : o.warning(y), sub: o.problemSub, tone: "warn", icon: "M12 7v6M12 17h.01" } : { title: o.ok, sub: o.okSub, tone: "ok", icon: "M5 12.5l4.5 4.5L19 7.5" }, S = b === void 0 ? void 0 : b / p.capacity, A = [
-      { key: "soh", label: o.capacity, value: l === void 0 ? C : U(l), sub: l === void 0 ? s.noData : o.capacitySub(`${q(p.capacity * l / 100, 1)} kWh`, `${q(p.capacity, p.capacity % 1 === 0 ? 0 : 1)} kWh`), details: [] },
-      { key: "gap", label: o.balance, value: f === void 0 ? C : `${O(f)} mV`, word: x ? o.words[x] : void 0, sub: o.balanceSub, details: [] },
+    const s = this.t, n = t.entities.battery, o = s.bat.health, i = this.batRange(t), r = (L) => V(this.hass, L), l = r(n.state_of_health), d = r(n.min_cell_voltage), h = r(n.max_cell_voltage), c = r(n.min_cell_temperature), u = r(n.max_cell_temperature), g = this.batProblem(n.error), v = this.batProblem(n.warning), y = Qt(this.hass, n.total_charge), b = Qt(this.hass, n.total_discharge), p = t.num.battery, f = d !== void 0 && h !== void 0 ? (h - d) * 1e3 : void 0, x = f === void 0 ? void 0 : f <= p.imbalance_good ? "good" : f <= p.imbalance_warn ? "ok" : f <= p.imbalance_fault ? "warn" : "fault", k = x === "warn" || x === "fault" ? "var(--ed-warning)" : "var(--ed-pop-sec)", T = [l, d, h, c, u, a.soc].every((L) => L === void 0) && g === void 0 && v === void 0 ? { title: o.noData, sub: o.noDataSub, tone: "off", icon: "M5 12h14" } : g || v ? { title: g ? o.error(g) : o.warning(v), sub: o.problemSub, tone: "warn", icon: "M12 7v6M12 17h.01" } : { title: o.ok, sub: o.okSub, tone: "ok", icon: "M5 12.5l4.5 4.5L19 7.5" }, S = b === void 0 ? void 0 : b / p.capacity, C = [
+      { key: "soh", label: o.capacity, value: l === void 0 ? A : U(l), sub: l === void 0 ? s.noData : o.capacitySub(`${q(p.capacity * l / 100, 1)} kWh`, `${q(p.capacity, p.capacity % 1 === 0 ? 0 : 1)} kWh`), details: [] },
+      { key: "gap", label: o.balance, value: f === void 0 ? A : `${O(f)} mV`, word: x ? o.words[x] : void 0, sub: o.balanceSub, details: [] },
       {
         key: "temp",
         label: o.temperature,
-        value: u === void 0 ? C : `${O(u)} °C`,
+        value: u === void 0 ? A : `${O(u)} °C`,
         sub: u !== void 0 && c !== void 0 ? o.temperatureSub(`${O(u - c)} °C`) : s.noData,
         details: [
           [o.battery, n.temperature],
           [o.inverterAir, n.inverter_temperature_air],
           [o.inverterRadiator, n.inverter_temperature_radiator]
-        ].filter(([, E]) => E).map(([E, R]) => ({ label: E, value: r(R) === void 0 ? C : `${q(r(R), 1)} °C` }))
+        ].filter(([, L]) => L).map(([L, R]) => ({ label: L, value: r(R) === void 0 ? A : `${q(r(R), 1)} °C` }))
       },
       {
         key: "life",
         label: o.life,
-        value: S === void 0 ? C : o.cycles(O(S)),
-        sub: v && b !== void 0 ? o.lifeSub(U(q(b / v * 100, 1))) : s.noData,
+        value: S === void 0 ? A : o.cycles(O(S)),
+        sub: y && b !== void 0 ? o.lifeSub(U(q(b / y * 100, 1))) : s.noData,
         details: [
-          { label: o.totalCharged, value: v === void 0 ? C : `${O(v)} kWh` },
-          { label: o.totalDischarged, value: b === void 0 ? C : `${O(b)} kWh` }
+          { label: o.totalCharged, value: y === void 0 ? A : `${O(y)} kWh` },
+          { label: o.totalDischarged, value: b === void 0 ? A : `${O(b)} kWh` }
         ]
       }
-    ], j = (E) => E ? ei(this.hass, E) : void 0, M = [];
-    if (n.mode && M.push({ label: o.mode, value: j(n.mode) ?? C }), n.charge_limit && M.push({ label: o.chargeLimit, value: r(n.charge_limit) === void 0 ? C : `${O(r(n.charge_limit))} A` }), n.discharge_limit && M.push({ label: o.dischargeLimit, value: r(n.discharge_limit) === void 0 ? C : `${O(r(n.discharge_limit))} A` }), n.error || n.warning) {
-      const E = [g, y].filter(Boolean).join(", ");
-      M.push({ label: o.errors, value: g === void 0 && y === void 0 ? C : E || o.none, warn: !!E });
+    ], j = (L) => L ? ei(this.hass, L) : void 0, M = [];
+    if (n.mode && M.push({ label: o.mode, value: j(n.mode) ?? A }), n.charge_limit && M.push({ label: o.chargeLimit, value: r(n.charge_limit) === void 0 ? A : `${O(r(n.charge_limit))} A` }), n.discharge_limit && M.push({ label: o.dischargeLimit, value: r(n.discharge_limit) === void 0 ? A : `${O(r(n.discharge_limit))} A` }), n.error || n.warning) {
+      const L = [g, v].filter(Boolean).join(", ");
+      M.push({ label: o.errors, value: g === void 0 && v === void 0 ? A : L || o.none, warn: !!L });
     }
     return m`${this.renderRange(t)}
         <div class="bat-card row">
           <span class="bat-badge ${T.tone}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d=${T.icon}></path></svg></span>
           <div class="bat-col"><span class="bat-title ${T.tone}">${T.title}</span><span class="bat-sub">${T.sub}</span></div>
         </div>
-        ${A.map((E) => {
-      const R = E.key !== "soh" && this._batOpen === E.key, $ = R ? this.healthChart(E.key, t, i) : void 0;
+        ${C.map((L) => {
+      const R = L.key !== "soh" && this._batOpen === L.key, $ = R ? this.healthChart(L.key, t, i) : void 0;
       return m`<div class="bat-card flush">
-            <button type="button" class="bat-row" ?disabled=${E.key === "soh"} aria-expanded=${E.key === "soh" ? _ : R ? "true" : "false"}
+            <button type="button" class="bat-row" ?disabled=${L.key === "soh"} aria-expanded=${L.key === "soh" ? _ : R ? "true" : "false"}
               @click=${() => {
-        E.key !== "soh" && (this._batOpen = R ? void 0 : E.key, this._batScrub = {});
+        L.key !== "soh" && (this._batOpen = R ? void 0 : L.key, this._batScrub = {});
       }}>
-              <span class="bat-col"><span class="bat-label">${E.label}</span><span class="bat-sub">${E.sub}</span></span>
-              <span class="bat-value">${E.value}</span>${E.word ? m`<span class="bat-word" style="color:${k}">${E.word}</span>` : _}
-              ${E.key === "soh" ? _ : m`<svg class="chev ${R ? "open" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"></path></svg>`}
+              <span class="bat-col"><span class="bat-label">${L.label}</span><span class="bat-sub">${L.sub}</span></span>
+              <span class="bat-value">${L.value}</span>${L.word ? m`<span class="bat-word" style="color:${k}">${L.word}</span>` : _}
+              ${L.key === "soh" ? _ : m`<svg class="chev ${R ? "open" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"></path></svg>`}
             </button>
             ${R ? m`<div class="bat-body">
                   ${this.renderChartOrEmpty(`health:${i}`, 140, $)}
-                  ${E.details.length ? m`<div class="bat-list">${E.details.map((z) => m`<div class="bat-line"><span>${z.label}</span><b>${z.value}</b></div>`)}</div>` : _}
+                  ${L.details.length ? m`<div class="bat-list">${L.details.map((z) => m`<div class="bat-line"><span>${z.label}</span><b>${z.value}</b></div>`)}</div>` : _}
                 </div>` : _}
           </div>`;
     })}
-        ${M.length ? m`<div class="bat-card flush"><span class="bat-cap pad">${o.diagnostics}</span><div class="bat-list pad">${M.map((E) => m`<div class="bat-line"><span>${E.label}</span><b style="color:${E.warn ? "var(--ed-warning)" : "var(--ed-pop-sec)"}">${E.value}</b></div>`)}</div></div>` : _}`;
+        ${M.length ? m`<div class="bat-card flush"><span class="bat-cap pad">${o.diagnostics}</span><div class="bat-list pad">${M.map((L) => m`<div class="bat-line"><span>${L.label}</span><b style="color:${L.warn ? "var(--ed-warning)" : "var(--ed-pop-sec)"}">${L.value}</b></div>`)}</div></div>` : _}`;
   }
 };
 function ei(e, t) {
-  const a = pt(e, t)?.state;
+  const a = ht(e, t)?.state;
   return a === void 0 || a === "" || a === "unavailable" || a === "unknown" ? void 0 : a;
 }
 const bs = (e) => typeof e == "number" && Number.isFinite(e);
@@ -8110,9 +8118,9 @@ function ii(e, t, a, s, n, o) {
     h = e + p * Math.min(2, e / l), c = "pace";
   }
   if (h === void 0) return;
-  const u = h > 0 ? Math.min(1, e / h) : 1, g = Math.min(0.6, n * (1 + (1 - u))), y = Math.max(0, h - e), v = d > 0 ? ms(a, s) : 1 / 0;
+  const u = h > 0 ? Math.min(1, e / h) : 1, g = Math.min(0.6, n * (1 + (1 - u))), v = Math.max(0, h - e), y = d > 0 ? ms(a, s) : 1 / 0;
   let b = u < 0.35 ? "low" : u < 0.7 ? "medium" : "high";
-  return n > 0.3 && b !== "low" && (b = b === "high" ? "medium" : "low"), { value: h, low: e + y * (1 - g), high: e + Math.min(y * (1 + g), v), done: u, certainty: b, source: c };
+  return n > 0.3 && b !== "low" && (b = b === "high" ? "medium" : "low"), { value: h, low: e + v * (1 - g), high: e + Math.min(v * (1 + g), y), done: u, certainty: b, source: c };
 }
 function ri(e) {
   const t = e.filter((a) => a.actual > 0.5);
@@ -8138,10 +8146,10 @@ function ci(e) {
   }), t;
 }
 function ze(e, t, a) {
-  const s = new Date(e), n = Date.UTC(s.getFullYear(), s.getMonth(), s.getDate(), 12), o = Math.round(n / 864e5 + 24405875e-1 - 2451545), i = Math.PI / 180, r = o - a / 360, l = (357.5291 + 0.98560028 * r) % 360, d = 1.9148 * Math.sin(l * i) + 0.02 * Math.sin(2 * l * i) + 3e-4 * Math.sin(3 * l * i), h = (l + d + 180 + 102.9372) % 360, c = 2451545 + r + 53e-4 * Math.sin(l * i) - 69e-4 * Math.sin(2 * h * i), u = Math.sin(h * i) * Math.sin(23.4397 * i), g = Math.cos(Math.asin(u)), y = (Math.sin(-0.833 * i) - Math.sin(t * i) * u) / (Math.cos(t * i) * g);
-  if (y < -1 || y > 1) return;
-  const v = Math.acos(y) / i, b = (p) => (p - 24405875e-1) * 864e5;
-  return { rise: b(c - v / 360), set: b(c + v / 360) };
+  const s = new Date(e), n = Date.UTC(s.getFullYear(), s.getMonth(), s.getDate(), 12), o = Math.round(n / 864e5 + 24405875e-1 - 2451545), i = Math.PI / 180, r = o - a / 360, l = (357.5291 + 0.98560028 * r) % 360, d = 1.9148 * Math.sin(l * i) + 0.02 * Math.sin(2 * l * i) + 3e-4 * Math.sin(3 * l * i), h = (l + d + 180 + 102.9372) % 360, c = 2451545 + r + 53e-4 * Math.sin(l * i) - 69e-4 * Math.sin(2 * h * i), u = Math.sin(h * i) * Math.sin(23.4397 * i), g = Math.cos(Math.asin(u)), v = (Math.sin(-0.833 * i) - Math.sin(t * i) * u) / (Math.cos(t * i) * g);
+  if (v < -1 || v > 1) return;
+  const y = Math.acos(v) / i, b = (p) => (p - 24405875e-1) * 864e5;
+  return { rise: b(c - y / 360), set: b(c + y / 360) };
 }
 function hi(e) {
   const { capacity: t, efficiency: a } = e;
@@ -8152,16 +8160,16 @@ function hi(e) {
   let c = !1, u = s >= o - 0.01;
   for (; r <= h; r += at / 4) {
     !i.socAtEvening && r >= d && e.now < d && (i.socAtEvening = s / t * 100);
-    const g = new Date(r - 1).getHours(), y = r - 1 < jt(l, 1), v = y ? (e.sun[g] ?? 0) / 4 : 0, b = (e.house[g] ?? 0) / 4;
-    r <= d && (i.sunUntilEvening += v, i.houseUntilEvening += b);
+    const g = new Date(r - 1).getHours(), v = r - 1 < jt(l, 1), y = v ? (e.sun[g] ?? 0) / 4 : 0, b = (e.house[g] ?? 0) / 4;
+    r <= d && (i.sunUntilEvening += y, i.houseUntilEvening += b);
     const p = s / t * 100;
     let f = 0;
-    e.car && y && (c && p <= e.car.stopSoc ? c = !1 : !c && p >= e.car.startSoc && v * 4 * 1e3 >= e.car.minSun && (c = !0), f = c ? e.car.watts / 1e3 / 4 : 0);
-    const x = b + f, k = Math.min(v, x), w = v - k, L = x - k;
-    if (f > 0 && (i.carTotal += f, i.carSun += Math.min(f, Math.max(0, v - b))), w > 0)
+    e.car && v && (c && p <= e.car.stopSoc ? c = !1 : !c && p >= e.car.startSoc && y * 4 * 1e3 >= e.car.minSun && (c = !0), f = c ? e.car.watts / 1e3 / 4 : 0);
+    const x = b + f, k = Math.min(y, x), w = y - k, E = x - k;
+    if (f > 0 && (i.carTotal += f, i.carSun += Math.min(f, Math.max(0, y - b))), w > 0)
       s = Math.min(t, s + w * a);
-    else if (L > 0) {
-      const T = Math.max(0, s - n) * a, S = Math.min(L, T);
+    else if (E > 0) {
+      const T = Math.max(0, s - n) * a, S = Math.min(E, T);
       s -= S / a;
     }
     !u && s >= o - 0.01 && i.fullAt === void 0 && r < d && (i.fullAt = r), s >= o - 0.01 && (u = !0), r >= h && (i.socAtMorning = s / t * 100);
@@ -8176,8 +8184,8 @@ function pi(e, t, a = 8) {
   for (let r = 0; r < s - 1; r++) {
     const l = e[r + 1] - e[r];
     for (let d = 0; d < a; d++) {
-      const h = d / a, c = 2 * h ** 3 - 3 * h ** 2 + 1, u = h ** 3 - 2 * h ** 2 + h, g = -2 * h ** 3 + 3 * h ** 2, y = h ** 3 - h ** 2;
-      i.push([e[r] + h * l, c * t[r] + u * l * o[r] + g * t[r + 1] + y * l * o[r + 1]]);
+      const h = d / a, c = 2 * h ** 3 - 3 * h ** 2 + 1, u = h ** 3 - 2 * h ** 2 + h, g = -2 * h ** 3 + 3 * h ** 2, v = h ** 3 - h ** 2;
+      i.push([e[r] + h * l, c * t[r] + u * l * o[r] + g * t[r + 1] + v * l * o[r + 1]]);
     }
   }
   return i.push([e[s - 1], t[s - 1]]), i;
@@ -8321,7 +8329,7 @@ const gi = 5 * 6e4, bi = 30 * 6e4, Se = 12, re = 2, ys = [
       }
       g = P;
     }
-    const v = Qt(this.hass, t.entities.daily.pv_generation) ?? (g && g.some((P) => P !== void 0) ? g.reduce((P, D) => P + (D ?? 0), 0) : void 0), b = Qt(this.hass, r.forecast.energy_today), p = new Date(a), f = p.getHours() + p.getMinutes() / 60, x = c.curve.some((P) => P !== void 0) ? c.curve.reduce((P, D, W) => P + (D ?? 0) * ot(f - W, 0, 1), 0) : void 0, k = ri(h) ?? n.typical_deviation / 100;
+    const y = Qt(this.hass, t.entities.daily.pv_generation) ?? (g && g.some((P) => P !== void 0) ? g.reduce((P, D) => P + (D ?? 0), 0) : void 0), b = Qt(this.hass, r.forecast.energy_today), p = new Date(a), f = p.getHours() + p.getMinutes() / 60, x = c.curve.some((P) => P !== void 0) ? c.curve.reduce((P, D, W) => P + (D ?? 0) * ot(f - W, 0, 1), 0) : void 0, k = ri(h) ?? n.typical_deviation / 100;
     let w;
     if (u?.length) {
       let P = 0, D = 0;
@@ -8329,14 +8337,14 @@ const gi = 5 * 6e4, bi = 30 * 6e4, Se = 12, re = 2, ys = [
         W.start < a - at || W.start >= a || typeof W.mean != "number" || (P += Math.max(0, W.mean) / 1e3 / Se, D += (c.curve[new Date(W.start).getHours()] ?? 0) / Se);
       w = { actual: P, possible: D };
     }
-    const L = ii(v, b, c.curve, a, k, w), T = L ? Math.max(0, L.value - (v ?? 0)) : 0, S = oi(g, L ? T : 0, c.curve, a);
-    if (!L) for (let P = new Date(a).getHours(); P < 24; P++) S[P] = void 0;
-    const A = this.place(), j = A ? ze(s, A.latitude, A.longitude) : void 0, M = t.num.flows.idle_threshold, E = (u ?? []).filter((P) => P.start >= s && typeof P.mean == "number"), R = E.filter((P) => P.mean >= M), $ = R.length ? R[0].start : void 0, z = E.reduce((P, D) => !P || D.mean > P.mean ? D : P, void 0);
+    const E = ii(y, b, c.curve, a, k, w), T = E ? Math.max(0, E.value - (y ?? 0)) : 0, S = oi(g, E ? T : 0, c.curve, a);
+    if (!E) for (let P = new Date(a).getHours(); P < 24; P++) S[P] = void 0;
+    const C = this.place(), j = C ? ze(s, C.latitude, C.longitude) : void 0, M = t.num.flows.idle_threshold, L = (u ?? []).filter((P) => P.start >= s && typeof P.mean == "number"), R = L.filter((P) => P.mean >= M), $ = R.length ? R[0].start : void 0, z = L.reduce((P, D) => !P || D.mean > P.mean ? D : P, void 0);
     let tt;
     if (j) {
       const P = [];
       for (const St of [...new Set((u ?? []).map((mt) => Ht(mt.start)))].filter((mt) => mt < s)) {
-        const mt = (u ?? []).filter((Rt) => Ht(Rt.start) === St && Rt.mean >= M).pop(), ct = A ? ze(St, A.latitude, A.longitude) : void 0;
+        const mt = (u ?? []).filter((Rt) => Ht(Rt.start) === St && Rt.mean >= M).pop(), ct = C ? ze(St, C.latitude, C.longitude) : void 0;
         mt && ct && P.push(ct.set - (mt.start + 5 * 6e4));
       }
       const D = P.length >= 3 ? fs(P) : 0, W = R.length ? R[R.length - 1].start + 5 * 6e4 : void 0;
@@ -8348,12 +8356,12 @@ const gi = 5 * 6e4, bi = 30 * 6e4, Se = 12, re = 2, ys = [
       ready: !!o && o.status !== "loading" || !!o?.parts && Object.keys(o.parts).length > 0,
       days: l,
       learned: c,
-      done: v,
+      done: y,
       possibleSoFar: x,
       forecastToday: b,
       deviation: k,
       pairs: h,
-      estimate: L,
+      estimate: E,
       hours: S,
       rise: j?.rise,
       set: j?.set,
@@ -8381,14 +8389,14 @@ const gi = 5 * 6e4, bi = 30 * 6e4, Se = 12, re = 2, ys = [
   renderSoFar(t) {
     const a = this.t.sun, s = t.estimate, n = s && t.done !== void 0 && s.value > 0 ? Math.min(100, Math.round(t.done / s.value * 100)) : void 0, o = t.done !== void 0 && t.possibleSoFar !== void 0 && t.possibleSoFar >= 0.3 ? Math.round(t.done / t.possibleSoFar * 100) : void 0;
     return m`<div class="sun-sofar">
-        <div class="text"><span class="sub">${a.soFar}</span><span class="val">${t.done === void 0 ? C : `${nt(t.done)} kWh`}</span><span class="sub">${s ? a.ofEstimate(nt(s.value)) : C}</span>${o === void 0 ? _ : m`<span class="sub">${a.ofPossibleSoFar(U(o))}</span>`}</div>
+        <div class="text"><span class="sub">${a.soFar}</span><span class="val">${t.done === void 0 ? A : `${nt(t.done)} kWh`}</span><span class="sub">${s ? a.ofEstimate(nt(s.value)) : A}</span>${o === void 0 ? _ : m`<span class="sub">${a.ofPossibleSoFar(U(o))}</span>`}</div>
         ${n === void 0 ? _ : this.ring(n / 100, 40, 6, String(n), "", a.ringLabel(U(n)))}
       </div>`;
   }
   /** Where the sun goes now: the bar and the legend of the sinks (house, car, boiler, battery, grid). */
   renderSunFlow(t, a, s) {
     const n = this.t, o = a.num.flows.idle_threshold, i = ye.map((l) => ({ sink: l, watts: t.flows.filter((d) => d.from === "sun" && d.to === l).reduce((d, h) => d + h.watts, 0) })).filter((l) => Q(l.watts, o));
-    if (!i.length) return m`<p class="bat-sub">${t.sun === void 0 ? C : n.sun.flowNone}</p>`;
+    if (!i.length) return m`<p class="bat-sub">${t.sun === void 0 ? A : n.sun.flowNone}</p>`;
     const r = "kW";
     return m`<div class="mix-bar sun-bar ${s ? "large" : ""}" role="img" aria-label=${i.map((l) => `${n.tile[l.sink]} ${rt(l.watts, r)}`).join(", ")}>${i.map((l) => m`<div style="flex:${l.watts.toFixed(0)} 1 0;background:var(${ue[l.sink]})"></div>`)}</div>
         ${s ? m`<div class="sun-legend" role="group" aria-label=${n.sun.flowTitle}>${i.map((l) => m`<span><span class="name"><i style="background:var(${ue[l.sink]})"></i>${n.tile[l.sink]}</span><b>${rt(l.watts, r)}</b></span>`)}</div>` : _}`;
@@ -8407,21 +8415,21 @@ const gi = 5 * 6e4, bi = 30 * 6e4, Se = 12, re = 2, ys = [
     }
   }
   weatherNow(t) {
-    const a = t.entities.forecast.weather, s = this.weatherGroup(a ? pt(this.hass, a)?.state : void 0);
+    const a = t.entities.forecast.weather, s = this.weatherGroup(a ? ht(this.hass, a)?.state : void 0);
     return s ? this.t.sun.weather[s] : void 0;
   }
   // ----------------------------------------------------------------- popup
   renderSunPopup(t, a, s, n) {
-    const o = this.t, i = this.sunView(a), r = Q(s.sun, a.num.flows.idle_threshold), l = this.weatherNow(a), d = r ? l ? o.sun.producingWith(l) : o.sun.producing : s.sun === void 0 ? C : o.idle.sun;
+    const o = this.t, i = this.sunView(a), r = Q(s.sun, a.num.flows.idle_threshold), l = this.weatherNow(a), d = r ? l ? o.sun.producingWith(l) : o.sun.producing : s.sun === void 0 ? A : o.idle.sun;
     return m`<ed-sheet open .heading=${t.name} .sub=${d} .closeLabel=${o.close} @hdk-close=${() => this._pop = void 0}><div class="pop bat-pop sun-pop">
         <div class="pop-level">
-          <div class="pop-level-row"><span class="pop-label">${o.sun.powerNow}</span><span class="pop-big">${s.sun === void 0 ? C : rt(s.sun, n === "W" && s.sun >= a.num.flows.kw_from ? "kW" : n)}</span></div>
+          <div class="pop-level-row"><span class="pop-label">${o.sun.powerNow}</span><span class="pop-big">${s.sun === void 0 ? A : rt(s.sun, n === "W" && s.sun >= a.num.flows.kw_from ? "kW" : n)}</span></div>
           ${r ? this.renderSunFlow(s, a, !1) : _}
         </div>
         ${this.renderSoFar(i)}
         <div class="pop-rows">
-          <div class="pop-row"><span>${o.sun.started}</span><b>${i.started === void 0 ? C : st(i.started)}</b></div>
-          <div class="pop-row"><span>${i.ends?.over ? o.sun.ended : o.sun.ends}</span><b>${i.ends === void 0 ? C : st(i.ends.at)}</b></div>
+          <div class="pop-row"><span>${o.sun.started}</span><b>${i.started === void 0 ? A : st(i.started)}</b></div>
+          <div class="pop-row"><span>${i.ends?.over ? o.sun.ended : o.sun.ends}</span><b>${i.ends === void 0 ? A : st(i.ends.at)}</b></div>
         </div>
         <button type="button" class="bat-open" @click=${() => this.openSunDetail()}><span>${o.sun.open}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"></path></svg></button>
       </div></ed-sheet>`;
@@ -8450,14 +8458,14 @@ const gi = 5 * 6e4, bi = 30 * 6e4, Se = 12, re = 2, ys = [
   /** The chart of the power today: the production, the learned "possible" curve and the band of the forecast. */
   todayChart(t, a) {
     if (!t.entities.pv.power || !a.fiveRows?.some((D) => D.start >= a.today)) return;
-    const n = this.t.sun, o = a.rise !== void 0 ? ot(Math.floor(this.hourOf(a.rise) - 0.5), 0, 22) : 6, i = a.set !== void 0 ? ot(Math.ceil(this.hourOf(a.set) + 0.5), o + 2, 24) : 18, r = (i - o) * Se, l = a.today + o * at, d = a.today + i * at, h = (D) => I(re + D / (r - 1) * (Z - re)), c = Lt(a.fiveRows, "mean", l, d, r).map((D) => D === void 0 ? void 0 : D / 1e3), u = (D) => o + (D + 0.5) / Se, g = Math.floor((a.now - l) / (d - l) * r), y = V(this.hass, t.entities.pv.power);
-    y !== void 0 && c.some((D) => D !== void 0) && g >= 0 && g < r && (c[g] = Math.max(0, y) / 1e3);
-    const v = (D, W) => {
+    const n = this.t.sun, o = a.rise !== void 0 ? ot(Math.floor(this.hourOf(a.rise) - 0.5), 0, 22) : 6, i = a.set !== void 0 ? ot(Math.ceil(this.hourOf(a.set) + 0.5), o + 2, 24) : 18, r = (i - o) * Se, l = a.today + o * at, d = a.today + i * at, h = (D) => I(re + D / (r - 1) * (Z - re)), c = Lt(a.fiveRows, "mean", l, d, r).map((D) => D === void 0 ? void 0 : D / 1e3), u = (D) => o + (D + 0.5) / Se, g = Math.floor((a.now - l) / (d - l) * r), v = V(this.hass, t.entities.pv.power);
+    v !== void 0 && c.some((D) => D !== void 0) && g >= 0 && g < r && (c[g] = Math.max(0, v) / 1e3);
+    const y = (D, W) => {
       const ft = W - 0.5, St = Math.floor(ft), mt = D[St], ct = D[St + 1];
       if (mt === void 0 && ct === void 0) return;
       const Rt = ft - St;
       return (mt ?? 0) * (1 - Rt) + (ct ?? 0) * Rt;
-    }, b = a.learned.curve.some((D) => D !== void 0), p = Array.from({ length: r }, (D, W) => b ? v(a.learned.curve, u(W)) : void 0), f = a.estimate, x = f ? Math.max(0, f.value - (a.done ?? 0)) : 0, k = f && x > 0 ? (f.low - (a.done ?? 0)) / x : 1, w = f && x > 0 ? (f.high - (a.done ?? 0)) / x : 1, L = (D) => D >= g, T = Array.from({ length: r }, (D, W) => f && L(W) ? v(a.hours.map((ft, St) => St >= new Date(a.now).getHours() ? ft : void 0), u(W)) : void 0), S = T.map((D) => D === void 0 ? void 0 : D * k), A = T.map((D, W) => D === void 0 ? void 0 : Math.min(D * w, Math.max(D, p[W] ?? 1 / 0))), j = Math.max(1, ...c.map((D) => D ?? 0), ...p.map((D) => D ?? 0), ...A.map((D) => D ?? 0)), M = { start: l, end: d, x0: re, x1: Z }, E = 150, R = qs(j, Math.round((E - 12) / Ys(Ca(M)))), $ = Math.ceil(j / R) * R, z = (D) => I(E - ot(D, 0, $) / $ * (E - 12)), tt = (D) => rt(D * 1e3, "kW"), P = Array.from({ length: Math.round($ / R) }, (D, W) => (W + 1) * R);
+    }, b = a.learned.curve.some((D) => D !== void 0), p = Array.from({ length: r }, (D, W) => b ? y(a.learned.curve, u(W)) : void 0), f = a.estimate, x = f ? Math.max(0, f.value - (a.done ?? 0)) : 0, k = f && x > 0 ? (f.low - (a.done ?? 0)) / x : 1, w = f && x > 0 ? (f.high - (a.done ?? 0)) / x : 1, E = (D) => D >= g, T = Array.from({ length: r }, (D, W) => f && E(W) ? y(a.hours.map((ft, St) => St >= new Date(a.now).getHours() ? ft : void 0), u(W)) : void 0), S = T.map((D) => D === void 0 ? void 0 : D * k), C = T.map((D, W) => D === void 0 ? void 0 : Math.min(D * w, Math.max(D, p[W] ?? 1 / 0))), j = Math.max(1, ...c.map((D) => D ?? 0), ...p.map((D) => D ?? 0), ...C.map((D) => D ?? 0)), M = { start: l, end: d, x0: re, x1: Z }, L = 150, R = qs(j, Math.round((L - 12) / Ys(Ca(M)))), $ = Math.ceil(j / R) * R, z = (D) => I(L - ot(D, 0, $) / $ * (L - 12)), tt = (D) => rt(D * 1e3, "kW"), P = Array.from({ length: Math.round($ / R) }, (D, W) => (W + 1) * R);
     return {
       id: "sun-today",
       h: 170,
@@ -8465,16 +8473,16 @@ const gi = 5 * 6e4, bi = 30 * 6e4, Se = 12, re = 2, ys = [
       x: h,
       fade: 0,
       start: ot(g / (r - 1) * 100, 0, 100),
-      grid: [{ y: E, strong: !0 }, ...P.map((D) => ({ y: z(D) }))],
-      labels: [...P.map((D) => ({ y: z(D), text: O(D, D % 1 ? 1 : 0) })), { y: E, text: "0" }],
+      grid: [{ y: L, strong: !0 }, ...P.map((D) => ({ y: z(D) }))],
+      labels: [...P.map((D) => ({ y: z(D), text: O(D, D % 1 ? 1 : 0) })), { y: L, text: "0" }],
       body: K`<defs><linearGradient id="sun-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ed-sun)" stop-opacity="0.28"></stop><stop offset="1" style="stop-color:var(--ed-sun)" stop-opacity="0"></stop></linearGradient></defs>
-          <path d=${Zs(S, A, h, z)} style="fill:var(--ed-sun);fill-opacity:0.24"></path>
+          <path d=${Zs(S, C, h, z)} style="fill:var(--ed-sun);fill-opacity:0.24"></path>
           <path d=${ge(p, h, z)} fill="none" style="stroke:var(--ed-secondary)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.1 6"></path>
-          <path d=${Ye(c, h, z, E)} fill="url(#sun-area)"></path>
+          <path d=${Ye(c, h, z, L)} fill="url(#sun-area)"></path>
           <path d=${ge(c, h, z)} fill="none" style="stroke:var(--ed-sun)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>`,
       dot: (D) => c[D] === void 0 ? void 0 : { y: z(c[D]), color: "var(--ed-sun)" },
       read: (D) => {
-        const W = st(l + (D + 0.5) * ((d - l) / r)), ft = [c[D] !== void 0 ? tt(c[D]) : T[D] !== void 0 ? `${n.chartLegend.forecast.toLowerCase()} ≈ ${tt(T[D])}` : C];
+        const W = st(l + (D + 0.5) * ((d - l) / r)), ft = [c[D] !== void 0 ? tt(c[D]) : T[D] !== void 0 ? `${n.chartLegend.forecast.toLowerCase()} ≈ ${tt(T[D])}` : A];
         return p[D] !== void 0 && ft.push(`${n.possibleShort} ${tt(p[D])}`), `${W} · ${ft.join(" · ")}`;
       },
       time: M,
@@ -8497,7 +8505,7 @@ const gi = 5 * 6e4, bi = 30 * 6e4, Se = 12, re = 2, ys = [
     ].filter((d) => d.kwh > 5e-3);
   }
   renderSunToday(t, a, s) {
-    const n = this.t, o = "kW", i = this.todayChart(t, s), r = this.whereToday(t), l = r?.reduce((h, c) => h + c.kwh, 0) ?? 0, d = a.sun === void 0 ? C : rt(a.sun, o);
+    const n = this.t, o = "kW", i = this.todayChart(t, s), r = this.whereToday(t), l = r?.reduce((h, c) => h + c.kwh, 0) ?? 0, d = a.sun === void 0 ? A : rt(a.sun, o);
     return m`<div class="bat-card">
           <span class="bat-cap">${n.sun.powerNow}</span>
           <span class="bat-huge">${d}</span>
@@ -8509,15 +8517,15 @@ const gi = 5 * 6e4, bi = 30 * 6e4, Se = 12, re = 2, ys = [
         </div>
         <div class="bat-kpis">
           <div class="bat-kpi sun-kpi-ring">${this.renderSoFar(s)}</div>
-          <div class="bat-kpi"><span class="sub">${n.sun.peakToday}</span><span class="val">${s.peak ? rt(s.peak.kw * 1e3, o) : C}</span><span class="sub">${s.peak ? n.sun.at(st(s.peak.at)) : ""}</span></div>
-          <div class="bat-kpi"><span class="sub">${n.sun.startedLong}</span><span class="val">${s.started === void 0 ? C : st(s.started)}</span><span class="sub">${s.rise === void 0 ? "" : n.sun.sunrise(st(s.rise))}</span></div>
-          <div class="bat-kpi"><span class="sub">${s.ends?.over ? n.sun.ended : n.sun.ends}</span><span class="val">${s.ends === void 0 ? C : st(s.ends.at)}</span><span class="sub">${s.set === void 0 ? "" : n.sun.sunset(st(s.set))}</span></div>
+          <div class="bat-kpi"><span class="sub">${n.sun.peakToday}</span><span class="val">${s.peak ? rt(s.peak.kw * 1e3, o) : A}</span><span class="sub">${s.peak ? n.sun.at(st(s.peak.at)) : ""}</span></div>
+          <div class="bat-kpi"><span class="sub">${n.sun.startedLong}</span><span class="val">${s.started === void 0 ? A : st(s.started)}</span><span class="sub">${s.rise === void 0 ? "" : n.sun.sunrise(st(s.rise))}</span></div>
+          <div class="bat-kpi"><span class="sub">${s.ends?.over ? n.sun.ended : n.sun.ends}</span><span class="val">${s.ends === void 0 ? A : st(s.ends.at)}</span><span class="sub">${s.set === void 0 ? "" : n.sun.sunset(st(s.set))}</span></div>
         </div>
         ${r ? m`<div class="bat-card rel">
               <div class="bat-card-bar"><span class="bat-cap">${n.sun.whereTitle}</span>${this.hint(n.sun.hints.where)}</div>
               <div class="mix-bar sun-bar large" aria-hidden="true">${r.map((h) => m`<div style="flex:${h.kwh.toFixed(3)} 1 0;background:var(${ue[h.key]})"></div>`)}</div>
               <div class="sun-legend" role="group" aria-label=${n.sun.whereTitle}>${r.map((h) => m`<span><span class="name"><i style="background:var(${ue[h.key]})"></i>${n.tile[h.key]}</span><b>${nt(h.kwh)}</b></span>`)}</div>
-              <span class="bat-sub">${l > 0 ? n.sun.whereUnit : C}</span>
+              <span class="bat-sub">${l > 0 ? n.sun.whereUnit : A}</span>
             </div>` : _}`;
   }
   // ----------------------------------------------------------------- Historie
@@ -8542,20 +8550,20 @@ const gi = 5 * 6e4, bi = 30 * 6e4, Se = 12, re = 2, ys = [
     const n = this.t.sun.hist, o = this.histData(t, a, s);
     if (!o.some((b) => b.total !== void 0)) return;
     const i = o.length, r = (Z - re) / i, l = (b) => I(re + b * r + r / 2), d = Math.max(1, ...o.map((b) => Math.max(b.total ?? 0, b.possible ?? 0))), h = we(d), c = 150, u = (b) => I(c - ot(b, 0, h) / h * (c - 14)), g = this._sunMode === "parts";
-    let y;
+    let v;
     if (g) {
-      const b = o.map((S, A) => l(A)), p = o.map((S) => S.blocks), f = p.map((S, A) => S ? A : -1).filter((S) => S >= 0), x = f.map((S) => p[S].reduce((A, j) => [...A, A[A.length - 1] + j], [0])), k = Array.from({ length: 6 }, (S, A) => pi(f.map((j) => b[j]), x.map((j) => u(j[A])))), w = (S) => S.map(([A, j]) => `${I(A)},${I(j)}`).join(" "), L = o.map((S) => S.possible), T = L.some((S) => S !== void 0) ? Ye(L, l, u, c) : "";
-      y = K`<path d=${T} style="fill:var(--ed-tile)"></path>
+      const b = o.map((S, C) => l(C)), p = o.map((S) => S.blocks), f = p.map((S, C) => S ? C : -1).filter((S) => S >= 0), x = f.map((S) => p[S].reduce((C, j) => [...C, C[C.length - 1] + j], [0])), k = Array.from({ length: 6 }, (S, C) => pi(f.map((j) => b[j]), x.map((j) => u(j[C])))), w = (S) => S.map(([C, j]) => `${I(C)},${I(j)}`).join(" "), E = o.map((S) => S.possible), T = E.some((S) => S !== void 0) ? Ye(E, l, u, c) : "";
+      v = K`<path d=${T} style="fill:var(--ed-tile)"></path>
           ${[0, 1, 2, 3, 4].map((S) => K`<polygon points=${`${w(k[S + 1])} ${w([...k[S]].reverse())}`} style="fill:${ys[S]}"></polygon>`)}
           ${[1, 2, 3, 4].map((S) => K`<polyline points=${w(k[S])} fill="none" stroke="#fff" stroke-opacity="0.38" stroke-width="1"></polyline>`)}`;
     } else {
       const b = Math.min(s === "7d" ? 26 : 7, r - 3);
-      y = K`${o.map((p, f) => K`
+      v = K`${o.map((p, f) => K`
           ${p.possible === void 0 ? _ : K`<rect x=${I(l(f) - b / 2)} y=${u(p.possible)} width=${b} height=${I(c - u(p.possible))} rx=${s === "7d" ? 5 : 2} style="fill:var(--ed-tile)"></rect>`}
           ${p.total === void 0 ? _ : K`<rect x=${I(l(f) - b / 2)} y=${u(p.total)} width=${b} height=${I(Math.max(1, c - u(p.total)))} rx=${s === "7d" ? 5 : 2} style="fill:var(--ed-sun)"></rect>`}
           ${p.total !== void 0 && s === "7d" ? K`<text x=${l(f)} y=${u(p.total) - 5} text-anchor="middle" style="fill:var(--ed-text)" font-size="11" font-weight="600">${q(p.total, 1)}</text>` : _}`)}`;
     }
-    const v = g ? m`<div class="sun-blocks" role="group">${n.blocks.map((b, p) => m`<span><i style="background:${ys[p]}"></i><span>${b}</span></span>`)}</div>` : m`<div class="bat-legend sun-legend-row"><span><i class="dot" style="background:var(--ed-sun)"></i>${n.production}</span><span><i class="dot" style="background:var(--ed-tile)"></i>${n.possible}</span></div>`;
+    const y = g ? m`<div class="sun-blocks" role="group">${n.blocks.map((b, p) => m`<span><i style="background:${ys[p]}"></i><span>${b}</span></span>`)}</div>` : m`<div class="bat-legend sun-legend-row"><span><i class="dot" style="background:var(--ed-sun)"></i>${n.production}</span><span><i class="dot" style="background:var(--ed-tile)"></i>${n.possible}</span></div>`;
     return {
       id: `sun-hist-${g ? "parts" : "total"}`,
       h: 170,
@@ -8567,11 +8575,11 @@ const gi = 5 * 6e4, bi = 30 * 6e4, Se = 12, re = 2, ys = [
       time: { start: o[0].day, end: o[i - 1].day + Pt, x0: re, x1: Z, slot: Pt },
       valueNum: (b) => (c - b) / (c - 14) * h,
       valueAt: (b) => O((c - b) / (c - 14) * h, (c - b) / (c - 14) * h % 1 ? 1 : 0),
-      body: y,
+      body: v,
       dot: (b) => o[b].total === void 0 ? void 0 : { y: u(o[b].total), color: "var(--ed-sun)" },
       read: (b) => {
         const p = o[b], f = Te(p.day);
-        if (p.total === void 0) return `${f} · ${C}`;
+        if (p.total === void 0) return `${f} · ${A}`;
         if (g && p.blocks) {
           const x = p.blocks.indexOf(Math.max(...p.blocks));
           return `${f} · ${q(p.total, 1)} kWh · ${n.mostIn(n.blocks[x])}`;
@@ -8580,7 +8588,7 @@ const gi = 5 * 6e4, bi = 30 * 6e4, Se = 12, re = 2, ys = [
       },
       from: "",
       to: "",
-      legend: v
+      legend: y
     };
   }
   /** A half ring: the share of the production in the morning (east) and in the afternoon (west). */
@@ -8595,20 +8603,20 @@ const gi = 5 * 6e4, bi = 30 * 6e4, Se = 12, re = 2, ys = [
   renderSunHistory(t, a) {
     const s = this.t.sun, n = t.num.forecast, o = this.sunRange(t), i = this.histData(t, a, o), r = i.filter(($) => $.total !== void 0), l = !a.ready, d = r.reduce(($, z) => $ + z.total, 0);
     i.reduce(($, z) => $ + (z.possible ?? 0), 0);
-    const h = r.filter(($) => $.possible !== void 0), c = h.length ? Math.round(h.reduce(($, z) => $ + z.total, 0) / h.reduce(($, z) => $ + z.possible, 0) * 100) : void 0, u = this.histChart(t, a, o), g = ["total", "parts"].map(($) => ({ value: $, label: s.hist.modes[$] })), y = r.reduce(($, z) => !$ || z.total > $.total ? z : $, void 0), v = r.reduce(($, z) => !$ || z.total < $.total ? z : $, void 0), b = ($) => s.hist.dayOfPossible(Te($.day), $.possible ? U(Math.round($.total / $.possible * 100)) : C), p = t.entities, f = p.pv.power && this._batData["sun:hist"]?.parts.power?.[p.pv.power] || [], x = i[0]?.day ?? a.today, k = f.filter(($) => $.start >= x && $.start < a.today && typeof $.max == "number").reduce(($, z) => !$ || z.max > $.max ? z : $, void 0), w = ($) => {
+    const h = r.filter(($) => $.possible !== void 0), c = h.length ? Math.round(h.reduce(($, z) => $ + z.total, 0) / h.reduce(($, z) => $ + z.possible, 0) * 100) : void 0, u = this.histChart(t, a, o), g = ["total", "parts"].map(($) => ({ value: $, label: s.hist.modes[$] })), v = r.reduce(($, z) => !$ || z.total > $.total ? z : $, void 0), y = r.reduce(($, z) => !$ || z.total < $.total ? z : $, void 0), b = ($) => s.hist.dayOfPossible(Te($.day), $.possible ? U(Math.round($.total / $.possible * 100)) : A), p = t.entities, f = p.pv.power && this._batData["sun:hist"]?.parts.power?.[p.pv.power] || [], x = i[0]?.day ?? a.today, k = f.filter(($) => $.start >= x && $.start < a.today && typeof $.max == "number").reduce(($, z) => !$ || z.max > $.max ? z : $, void 0), w = ($) => {
       const z = $.map((tt) => tt.hours ? tt.hours.filter((P) => (P ?? 0) >= 0.05).length : void 0).filter((tt) => tt !== void 0);
       return z.length ? z.reduce((tt, P) => tt + P, 0) / z.length : void 0;
-    }, L = w(i), T = w(this.rangeDays(a, o, oa[o]).map(($) => ({ hours: a.days.get($) }))), S = a.rise !== void 0 && a.set !== void 0 ? this.hourOf((a.rise + a.set) / 2) : 12;
-    let A = 0, j = 0;
+    }, E = w(i), T = w(this.rangeDays(a, o, oa[o]).map(($) => ({ hours: a.days.get($) }))), S = a.rise !== void 0 && a.set !== void 0 ? this.hourOf((a.rise + a.set) / 2) : 12;
+    let C = 0, j = 0;
     for (const $ of r) $.hours?.forEach((z, tt) => {
-      z && (tt + 0.5 < S ? A += z : j += z);
+      z && (tt + 0.5 < S ? C += z : j += z);
     });
-    const M = A + j > 0 ? A / (A + j) : void 0, E = r.filter(($) => $.total > n.good_day).length, R = a.pairs.slice(-7);
+    const M = C + j > 0 ? C / (C + j) : void 0, L = r.filter(($) => $.total > n.good_day).length, R = a.pairs.slice(-7);
     return m`${this.renderSunRange(t)}
         <div class="bat-card">
           <span class="bat-cap">${s.hist.last(oa[o])}</span>
-          <span class="bat-huge sun-huge">${r.length ? `${q(d, 1)} kWh` : C}</span>
-          <span class="bat-sub">${r.length ? Ct([...c === void 0 ? [] : [m`<b class="sun-yellow">${s.hist.ofPossible(U(c))}</b>`], s.hist.average(`${q(d / r.length, 1)} kWh`)]) : C}</span>
+          <span class="bat-huge sun-huge">${r.length ? `${q(d, 1)} kWh` : A}</span>
+          <span class="bat-sub">${r.length ? Ct([...c === void 0 ? [] : [m`<b class="sun-yellow">${s.hist.ofPossible(U(c))}</b>`], s.hist.average(`${q(d / r.length, 1)} kWh`)]) : A}</span>
         </div>
         <div class="bat-card">
           <div class="bat-card-bar sun-mode"><span class="sun-title">${s.hist.chartTitle}</span>
@@ -8619,14 +8627,14 @@ const gi = 5 * 6e4, bi = 30 * 6e4, Se = 12, re = 2, ys = [
           ${this.renderChartOrEmpty("sun:hist", 170, u)}
         </div>
         <div class="bat-kpis">
-          <div class="bat-kpi"><span class="sub">${s.hist.best}</span><span class="val">${y ? `${q(y.total, 1)} kWh` : C}</span><span class="sub">${y ? It(b(y)) : ""}</span></div>
-          <div class="bat-kpi"><span class="sub">${s.hist.worst}</span><span class="val">${v ? `${q(v.total, 1)} kWh` : C}</span><span class="sub">${v ? It(b(v)) : ""}</span></div>
-          <div class="bat-kpi"><span class="sub">${s.hist.peak}</span><span class="val">${k ? rt(k.max, "kW") : C}</span><span class="sub">${k ? `${Te(k.start)} ${s.at(st(k.start))}` : ""}</span></div>
-          <div class="bat-kpi"><span class="sub">${s.hist.length}</span><span class="val">${L === void 0 ? C : s.hist.lengthValue(q(L, 1))}</span><span class="sub">${T === void 0 ? "" : (o === "7d" ? s.hist.before7 : s.hist.before30)(q(T, 1))}</span></div>
+          <div class="bat-kpi"><span class="sub">${s.hist.best}</span><span class="val">${v ? `${q(v.total, 1)} kWh` : A}</span><span class="sub">${v ? It(b(v)) : ""}</span></div>
+          <div class="bat-kpi"><span class="sub">${s.hist.worst}</span><span class="val">${y ? `${q(y.total, 1)} kWh` : A}</span><span class="sub">${y ? It(b(y)) : ""}</span></div>
+          <div class="bat-kpi"><span class="sub">${s.hist.peak}</span><span class="val">${k ? rt(k.max, "kW") : A}</span><span class="sub">${k ? `${Te(k.start)} ${s.at(st(k.start))}` : ""}</span></div>
+          <div class="bat-kpi"><span class="sub">${s.hist.length}</span><span class="val">${E === void 0 ? A : s.hist.lengthValue(q(E, 1))}</span><span class="sub">${T === void 0 ? "" : (o === "7d" ? s.hist.before7 : s.hist.before30)(q(T, 1))}</span></div>
         </div>
         <div class="sun-two">
-          <div class="bat-card"><span class="bat-cap">${s.hist.eastWest}</span>${M === void 0 ? m`<span class="bat-sub">${C}</span>` : this.eastWest(M)}</div>
-          <div class="bat-card"><span class="bat-cap">${s.hist.goodDays}</span><span class="val big">${r.length ? s.hist.goodOf(E, r.length) : C}</span><span class="bat-sub">${s.hist.over(O(n.good_day))}</span>
+          <div class="bat-card"><span class="bat-cap">${s.hist.eastWest}</span>${M === void 0 ? m`<span class="bat-sub">${A}</span>` : this.eastWest(M)}</div>
+          <div class="bat-card"><span class="bat-cap">${s.hist.goodDays}</span><span class="val big">${r.length ? s.hist.goodOf(L, r.length) : A}</span><span class="bat-sub">${s.hist.over(O(n.good_day))}</span>
             <div class="sun-dots" aria-hidden="true">${r.map(($) => m`<i class=${$.total > n.good_day ? "on" : ""}></i>`)}</div></div>
         </div>
         ${R.length >= 3 ? this.renderAccuracy(R, a) : _}`;
@@ -8656,34 +8664,34 @@ const gi = 5 * 6e4, bi = 30 * 6e4, Se = 12, re = 2, ys = [
   }
   // ----------------------------------------------------------------- Výhled
   renderSunOutlook(t, a) {
-    const s = this.t.sun, n = s.outlook, o = t.num.forecast, i = t.entities, r = a.estimate, l = o.good_power / 1e3, d = `${q(o.good_power / 1e3, o.good_power % 1e3 ? 1 : 0)} kW`, h = r && a.done !== void 0 && r.value > 0 ? Math.min(100, Math.round(a.done / r.value * 100)) : void 0, c = r ? { low: 1, medium: 2, high: 3 }[r.certainty] : 0, u = [i.forecast.energy_today, i.forecast.energy_tomorrow, i.forecast.energy_day_2, i.forecast.energy_day_3, i.forecast.energy_day_4], g = this._sunWeather?.days ?? [], y = u.map((M, E) => {
-      const R = jt(a.today, E), $ = E === 0 ? r?.value : Qt(this.hass, M), z = E === 0 ? a.hours : $ === void 0 ? void 0 : ni($, a.learned.curve), tt = E === 0 ? this.weatherGroup(i.forecast.weather ? pt(this.hass, i.forecast.weather)?.state : void 0) : this.weatherGroup(g.find((P) => P.day === R)?.condition);
-      return { i: E, day: R, kwh: $, hours: z, condition: tt };
-    }).filter((M) => M.kwh !== void 0 || M.i === 0), v = y.filter((M) => M.kwh !== void 0), b = (M) => M ? li(M, o.strip_from, o.strip_to, l) : void 0, p = v.filter((M) => M.i > 0 || v.length === 1).reduce((M, E) => !M || E.kwh > M.kwh ? E : M, void 0), f = p ? b(p.hours) : void 0, x = this.place(), k = x ? ze(a.today, x.latitude, x.longitude) : void 0, w = x ? ze(jt(a.today, 1), x.latitude, x.longitude) : void 0, L = k ? Math.round((k.set - k.rise) / 6e4) : void 0, T = k && w ? Math.round((w.set - w.rise - (k.set - k.rise)) / 6e4) : void 0, S = this.evening(t, a), A = Array.from({ length: o.strip_to - o.strip_from + 1 }, (M, E) => o.strip_from + E), j = new Date(a.now).getHours();
+    const s = this.t.sun, n = s.outlook, o = t.num.forecast, i = t.entities, r = a.estimate, l = o.good_power / 1e3, d = `${q(o.good_power / 1e3, o.good_power % 1e3 ? 1 : 0)} kW`, h = r && a.done !== void 0 && r.value > 0 ? Math.min(100, Math.round(a.done / r.value * 100)) : void 0, c = r ? { low: 1, medium: 2, high: 3 }[r.certainty] : 0, u = [i.forecast.energy_today, i.forecast.energy_tomorrow, i.forecast.energy_day_2, i.forecast.energy_day_3, i.forecast.energy_day_4], g = this._sunWeather?.days ?? [], v = u.map((M, L) => {
+      const R = jt(a.today, L), $ = L === 0 ? r?.value : Qt(this.hass, M), z = L === 0 ? a.hours : $ === void 0 ? void 0 : ni($, a.learned.curve), tt = L === 0 ? this.weatherGroup(i.forecast.weather ? ht(this.hass, i.forecast.weather)?.state : void 0) : this.weatherGroup(g.find((P) => P.day === R)?.condition);
+      return { i: L, day: R, kwh: $, hours: z, condition: tt };
+    }).filter((M) => M.kwh !== void 0 || M.i === 0), y = v.filter((M) => M.kwh !== void 0), b = (M) => M ? li(M, o.strip_from, o.strip_to, l) : void 0, p = y.filter((M) => M.i > 0 || y.length === 1).reduce((M, L) => !M || L.kwh > M.kwh ? L : M, void 0), f = p ? b(p.hours) : void 0, x = this.place(), k = x ? ze(a.today, x.latitude, x.longitude) : void 0, w = x ? ze(jt(a.today, 1), x.latitude, x.longitude) : void 0, E = k ? Math.round((k.set - k.rise) / 6e4) : void 0, T = k && w ? Math.round((w.set - w.rise - (k.set - k.rise)) / 6e4) : void 0, S = this.evening(t, a), C = Array.from({ length: o.strip_to - o.strip_from + 1 }, (M, L) => o.strip_from + L), j = new Date(a.now).getHours();
     return m`<div class="bat-card rel">
           <div class="sun-hero">
             <div class="text">
               <span class="bat-cap">${n.heroTitle}</span>
-              <span class="sun-est"><span class="approx">≈</span> ${r ? `${nt(r.value)} kWh` : C}</span>
+              <span class="sun-est"><span class="approx">≈</span> ${r ? `${nt(r.value)} kWh` : A}</span>
               <span class="bat-sub">${r ? n.between(nt(r.low), nt(r.high)) : ""}</span>
               ${r ? m`<span class="sun-conf"><span class="level" aria-hidden="true">${[1, 2, 3].map((M) => m`<i class=${M <= c ? "on" : ""}></i>`)}</span><b>${n.certainty[r.certainty]}</b>${this.hint(s.hints.conf)}</span>` : _}
             </div>
             ${h === void 0 ? _ : this.ring(h / 100, 76, 8, String(h), "", s.ringLabel(U(h)))}
           </div>
         </div>
-        ${y.length > 1 ? m`<div class="bat-card rel">
+        ${v.length > 1 ? m`<div class="bat-card rel">
               <div class="bat-card-bar"><span class="bat-cap">${n.fiveTitle}</span>${this.hint(s.hints.five(d))}</div>
               <div class="sun-five">
-                <div class="sun-five-head"><span class="day"></span><span class="strip">${A.map((M) => m`<span>${M % 3 === 0 ? M : ""}</span>`)}</span><span class="end">kWh</span></div>
-                ${y.map((M) => {
-      const E = b(M.hours);
+                <div class="sun-five-head"><span class="day"></span><span class="strip">${C.map((M) => m`<span>${M % 3 === 0 ? M : ""}</span>`)}</span><span class="end">kWh</span></div>
+                ${v.map((M) => {
+      const L = b(M.hours);
       return m`<div class="sun-five-row">
                     <span class="day"><b>${M.i === 0 ? n.today : pe(M.day)}</b><span>${M.condition ? s.weather[M.condition] : ""}</span></span>
-                    <span class="strip" aria-hidden="true">${A.map((R) => {
+                    <span class="strip" aria-hidden="true">${C.map((R) => {
         const $ = M.hours?.[R], z = $ === void 0 ? "none" : $ >= l ? "strong" : $ >= l * 0.35 ? "mid" : $ >= l * 0.075 ? "faint" : "none";
         return m`<i class="${z} ${M.i === 0 && R === j ? "now" : ""}"></i>`;
       })}</span>
-                    <span class="end"><b>${M.kwh === void 0 ? C : `${M.i ? "≈ " : ""}${nt(M.kwh)}`}</b><span class=${E ? "" : "off"}>${M.kwh === void 0 ? "" : E ? n.window(E[0], E[1]) : n.below(d)}</span></span>
+                    <span class="end"><b>${M.kwh === void 0 ? A : `${M.i ? "≈ " : ""}${nt(M.kwh)}`}</b><span class=${L ? "" : "off"}>${M.kwh === void 0 ? "" : L ? n.window(L[0], L[1]) : n.below(d)}</span></span>
                   </div>`;
     })}
               </div>
@@ -8695,8 +8703,8 @@ const gi = 5 * 6e4, bi = 30 * 6e4, Se = 12, re = 2, ys = [
               </div>
             </div>` : _}
         <div class="bat-kpis">
-          <div class="bat-kpi"><span class="sub">${n.dayLength}</span><span class="val">${L === void 0 ? C : n.hoursMinutes(Math.floor(L / 60), L % 60)}</span><span class="sub">${T === void 0 ? "" : n.dayChange(T)}</span></div>
-          <div class="bat-kpi"><span class="sub">${n.bestDay}</span><span class="val">${p ? p.i === 0 ? n.today : pe(p.day) : C}</span><span class="sub">${p ? It(n.bestSub(nt(p.kwh), f ? n.window(f[0], f[1]) : "")) : ""}</span></div>
+          <div class="bat-kpi"><span class="sub">${n.dayLength}</span><span class="val">${E === void 0 ? A : n.hoursMinutes(Math.floor(E / 60), E % 60)}</span><span class="sub">${T === void 0 ? "" : n.dayChange(T)}</span></div>
+          <div class="bat-kpi"><span class="sub">${n.bestDay}</span><span class="val">${p ? p.i === 0 ? n.today : pe(p.day) : A}</span><span class="sub">${p ? It(n.bestSub(nt(p.kwh), f ? n.window(f[0], f[1]) : "")) : ""}</span></div>
         </div>`;
   }
   /** kWh per km of the car, from its charge, the capacity and the range it reports; undefined when it reports none of them. */
@@ -8776,15 +8784,15 @@ const Be = 5 * 6e4, wi = 24 * at, xi = 7, xs = 5, $i = ["overcurrent", "overheat
     for (const h of Object.values(n)) h.device_id && i(h.labels) && r.add(h.device_id);
     const l = (h) => {
       const c = { problems: [] }, u = {};
-      for (const [g, y] of Object.entries(n)) {
-        if (!h || y.device_id !== h) continue;
-        const v = this.hass?.states?.[g];
-        if (!v) continue;
-        const b = v.attributes?.icon;
+      for (const [g, v] of Object.entries(n)) {
+        if (!h || v.device_id !== h) continue;
+        const y = this.hass?.states?.[g];
+        if (!y) continue;
+        const b = y.attributes?.icon;
         typeof b == "string" && b && (u[g] = b);
-        const p = v.attributes?.device_class;
+        const p = y.attributes?.device_class;
         if (g.startsWith("sensor."))
-          p === "power" && !c.power ? c.power = g : p === "energy" && v.attributes?.state_class === "total_increasing" && !g.endsWith("_returned") && !c.energy && (c.energy = g);
+          p === "power" && !c.power ? c.power = g : p === "energy" && y.attributes?.state_class === "total_increasing" && !g.endsWith("_returned") && !c.energy && (c.energy = g);
         else if (g.startsWith("binary_sensor.") && p === "problem") {
           const f = $i.find((x) => g.endsWith(`_${x}`));
           f && c.problems.push({ id: g, kind: f });
@@ -8795,8 +8803,8 @@ const Be = 5 * 6e4, wi = 24 * at, xi = 7, xs = 5, $i = ["overcurrent", "overheat
     for (const h of r) {
       const c = s[h], u = (c?.name_by_user || c?.name || h).trim(), g = l(h);
       if (!g.power) continue;
-      const y = t.appliances.find((v) => Qa(v.name).some((b) => b.toLowerCase() === u.toLowerCase()));
-      d.push({ name: u, label: y?.name, deviceId: h, warnAfter: y?.warn_after, power: y?.power ?? g.power, energy: y?.energy ?? g.energy, plug: g.plug, icon: this.iconOf(y?.icon, g.icon, [y?.power ?? g.power, y?.energy ?? g.energy, y?.running, y?.start_energy]), problems: g.problems, running: y?.running, startEnergy: y?.start_energy });
+      const v = t.appliances.find((y) => Qa(y.name).some((b) => b.toLowerCase() === u.toLowerCase()));
+      d.push({ name: u, label: v?.name, deviceId: h, warnAfter: v?.warn_after, power: v?.power ?? g.power, energy: v?.energy ?? g.energy, plug: g.plug, icon: this.iconOf(v?.icon, g.icon, [v?.power ?? g.power, v?.energy ?? g.energy, v?.running, v?.start_energy]), problems: g.problems, running: v?.running, startEnergy: v?.start_energy });
     }
     for (const h of t.appliances) {
       if (!h.power || d.some((g) => g.power === h.power)) continue;
@@ -8922,14 +8930,14 @@ const Be = 5 * 6e4, wi = 24 * at, xi = 7, xs = 5, $i = ["overcurrent", "overheat
     );
   }
   renderHousePopup(t, a, s) {
-    const n = this.t, o = a.num.flows.idle_threshold, i = Q(s.other, o), r = this.today(a), l = this.popupItems(a), d = (this._houseFrozen ?? []).map((c) => l.find((u) => u.key === c)).filter((c) => !!c), h = i ? rt(s.other, "W").replace(" ", " ") : s.other === void 0 ? C : n.idle.house;
+    const n = this.t, o = a.num.flows.idle_threshold, i = Q(s.other, o), r = this.today(a), l = this.popupItems(a), d = (this._houseFrozen ?? []).map((c) => l.find((u) => u.key === c)).filter((c) => !!c), h = i ? rt(s.other, "W").replace(" ", " ") : s.other === void 0 ? A : n.idle.house;
     return m`<ed-sheet open .heading=${t.name} .sub=${h} .closeLabel=${n.close} @hdk-close=${() => this._pop = void 0}><div class="pop bat-pop house-pop">
         <div class="pop-rows">
           ${d.map((c) => {
-      const u = V(this.hass, c.power), g = this.applianceOn(c, a), y = this.listed(a).find((x) => x.name === c.key), v = y ? this.applianceStatus(y, a) : void 0, b = this.cycleTimes(c, g).minutes, p = g && c.running && b !== void 0 ? `${c.name} · ${he(b)}` : c.name, f = u === void 0 ? m`<b>${C}</b>` : Q(u, o) || g || !c.cycle ? m`<b>${rt(u, "W").replace(" ", " ")}</b>` : this.renderIdleMark();
-      return m`<div class="house-app" title=${v ?? ""}><span class="ell">${c.icon ? m`<ha-icon class="house-icon" icon=${c.icon}></ha-icon>` : _}${p}</span>${f}</div>`;
+      const u = V(this.hass, c.power), g = this.applianceOn(c, a), v = this.listed(a).find((x) => x.name === c.key), y = v ? this.applianceStatus(v, a) : void 0, b = this.cycleTimes(c, g).minutes, p = g && c.running && b !== void 0 ? `${c.name} · ${he(b)}` : c.name, f = u === void 0 ? m`<b>${A}</b>` : Q(u, o) || g || !c.cycle ? m`<b>${rt(u, "W").replace(" ", " ")}</b>` : this.renderIdleMark();
+      return m`<div class="house-app" title=${y ?? ""}><span class="ell">${c.icon ? m`<ha-icon class="house-icon" icon=${c.icon}></ha-icon>` : _}${p}</span>${f}</div>`;
     })}
-          <div class="pop-row"><span>${n.pop.rows.consumed}</span><b>${r.house === void 0 ? C : `${nt(r.house)} kWh`}</b></div>
+          <div class="pop-row"><span>${n.pop.rows.consumed}</span><b>${r.house === void 0 ? A : `${nt(r.house)} kWh`}</b></div>
         </div>
         <button type="button" class="bat-open" @click=${() => this.openHouseDetail()}><span>${n.house.open}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"></path></svg></button>
       </div></ed-sheet>`;
@@ -8991,24 +8999,24 @@ const Be = 5 * 6e4, wi = 24 * at, xi = 7, xs = 5, $i = ["overcurrent", "overheat
         const d = new Date(s);
         d.setHours(0, 0, 0, 0);
         const h = await Ut(a, [...n, ...l], d.getTime(), s, "5minute", ["mean"]), c = o.length || r.length ? await Ut(a, [...o, ...r], d.getTime(), s, "5minute", ["change"]) : {}, u = {};
-        for (const v of i)
-          if (v.energy) {
-            const b = c[v.energy];
-            Et(b, "change") && (u[v.power] = b.reduce((p, f) => p + (typeof f.change == "number" ? f.change : 0), 0));
+        for (const y of i)
+          if (y.energy) {
+            const b = c[y.energy];
+            Et(b, "change") && (u[y.power] = b.reduce((p, f) => p + (typeof f.change == "number" ? f.change : 0), 0));
           } else {
-            const b = h[v.power];
-            Et(b, "mean") && (u[v.power] = b.reduce((p, f) => p + (typeof f.mean == "number" ? f.mean : 0), 0) / 12 / 1e3);
+            const b = h[y.power];
+            Et(b, "mean") && (u[y.power] = b.reduce((p, f) => p + (typeof f.mean == "number" ? f.mean : 0), 0) / 12 / 1e3);
           }
         const g = {};
-        for (const v of o) {
-          const b = c[v];
-          Et(b, "change") && (g[v] = b.reduce((p, f) => p + (typeof f.change == "number" ? f.change : 0), 0));
+        for (const y of o) {
+          const b = c[y];
+          Et(b, "change") && (g[y] = b.reduce((p, f) => p + (typeof f.change == "number" ? f.change : 0), 0));
         }
-        const y = (v) => {
-          const b = v ? h[v] : void 0;
+        const v = (y) => {
+          const b = y ? h[y] : void 0;
           return Et(b, "mean") ? b.reduce((p, f) => p + (typeof f.mean == "number" ? f.mean : 0), 0) / 12 / 1e3 : void 0;
         };
-        this._houseToday = { at: s, car: y(t.entities.wallbox.power), boil: y(t.entities.boiler.power), apps: g, groups: u, detail: this._houseDetail };
+        this._houseToday = { at: s, car: v(t.entities.wallbox.power), boil: v(t.entities.boiler.power), apps: g, groups: u, detail: this._houseDetail };
       } catch {
         this._houseToday = { at: s, detail: this._houseDetail };
       }
@@ -9027,11 +9035,11 @@ const Be = 5 * 6e4, wi = 24 * at, xi = 7, xs = 5, $i = ["overcurrent", "overheat
     const i = Date.now();
     this._houseData = { ...this._houseData, [a]: { status: "loading", at: i, parts: n?.parts ?? {} } };
     try {
-      const r = this.houseWindow(s, i), l = s === "1d" || s === "day" ? "hour" : "day", d = (...w) => w.filter((L) => !!L), h = t.entities, c = r.start + Math.min(r.bins - 1, Math.max(0, Math.floor((i - r.start) / r.step))) * r.step, u = this.listed(t), g = t.groups.flatMap((w) => w.appliances), y = s === "day", v = d(...y ? [] : [h.pv.total_generation, h.battery.total_discharge, h.battery.total_charge, h.grid.total_import, h.grid.total_export], ...u.map((w) => w.energy), ...g.map((w) => w.energy)), b = d(...y ? [] : [h.wallbox.power, h.boiler.power], ...u.filter((w) => !w.energy).map((w) => w.power), ...g.filter((w) => !w.energy).map((w) => w.power)), [p, f, x, k] = await Promise.all([
-        Ut(o, v, r.start, i, l, ["change"]),
+      const r = this.houseWindow(s, i), l = s === "1d" || s === "day" ? "hour" : "day", d = (...w) => w.filter((E) => !!E), h = t.entities, c = r.start + Math.min(r.bins - 1, Math.max(0, Math.floor((i - r.start) / r.step))) * r.step, u = this.listed(t), g = t.groups.flatMap((w) => w.appliances), v = s === "day", y = d(...v ? [] : [h.pv.total_generation, h.battery.total_discharge, h.battery.total_charge, h.grid.total_import, h.grid.total_export], ...u.map((w) => w.energy), ...g.map((w) => w.energy)), b = d(...v ? [] : [h.wallbox.power, h.boiler.power], ...u.filter((w) => !w.energy).map((w) => w.power), ...g.filter((w) => !w.energy).map((w) => w.power)), [p, f, x, k] = await Promise.all([
+        Ut(o, y, r.start, i, l, ["change"]),
         Ut(o, b, r.start, i, l, ["mean"]),
         // The running bin (hour or day) has no row in the long-term statistics yet: the 5-minute rows fill it.
-        Ut(o, v, c, i, "5minute", ["change"]),
+        Ut(o, y, c, i, "5minute", ["change"]),
         Ut(o, b, c, i, "5minute", ["mean"])
       ]);
       this._houseData = { ...this._houseData, [a]: { status: "ready", at: i, parts: { energy: p, power: f, nowCounters: x, nowPowers: k } } };
@@ -9052,12 +9060,12 @@ const Be = 5 * 6e4, wi = 24 * at, xi = 7, xs = 5, $i = ["overcurrent", "overheat
         for (const [r, l] of Object.entries(o)) {
           const d = [], h = [];
           let c, u;
-          for (const { state: g, time: y } of l) {
+          for (const { state: g, time: v } of l) {
             if (g === "unavailable" || g === "unknown") {
-              c !== void 0 && u === void 0 && (u = y);
+              c !== void 0 && u === void 0 && (u = v);
               continue;
             }
-            c !== void 0 && g !== c && (g === "on" ? d.push(y) : g === "off" && h.push(c === "on" && u !== void 0 ? u : y)), c = g, u = void 0;
+            c !== void 0 && g !== c && (g === "on" ? d.push(v) : g === "off" && h.push(c === "on" && u !== void 0 ? u : v)), c = g, u = void 0;
           }
           i[r] = { starts: d, ends: h };
         }
@@ -9070,10 +9078,10 @@ const Be = 5 * 6e4, wi = 24 * at, xi = 7, xs = 5, $i = ["overcurrent", "overheat
   renderHouseDetail(t, a) {
     const s = this.t, n = this.houseRange(t), o = Ke.map((g) => ({ value: g, label: s.bat.ranges[g] })), i = ["now", "hist"].map((g) => ({ value: g, label: s.house.tabs[g] })), r = "W", l = this._houseOrder ?? [], d = [
       ...this.listed(t).map((g) => ({ key: g.name, label: this.applianceName(g), group: !1, render: () => this.renderApplianceRow(g, t, r) })),
-      ...t.groups.map((g, y) => ({ key: Oe(y), label: "", group: !0, render: () => this.renderGroupRow(g, y) }))
-    ].sort((g, y) => {
-      const v = l.indexOf(g.key), b = l.indexOf(y.key);
-      return v >= 0 || b >= 0 ? (v < 0 ? 999 : v) - (b < 0 ? 999 : b) : Number(g.group) - Number(y.group) || (g.group ? 0 : g.label.localeCompare(y.label));
+      ...t.groups.map((g, v) => ({ key: Oe(v), label: "", group: !0, render: () => this.renderGroupRow(g, v) }))
+    ].sort((g, v) => {
+      const y = l.indexOf(g.key), b = l.indexOf(v.key);
+      return y >= 0 || b >= 0 ? (y < 0 ? 999 : y) - (b < 0 ? 999 : b) : Number(g.group) - Number(v.group) || (g.group ? 0 : g.label.localeCompare(v.label));
     }), h = this.houseChart(t, n), c = this._houseData[`hist:${n}`], u = c?.status === "loading" && !Object.keys(c.parts).length;
     return m`<section class="bat-detail house-detail" role="dialog" aria-modal="true" aria-label=${s.house.detailLabel} tabindex="-1">
         <div class="bat-nav">
@@ -9085,12 +9093,12 @@ const Be = 5 * 6e4, wi = 24 * at, xi = 7, xs = 5, $i = ["overcurrent", "overheat
       this._houseTab = g.detail.value, this._batScrub = {};
     }}></ed-segmented>
         ${this._houseTab === "now" ? m`<div class="bat-card"><span class="bat-cap">${s.house.nowLabel}</span>
-              <span class="house-hero">${a.other === void 0 ? C : rt(a.other, r)}</span></div>
+              <span class="house-hero">${a.other === void 0 ? A : rt(a.other, r)}</span></div>
             <div class="house-list"><span class="bat-cap">${s.house.appliances}</span>
               ${d.length ? d.map((g) => g.render()) : m`<div class="bat-card"><span>${s.house.none}</span><span class="bat-sub">${this.labelDiagnostics(t)}</span></div>`}
             </div>` : m`<ed-segmented .options=${o} .value=${n} label=${s.house.rangeLabel} @hdk-select=${(g) => this.setHouseRange(g.detail.value)}></ed-segmented>
             <div class="bat-card"><span class="bat-cap">${Ct([n === "1d" ? s.house.chartHours : s.house.chartDays, m`<span class="unit">kWh</span>`])}</span>
-              ${h ? this.renderChart(h) : m`<div class="bat-nodata" style="aspect-ratio:${Z} / 220">${u ? C : s.bat.noDataChart}</div>`}
+              ${h ? this.renderChart(h) : m`<div class="bat-nodata" style="aspect-ratio:${Z} / 220">${u ? A : s.bat.noDataChart}</div>`}
             </div>`}
       </section>`;
   }
@@ -9099,7 +9107,7 @@ const Be = 5 * 6e4, wi = 24 * at, xi = 7, xs = 5, $i = ["overcurrent", "overheat
    * power now and its energy of today. No cycles, no threshold: what the appliances draw is shown as it is. A sum counts only when every appliance is known.
    */
   renderGroupRow(t, a) {
-    const s = Oe(a), n = this._houseOpen.includes(s), o = this._houseMembers?.[a] ?? [], i = t.appliances.map((c) => ({ power: c.power, name: this.pickText(c.name) ?? "", watts: V(this.hass, c.power), kwh: this._houseToday?.groups?.[c.power] })).sort((c, u) => (o.indexOf(c.power) < 0 ? 999 : o.indexOf(c.power)) - (o.indexOf(u.power) < 0 ? 999 : o.indexOf(u.power))), r = (c) => c.every((u) => u !== void 0) ? c.reduce((u, g) => u + g, 0) : void 0, l = (c) => c === void 0 ? C : rt(c, "W").replace(" ", " "), d = (c) => c === void 0 ? C : `${nt(c)} kWh`, h = this.t;
+    const s = Oe(a), n = this._houseOpen.includes(s), o = this._houseMembers?.[a] ?? [], i = t.appliances.map((c) => ({ power: c.power, name: this.pickText(c.name) ?? "", watts: V(this.hass, c.power), kwh: this._houseToday?.groups?.[c.power] })).sort((c, u) => (o.indexOf(c.power) < 0 ? 999 : o.indexOf(c.power)) - (o.indexOf(u.power) < 0 ? 999 : o.indexOf(u.power))), r = (c) => c.every((u) => u !== void 0) ? c.reduce((u, g) => u + g, 0) : void 0, l = (c) => c === void 0 ? A : rt(c, "W").replace(" ", " "), d = (c) => c === void 0 ? A : `${nt(c)} kWh`, h = this.t;
     return m`<div class="bat-card flush house-item">
         <button type="button" class="bat-row" aria-expanded=${n ? "true" : "false"} @click=${() => {
       this._houseOpen = n ? this._houseOpen.filter((c) => c !== s) : [...this._houseOpen, s];
@@ -9119,12 +9127,12 @@ const Be = 5 * 6e4, wi = 24 * at, xi = 7, xs = 5, $i = ["overcurrent", "overheat
       </div>`;
   }
   renderApplianceRow(t, a, s) {
-    const n = this.t, o = this._houseOpen.includes(t.name), i = V(this.hass, t.power), r = this.applianceOn(t, a), l = this.applianceStatus(t, a) ?? (r === !1 ? n.house.notRunning : C), d = i !== void 0 && Q(i, a.num.flows.idle_threshold), h = i === void 0 ? m`<span class="bat-value">${C}</span>` : d ? m`<span class="bat-value">${rt(i, s)}</span>` : r ? m`<span class="bat-value">${O(i)}\u00a0W</span>` : this.renderIdleMark(), c = this.cycleTimes(t, r), u = this.cycleKwh(t), g = /* @__PURE__ */ new Date();
+    const n = this.t, o = this._houseOpen.includes(t.name), i = V(this.hass, t.power), r = this.applianceOn(t, a), l = this.applianceStatus(t, a) ?? (r === !1 ? n.house.notRunning : A), d = i !== void 0 && Q(i, a.num.flows.idle_threshold), h = i === void 0 ? m`<span class="bat-value">${A}</span>` : d ? m`<span class="bat-value">${rt(i, s)}</span>` : r ? m`<span class="bat-value">${O(i)}\u00a0W</span>` : this.renderIdleMark(), c = this.cycleTimes(t, r), u = this.cycleKwh(t), g = /* @__PURE__ */ new Date();
     g.setHours(0, 0, 0, 0);
-    const y = t.running ? this._houseCycles?.byId[t.running] : void 0, v = y ? y.starts.filter((A) => A >= g.getTime()).length : void 0, b = Math.max(0, this.listed(a).findIndex((A) => A.name === t.name)), p = le[b % le.length], f = (A, j) => `${this.stamp(A)} – ${j}`, x = t.running && c.start !== void 0 ? m`<div class="house-line wrap"><span>${r ? n.house.currentCycle : n.house.lastCycle}</span><b>${Ct([f(c.start, r ? n.house.axisTo : this.stamp(c.end ?? c.start, c.start)), ...u !== void 0 ? [`${nt(u)} kWh`] : []])}</b></div>` : t.running && c.end !== void 0 && !r ? m`<div class="house-line wrap"><span>${n.house.lastCycle}</span><b>${n.house.endedAt(this.stamp(c.end))}</b></div>` : _, k = this.renderDayChart([{ name: this.applianceName(t), energy: t.energy, power: t.power, color: p }]), w = t.energy ? this._houseToday?.apps?.[t.energy] : void 0, L = t.plug ? it(this.hass, t.plug) : void 0, T = t.problems.find((A) => it(this.hass, A.id) === "on"), S = (A, j) => m`<div class="house-line"><span>${A}</span><b>${It(j)}</b></div>`;
+    const v = t.running ? this._houseCycles?.byId[t.running] : void 0, y = v ? v.starts.filter((C) => C >= g.getTime()).length : void 0, b = Math.max(0, this.listed(a).findIndex((C) => C.name === t.name)), p = le[b % le.length], f = (C, j) => `${this.stamp(C)} – ${j}`, x = t.running && c.start !== void 0 ? m`<div class="house-line wrap"><span>${r ? n.house.currentCycle : n.house.lastCycle}</span><b>${Ct([f(c.start, r ? n.house.axisTo : this.stamp(c.end ?? c.start, c.start)), ...u !== void 0 ? [`${nt(u)} kWh`] : []])}</b></div>` : t.running && c.end !== void 0 && !r ? m`<div class="house-line wrap"><span>${n.house.lastCycle}</span><b>${n.house.endedAt(this.stamp(c.end))}</b></div>` : _, k = this.renderDayChart([{ name: this.applianceName(t), energy: t.energy, power: t.power, color: p }]), w = t.energy ? this._houseToday?.apps?.[t.energy] : void 0, E = t.plug ? it(this.hass, t.plug) : void 0, T = t.problems.find((C) => it(this.hass, C.id) === "on"), S = (C, j) => m`<div class="house-line"><span>${C}</span><b>${It(j)}</b></div>`;
     return m`<div class="bat-card flush house-item">
         <button type="button" class="bat-row" aria-expanded=${o ? "true" : "false"} @click=${() => {
-      this._houseOpen = o ? this._houseOpen.filter((A) => A !== t.name) : [...this._houseOpen, t.name];
+      this._houseOpen = o ? this._houseOpen.filter((C) => C !== t.name) : [...this._houseOpen, t.name];
     }}>
           ${this.renderApplianceIcon(t)}
           <span class="bat-col"><span class="bat-label">${this.applianceName(t)}</span><span class="bat-sub">${It(l)}</span></span>
@@ -9134,9 +9142,9 @@ const Be = 5 * 6e4, wi = 24 * at, xi = 7, xs = 5, $i = ["overcurrent", "overheat
         ${o ? m`<div class="house-body">
               ${T ? S(n.house.problem[T.kind], "") : _}
               ${x}
-              ${t.running && v !== void 0 ? S(n.house.today, n.house.cyclesCount(v, w === void 0 ? "" : nt(w))) : _}
+              ${t.running && y !== void 0 ? S(n.house.today, n.house.cyclesCount(y, w === void 0 ? "" : nt(w))) : _}
               ${k}
-              ${L === "off" ? S(n.house.plug, n.house.plugOff) : _}
+              ${E === "off" ? S(n.house.plug, n.house.plugOff) : _}
             </div>` : _}
       </div>`;
   }
@@ -9144,13 +9152,13 @@ const Be = 5 * 6e4, wi = 24 * at, xi = 7, xs = 5, $i = ["overcurrent", "overheat
   /** The energy per bin of the statistics of a view: from the counter (the running bin from its 5-minute rows), otherwise from the mean power. */
   houseSeries(t, a) {
     const s = t.at, n = this.houseWindow(a, s), o = n.bins, i = n.start + o * n.step, r = n.step / at, l = Math.min(o - 1, Math.max(0, Math.floor((s - n.start) / n.step))), d = t.parts.energy ?? {}, h = t.parts.power ?? {}, c = t.parts.nowCounters ?? {}, u = t.parts.nowPowers ?? {};
-    return { at: s, w: n, n: o, cur: l, counter: (v) => {
-      if (!v || !Et(d[v], "change")) return;
-      const b = Lt(d[v], "change", n.start, i, o, "sum"), p = c[v];
+    return { at: s, w: n, n: o, cur: l, counter: (y) => {
+      if (!y || !Et(d[y], "change")) return;
+      const b = Lt(d[y], "change", n.start, i, o, "sum"), p = c[y];
       return Et(p, "change") && (b[l] = p.reduce((f, x) => f + (typeof x.change == "number" ? x.change : 0), 0)), b;
-    }, meanKwh: (v) => {
-      if (!v || !Et(h[v], "mean")) return;
-      const b = Lt(h[v], "mean", n.start, i, o, "mean").map((f) => f === void 0 ? void 0 : f * r / 1e3), p = u[v];
+    }, meanKwh: (y) => {
+      if (!y || !Et(h[y], "mean")) return;
+      const b = Lt(h[y], "mean", n.start, i, o, "mean").map((f) => f === void 0 ? void 0 : f * r / 1e3), p = u[y];
       if (Et(p, "mean")) {
         const f = p, x = f.reduce((k, w) => k + (typeof w.mean == "number" ? w.mean : 0), 0) / f.length;
         b[l] = x * Math.min(r, Math.max(0, (s - (n.start + l * n.step)) / at)) / 1e3;
@@ -9162,7 +9170,7 @@ const Be = 5 * 6e4, wi = 24 * at, xi = 7, xs = 5, $i = ["overcurrent", "overheat
   renderReading(t, a, s, n) {
     return m`<div class="house-panel" role="group" aria-label=${t}>
         <div class="house-panel-head"><span>${t}</span><b>${s}\u00a0${nt(a)}\u00a0kWh</b></div>
-        ${n.map((o) => m`<div class="house-panel-row"><i style="background:${o.color}"></i><span>${o.name}</span><b>${o.kwh === void 0 ? C : `${nt(o.kwh)} kWh`}</b></div>`)}
+        ${n.map((o) => m`<div class="house-panel-row"><i style="background:${o.color}"></i><span>${o.name}</span><b>${o.kwh === void 0 ? A : `${nt(o.kwh)} kWh`}</b></div>`)}
       </div>`;
   }
   /**
@@ -9177,46 +9185,46 @@ const Be = 5 * 6e4, wi = 24 * at, xi = 7, xs = 5, $i = ["overcurrent", "overheat
     const l = (x, k) => x?.[k] ?? 0;
     let d = 0;
     for (let x = 0; x < n; x++) d = Math.max(d, r.reduce((k, w) => k + l(w.list, x), 0));
-    const h = 44, c = 42, u = d > 0 ? we(d) : 0, g = u > 0 ? 36 / u : 0, y = /* @__PURE__ */ new Date();
-    y.setHours(0, 0, 0, 0);
-    const v = Ca({ start: y.getTime(), end: y.getTime() + 24 * at }), b = Z / n, p = b * 0.72, f = Array.from({ length: n }, (x, k) => {
+    const h = 44, c = 42, u = d > 0 ? we(d) : 0, g = u > 0 ? 36 / u : 0, v = /* @__PURE__ */ new Date();
+    v.setHours(0, 0, 0, 0);
+    const y = Ca({ start: v.getTime(), end: v.getTime() + 24 * at }), b = Z / n, p = b * 0.72, f = Array.from({ length: n }, (x, k) => {
       let w = 0;
-      return r.map((L) => {
-        const T = l(L.list, k);
+      return r.map((E) => {
+        const T = l(E.list, k);
         if (T <= 0) return _;
-        const S = Math.max(1.5, T * g), A = c - w - S;
-        return w += S + 1, K`<rect x=${(k * b + (b - p) / 2).toFixed(1)} y=${A.toFixed(1)} width=${p.toFixed(1)} height=${S.toFixed(1)} style="fill:${L.color}"></rect>`;
+        const S = Math.max(1.5, T * g), C = c - w - S;
+        return w += S + 1, K`<rect x=${(k * b + (b - p) / 2).toFixed(1)} y=${C.toFixed(1)} width=${p.toFixed(1)} height=${S.toFixed(1)} style="fill:${E.color}"></rect>`;
       });
     });
     return m`<div class="house-micro">
         <span class="house-micro-cap">${Ct([a.house.chartToday, m`<span class="unit">kWh</span>`])}</span>
         <svg viewBox="0 0 ${Z + Gt} ${h}" role="img" aria-label=${a.house.chartToday}>
-          ${v.map((x) => K`<line x1=${x.x} y1="0" x2=${x.x} y2=${c} style="stroke:var(--ed-tick);stroke-width:1;opacity:0.7"></line>`)}
+          ${y.map((x) => K`<line x1=${x.x} y1="0" x2=${x.x} y2=${c} style="stroke:var(--ed-tick);stroke-width:1;opacity:0.7"></line>`)}
           <line x1="0" y1="6" x2=${Z} y2="6" style="stroke:var(--ed-tick);stroke-width:1;opacity:0.7"></line>
           <line x1="0" y1=${c} x2=${Z} y2=${c} style="stroke:var(--ed-tick);stroke-width:1.5"></line>
           ${f}
           <text x=${Z + 9} y="10" style="fill:var(--ed-secondary)" font-size="12">${u > 0 ? O(u, u % 1 ? 1 : 0) : ""}</text>
         </svg>
-        <div class="bat-axis ticks" aria-hidden="true">${v.map((x) => m`<span style="left:${(x.x / (Z + Gt) * 100).toFixed(1)}%;transform:translateX(${x.x < 8 ? "0" : x.x > Z - 8 ? "-100%" : "-50%"})">${x.text}</span>`)}</div>
+        <div class="bat-axis ticks" aria-hidden="true">${y.map((x) => m`<span style="left:${(x.x / (Z + Gt) * 100).toFixed(1)}%;transform:translateX(${x.x < 8 ? "0" : x.x > Z - 8 ? "-100%" : "-50%"})">${x.text}</span>`)}</div>
         ${r.length > 1 ? m`<div class="house-micro-legend">${r.map((x) => m`<span><i style="background:${x.color}"></i>${x.name}</span>`)}</div>` : _}
       </div>`;
   }
   houseChart(t, a) {
     const s = this.t, n = this._houseData[`hist:${a}`];
     if (!n || n.status === "error" || !Object.keys(n.parts).length) return;
-    const o = t.entities, { w: i, n: r, counter: l, meanKwh: d } = this.houseSeries(n, a), h = l(o.pv.total_generation), c = l(o.battery.total_discharge), u = l(o.battery.total_charge), g = l(o.grid.total_import), y = l(o.grid.total_export), v = d(o.wallbox.power), b = d(o.boiler.power);
-    if (!h && !c && !u && !g && !y) return;
-    const p = (N, F) => N?.[F] ?? 0, f = !v || !b, x = Array.from({ length: r }, (N, F) => Math.max(0, p(h, F) + p(c, F) + p(g, F) - p(u, F) - p(y, F) - p(v, F) - p(b, F))), k = (N) => {
+    const o = t.entities, { w: i, n: r, counter: l, meanKwh: d } = this.houseSeries(n, a), h = l(o.pv.total_generation), c = l(o.battery.total_discharge), u = l(o.battery.total_charge), g = l(o.grid.total_import), v = l(o.grid.total_export), y = d(o.wallbox.power), b = d(o.boiler.power);
+    if (!h && !c && !u && !g && !v) return;
+    const p = (N, F) => N?.[F] ?? 0, f = !y || !b, x = Array.from({ length: r }, (N, F) => Math.max(0, p(h, F) + p(c, F) + p(g, F) - p(u, F) - p(v, F) - p(y, F) - p(b, F))), k = (N) => {
       const F = N.filter((kt) => !!kt);
       return F.length ? Array.from({ length: r }, (kt, oe) => F.every((Mt) => Mt[oe] === void 0) ? void 0 : F.reduce((Mt, vt) => Mt + (vt[oe] ?? 0), 0)) : void 0;
     }, w = [
       ...this.listed(t).map((N) => ({ name: this.applianceName(N), list: N.energy ? l(N.energy) : d(N.power) })),
       ...t.groups.map((N) => ({ name: this.pickText(N.name) ?? "", list: k(N.appliances.map((F) => F.energy ? l(F.energy) : d(F.power))) }))
-    ].map((N, F) => ({ ...N, color: le[F % le.length] })).filter((N) => N.list && N.list.some((F) => typeof F == "number")), L = (N) => Math.max(x[N], w.reduce((F, kt) => F + p(kt.list, N), 0));
+    ].map((N, F) => ({ ...N, color: le[F % le.length] })).filter((N) => N.list && N.list.some((F) => typeof F == "number")), E = (N) => Math.max(x[N], w.reduce((F, kt) => F + p(kt.list, N), 0));
     let T = 0;
-    for (let N = 0; N < r; N++) T = Math.max(T, L(N));
+    for (let N = 0; N < r; N++) T = Math.max(T, E(N));
     if (T <= 0) return;
-    const S = we(T), A = 220, j = 200, M = 180 / S, E = 0, R = Math.min(18, (Z - E) / r * 0.72), $ = (N) => E + (N + 0.5) / r * (Z - E), z = Array.from({ length: r }, (N, F) => {
+    const S = we(T), C = 220, j = 200, M = 180 / S, L = 0, R = Math.min(18, (Z - L) / r * 0.72), $ = (N) => L + (N + 0.5) / r * (Z - L), z = Array.from({ length: r }, (N, F) => {
       let kt = 0;
       const oe = w.reduce((vt, $e) => vt + p($e.list, F), 0);
       return [...w.map((vt) => ({ value: p(vt.list, F), color: vt.color })), { value: Math.max(0, x[F] - oe), color: "#8E8E93" }].map((vt) => {
@@ -9230,14 +9238,14 @@ const Be = 5 * 6e4, wi = 24 * at, xi = 7, xs = 5, $i = ["overcurrent", "overheat
     }, P = (N) => Math.max(x[N], w.reduce((F, kt) => F + p(kt.list, N), 0)), D = f ? s.house.houseTotal : s.house.sum, W = (N) => `${tt(N)} · ${D} ${nt(P(N))} kWh`, ft = (N) => {
       const F = P(N), kt = w.reduce((Mt, vt) => Mt + p(vt.list, N), 0), oe = w.length ? [...w.map((Mt) => ({ name: Mt.name, kwh: Mt.list?.[N], color: Mt.color })).sort((Mt, vt) => (vt.kwh ?? -1) - (Mt.kwh ?? -1)), { name: s.house.houseRest, kwh: Math.max(0, F - kt), color: "#8E8E93" }] : [];
       return this.renderReading(tt(N), F, D, oe);
-    }, St = Array.from({ length: r }, (N, F) => F), mt = w.map((N) => ({ name: N.name, kwh: St.reduce((F, kt) => F + p(N.list, kt), 0), color: N.color })).sort((N, F) => F.kwh - N.kwh), ct = mt.reduce((N, F) => N + F.kwh, 0), Rt = a === "1d" ? this.today(t).house : void 0, ne = Math.max(Rt ?? St.reduce((N, F) => N + P(F), 0), ct), Kt = () => this.renderReading(Pa, ne, D, w.length ? [...mt, { name: s.house.houseRest, kwh: Math.max(0, ne - ct), color: "#8E8E93" }] : []), Pa = a === "1d" ? s.house.today : s.bat.ranges[a], Qs = () => `${Pa} · ${D} ${nt(ne)} kWh`, tn = [h, c, u, g, y].some((N) => N && N[0] === void 0);
+    }, St = Array.from({ length: r }, (N, F) => F), mt = w.map((N) => ({ name: N.name, kwh: St.reduce((F, kt) => F + p(N.list, kt), 0), color: N.color })).sort((N, F) => F.kwh - N.kwh), ct = mt.reduce((N, F) => N + F.kwh, 0), Rt = a === "1d" ? this.today(t).house : void 0, ne = Math.max(Rt ?? St.reduce((N, F) => N + P(F), 0), ct), Kt = () => this.renderReading(Pa, ne, D, w.length ? [...mt, { name: s.house.houseRest, kwh: Math.max(0, ne - ct), color: "#8E8E93" }] : []), Pa = a === "1d" ? s.house.today : s.bat.ranges[a], Qs = () => `${Pa} · ${D} ${nt(ne)} kWh`, tn = [h, c, u, g, v].some((N) => N && N[0] === void 0);
     return {
       id: `house-${a}`,
-      h: A,
+      h: C,
       // The top line is the value `max` exactly (the bars are drawn on the scale of 180 above the base).
       grid: [{ y: j - 180 }, { y: j, strong: !0 }],
       labels: [{ y: j - 180, text: `${S}` }, { y: j, text: "0" }],
-      time: { start: i.start, end: i.start + r * i.step, x0: E, x1: Z, slot: i.step },
+      time: { start: i.start, end: i.start + r * i.step, x0: L, x1: Z, slot: i.step },
       valueNum: (N) => (j - N) / 180 * S,
       valueAt: (N) => {
         const F = (j - N) / 180 * S;
@@ -9265,7 +9273,7 @@ function Ti(e, t = ye, a = yt) {
   );
   return { width: e, tile: { w: s, h: n }, gap: o, height: r, left: d, right: l, xa: s - 8, xb: e - s + 8 };
 }
-const ht = (e) => e.toFixed(1);
+const pt = (e) => e.toFixed(1);
 function Di(e, t, a) {
   const s = e.filter((b) => b.to in t.right);
   if (!s.length) return [];
@@ -9290,7 +9298,7 @@ function Di(e, t, a) {
   for (const b of ye.filter((p) => p in t.right))
     for (const p of s.filter((f) => f.to === b).sort((f, x) => t.left[f.from] - t.left[x.from]))
       u.set(p, h.get(b)), h.set(b, h.get(b) + l(p));
-  const { xa: g, xb: y } = t, v = (g + y) / 2;
+  const { xa: g, xb: v } = t, y = (g + v) / 2;
   return s.map((b) => {
     const p = l(b), f = c.get(b), x = f + p, k = u.get(b), w = k + p;
     return {
@@ -9298,8 +9306,8 @@ function Di(e, t, a) {
       to: b.to,
       watts: b.watts,
       thickness: p,
-      d: `M${g} ${ht(f)} C${ht(v)} ${ht(f)} ${ht(v)} ${ht(k)} ${y} ${ht(k)} L${y} ${ht(w)} C${ht(v)} ${ht(w)} ${ht(v)} ${ht(x)} ${g} ${ht(x)} Z`,
-      centre: `M${g} ${ht(f + p / 2)} C${ht(v)} ${ht(f + p / 2)} ${ht(v)} ${ht(k + p / 2)} ${y} ${ht(k + p / 2)}`
+      d: `M${g} ${pt(f)} C${pt(y)} ${pt(f)} ${pt(y)} ${pt(k)} ${v} ${pt(k)} L${v} ${pt(w)} C${pt(y)} ${pt(w)} ${pt(y)} ${pt(x)} ${g} ${pt(x)} Z`,
+      centre: `M${g} ${pt(f + p / 2)} C${pt(y)} ${pt(f + p / 2)} ${pt(y)} ${pt(k + p / 2)} ${v} ${pt(k + p / 2)}`
     };
   });
 }
@@ -9424,7 +9432,7 @@ const et = {
   }
   /** The level of a tile (battery, car, boiler) as the fill of its background. */
   tiles(t, a) {
-    const s = this.t, n = t.entities, o = t.num.scale, i = t.num.flows.idle_threshold, r = a.carLink, l = a.soc, d = a.batAtReserve, h = (w) => l === void 0 ? void 0 : { f: l / 100, active: w, color: d ? "var(--ed-warning)" : "var(--ed-battery)", a1: d ? 0.5 : 0.58 }, c = (w) => `${s.tileSpoken.batteryState(w)}, ${l === void 0 ? s.noData : s.tileSpoken.chargeLevel(U(l))}${d ? `, ${s.tileSpoken.atReserve}` : ""}`, u = r === "connected" || r === "charging" || Q(a.car, i), g = t.num.water.gauge_min, y = Math.max(t.num.water.gauge_max, V(this.hass, n.boiler.target_temperature) ?? 0), v = a.boilTemp, b = (w) => Q(w, i), p = a.loadShare.house, f = yt.filter((w) => p[w] >= 0.02), x = b(a.other) && f.length ? this.houseBackground(f, p, ot((a.other ?? 0) / o.house, 0, 1)) : void 0, k = [
+    const s = this.t, n = t.entities, o = t.num.scale, i = t.num.flows.idle_threshold, r = a.carLink, l = a.soc, d = a.batAtReserve, h = (w) => l === void 0 ? void 0 : { f: l / 100, active: w, color: d ? "var(--ed-warning)" : "var(--ed-battery)", a1: d ? 0.5 : 0.58 }, c = (w) => `${s.tileSpoken.batteryState(w)}, ${l === void 0 ? s.noData : s.tileSpoken.chargeLevel(U(l))}${d ? `, ${s.tileSpoken.atReserve}` : ""}`, u = r === "connected" || r === "charging" || Q(a.car, i), g = t.num.water.gauge_min, v = Math.max(t.num.water.gauge_max, V(this.hass, n.boiler.target_temperature) ?? 0), y = a.boilTemp, b = (w) => Q(w, i), p = a.loadShare.house, f = yt.filter((w) => p[w] >= 0.02), x = b(a.other) && f.length ? this.houseBackground(f, p, ot((a.other ?? 0) / o.house, 0, 1)) : void 0, k = [
       { side: "L", key: "sun", name: s.tile.sun, watts: a.sun, k: (a.sun ?? 0) / o.sun, icon: et.sun, idleIcon: et.moon, idleText: s.idle.sun, aria: a.sun === void 0 ? s.noData : "" },
       { side: "L", key: "bat", name: s.tile.bat, watts: a.batDis, k: (a.batDis ?? 0) / o.battery, icon: et.battery, icon2: et.batteryDown, idleIcon: et.pause, idleText: s.idle.bat, level: h(b(a.batDis)), aria: c(!0) },
       { side: "L", key: "grid", name: s.tile.grid, watts: a.imp, k: (a.imp ?? 0) / o.grid, icon: et.grid, idleIcon: et.minus, idleText: s.idle.grid, aria: a.imp === void 0 ? s.noData : b(a.imp) ? s.tileSpoken.gridImport : "" },
@@ -9446,7 +9454,7 @@ const et = {
       });
     }
     if (this.boilerVisible(t, a)) {
-      const w = v === void 0 ? void 0 : { f: ot((v - g) / (y - g), 0, 1), active: b(a.boil), color: "var(--ed-boiler)", a1: 0.5 };
+      const w = y === void 0 ? void 0 : { f: ot((y - g) / (v - g), 0, 1), active: b(a.boil), color: "var(--ed-boiler)", a1: 0.5 };
       k.push({
         side: "R",
         key: "boil",
@@ -9457,7 +9465,7 @@ const et = {
         idleIcon: et.pause,
         idleText: s.idle.boil,
         level: w,
-        aria: [v === void 0 ? s.noData : s.tileSpoken.temperature(`${O(v)} °C`), b(a.boil) ? s.tileSpoken.heating : ""].filter(Boolean).join(", ")
+        aria: [y === void 0 ? s.noData : s.tileSpoken.temperature(`${O(y)} °C`), b(a.boil) ? s.tileSpoken.heating : ""].filter(Boolean).join(", ")
       });
     }
     return k.push(
@@ -9497,8 +9505,8 @@ const et = {
     return t.forEach((d, h) => {
       const c = r / i * 100;
       r += a[d];
-      const u = r / i * 100, g = `var(${Jt[d]})`, y = h === 0 ? `${c}%` : `calc(${c}% + 1px)`, v = h === t.length - 1 ? `${u}%` : `calc(${u}% - 1px)`;
-      h > 0 && l.push(`transparent calc(${c}% - 1px) calc(${c}% + 1px)`), l.push(`${g} ${y} ${v}`);
+      const u = r / i * 100, g = `var(${Jt[d]})`, v = h === 0 ? `${c}%` : `calc(${c}% + 1px)`, y = h === t.length - 1 ? `${u}%` : `calc(${u}% - 1px)`;
+      h > 0 && l.push(`transparent calc(${c}% - 1px) calc(${c}% + 1px)`), l.push(`${g} ${v} ${y}`);
     }), `linear-gradient(90deg, ${l.join(", ")}) bottom / 100% 4px no-repeat, ${o}`;
   }
   tileBackground(t, a, s) {
@@ -9514,7 +9522,7 @@ const et = {
     }
   }
   renderTile(t, a, s, n) {
-    const o = t.watts === void 0, i = Q(t.watts, n.num.flows.idle_threshold), r = t.side === "L" ? 0 : a.width - a.tile.w, l = t.side === "L" ? a.left[t.key] : a.right[t.key], d = ot(t.k, 0, 1), h = o ? C : rt(t.watts, s), c = this.tileBackground(t, i, d), u = `left:${r}px;top:${(l - a.tile.h / 2).toFixed(1)}px;width:${a.tile.w}px;height:${a.tile.h}px;--tc:var(${ue[t.key]});--gr:${(2 + 9 * d).toFixed(1)}px;--ga:${Math.round(30 + 60 * d)}%${c ? `;background:${c}` : ""}`;
+    const o = t.watts === void 0, i = Q(t.watts, n.num.flows.idle_threshold), r = t.side === "L" ? 0 : a.width - a.tile.w, l = t.side === "L" ? a.left[t.key] : a.right[t.key], d = ot(t.k, 0, 1), h = o ? A : rt(t.watts, s), c = this.tileBackground(t, i, d), u = `left:${r}px;top:${(l - a.tile.h / 2).toFixed(1)}px;width:${a.tile.w}px;height:${a.tile.h}px;--tc:var(${ue[t.key]});--gr:${(2 + 9 * d).toFixed(1)}px;--ga:${Math.round(30 + 60 * d)}%${c ? `;background:${c}` : ""}`;
     return m`<button
         type="button"
         class="tile ${i ? "on" : "idle"} ${t.key === "bat" || t.key === "batIn" ? "battery" : ""} ${!i && t.level && t.level.f >= 5e-3 ? "fill" : ""}"
@@ -9522,7 +9530,7 @@ const et = {
         style=${u}
         aria-haspopup="dialog"
         aria-expanded=${this._pop === t.key ? "true" : "false"}
-        aria-label=${[`${t.name} ${i ? h : o ? C : t.idleText}`, t.aria].filter(Boolean).join(", ")}
+        aria-label=${[`${t.name} ${i ? h : o ? A : t.idleText}`, t.aria].filter(Boolean).join(", ")}
         @click=${() => this.openTile(t.key)}
       >
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -9530,7 +9538,7 @@ const et = {
         </svg>
         <span class="text">
           <span class="name">${t.name}</span>
-          <span class="value" aria-hidden="true">${i ? this.valueWithUnit(h) : o ? C : t.idleText}</span>
+          <span class="value" aria-hidden="true">${i ? this.valueWithUnit(h) : o ? A : t.idleText}</span>
         </span>
       </button>`;
   }
@@ -9543,31 +9551,31 @@ const et = {
     if (t.key === "bat" || t.key === "batIn") return this.renderBatteryPopup(t, a, s, n);
     if (t.key === "sun") return this.renderSunPopup(t, a, s, n);
     if (t.key === "house") return this.renderHousePopup(t, a, s);
-    const o = this.t, i = a.num.flows.idle_threshold, r = this.today(a), l = (w) => w === void 0 ? C : `${nt(w)} kWh`, d = (w) => w === void 0 ? C : rt(w, n), h = (w) => Q(w, i), c = s.soc, u = s.batAtReserve, g = (w) => ({
+    const o = this.t, i = a.num.flows.idle_threshold, r = this.today(a), l = (w) => w === void 0 ? A : `${nt(w)} kWh`, d = (w) => w === void 0 ? A : rt(w, n), h = (w) => Q(w, i), c = s.soc, u = s.batAtReserve, g = (w) => ({
       title: w ? o.tile.bat : o.tile.batIn,
-      now: w ? h(s.batDis) ? o.pop.discharging(d(s.batDis)) : s.batDis === void 0 && c === void 0 ? C : o.idle.bat : h(s.batIn) ? o.pop.charging(d(s.batIn)) : s.batIn === void 0 && c === void 0 ? C : o.idle.batIn,
+      now: w ? h(s.batDis) ? o.pop.discharging(d(s.batDis)) : s.batDis === void 0 && c === void 0 ? A : o.idle.bat : h(s.batIn) ? o.pop.charging(d(s.batIn)) : s.batIn === void 0 && c === void 0 ? A : o.idle.batIn,
       level: c === void 0 ? void 0 : { label: o.pop.level, text: U(c), percent: c, color: u ? "var(--ed-warning)" : "var(--ed-battery)", note: u ? o.pop.atReserve : "" },
       rows: w ? [{ label: o.pop.rows.discharged, value: l(r.bdis) }] : [{ label: o.pop.rows.charged, value: l(r.bchg) }]
-    }), y = (w) => ({
+    }), v = (w) => ({
       title: w ? o.tile.gridOut : o.tile.grid,
-      now: w ? h(s.exp) ? o.pop.exporting(d(s.exp)) : s.exp === void 0 ? C : o.idle.gridOut : h(s.imp) ? o.pop.importing(d(s.imp)) : s.imp === void 0 ? C : o.idle.grid,
+      now: w ? h(s.exp) ? o.pop.exporting(d(s.exp)) : s.exp === void 0 ? A : o.idle.gridOut : h(s.imp) ? o.pop.importing(d(s.imp)) : s.imp === void 0 ? A : o.idle.grid,
       rows: w ? [{ label: o.pop.rows.exported, value: l(r.gout) }] : [{ label: o.pop.rows.imported, value: l(r.gin) }]
-    }), v = s.carLink, b = s.boilTemp, p = a.num.water.gauge_min, f = Math.max(a.num.water.gauge_max, V(this.hass, a.entities.boiler.target_temperature) ?? 0), k = {
-      sun: { title: o.tile.sun, now: h(s.sun) ? d(s.sun) : s.sun === void 0 ? C : o.idle.sun, rows: [{ label: o.pop.rows.produced, value: l(r.pv) }] },
+    }), y = s.carLink, b = s.boilTemp, p = a.num.water.gauge_min, f = Math.max(a.num.water.gauge_max, V(this.hass, a.entities.boiler.target_temperature) ?? 0), k = {
+      sun: { title: o.tile.sun, now: h(s.sun) ? d(s.sun) : s.sun === void 0 ? A : o.idle.sun, rows: [{ label: o.pop.rows.produced, value: l(r.pv) }] },
       bat: g(!0),
       batIn: g(!1),
-      grid: y(!1),
-      gridOut: y(!0),
-      house: { title: o.tile.house, now: h(s.other) ? d(s.other) : s.other === void 0 ? C : o.idle.house, rows: [{ label: o.pop.rows.consumed, value: l(r.house) }] },
+      grid: v(!1),
+      gridOut: v(!0),
+      house: { title: o.tile.house, now: h(s.other) ? d(s.other) : s.other === void 0 ? A : o.idle.house, rows: [{ label: o.pop.rows.consumed, value: l(r.house) }] },
       car: {
         title: o.tile.car,
-        now: h(s.car) ? o.pop.charging(d(s.car)) : v === "connected" || v === "charging" ? o.pop.carConnectedIdle : v === "disconnected" ? o.idle.carDisconnected : C,
-        level: s.carSoc !== void 0 && (v === "connected" || v === "charging") ? { label: o.pop.level, text: U(s.carSoc), percent: s.carSoc, color: "var(--ed-car)", note: "" } : void 0,
+        now: h(s.car) ? o.pop.charging(d(s.car)) : y === "connected" || y === "charging" ? o.pop.carConnectedIdle : y === "disconnected" ? o.idle.carDisconnected : A,
+        level: s.carSoc !== void 0 && (y === "connected" || y === "charging") ? { label: o.pop.level, text: U(s.carSoc), percent: s.carSoc, color: "var(--ed-car)", note: "" } : void 0,
         rows: [{ label: o.pop.rows.carCharged, value: l(r.car) }]
       },
       boil: {
         title: o.tile.boil,
-        now: h(s.boil) ? o.pop.heating(d(s.boil)) : s.boil === void 0 ? C : o.idle.boil,
+        now: h(s.boil) ? o.pop.heating(d(s.boil)) : s.boil === void 0 ? A : o.idle.boil,
         level: b === void 0 ? void 0 : { label: o.pop.temperature, text: `${O(b)} °C`, percent: ot((b - p) / (f - p) * 100, 0, 100), color: "var(--ed-boiler)", note: "" },
         rows: [{ label: o.pop.rows.boilerHeated, value: l(r.boil) }]
       }
@@ -9585,7 +9593,7 @@ const et = {
   }
   /** The big popup of the heading: today's totals of everything (sources = consumption, the house is the rest). */
   renderDayPopup(t, a) {
-    const s = this.t, n = this.today(t), o = (u) => u === void 0 ? C : `${q(Math.max(0, u), 2)} kWh`, i = [n.pv, n.bdis, n.gin], r = i.every((u) => u !== void 0) ? i.reduce((u, g) => u + g, 0) : void 0, l = n.house === void 0 ? void 0 : n.house + n.car + n.boil + n.bchg + n.gout, d = [
+    const s = this.t, n = this.today(t), o = (u) => u === void 0 ? A : `${q(Math.max(0, u), 2)} kWh`, i = [n.pv, n.bdis, n.gin], r = i.every((u) => u !== void 0) ? i.reduce((u, g) => u + g, 0) : void 0, l = n.house === void 0 ? void 0 : n.house + n.car + n.boil + n.bchg + n.gout, d = [
       { label: s.tile.sun, color: "var(--ed-sun)", value: n.pv },
       { label: s.pop.fromBattery, color: "var(--ed-battery)", value: n.bdis },
       { label: s.pop.fromGrid, color: "var(--ed-grid)", value: n.gin }
@@ -9595,9 +9603,9 @@ const et = {
       { label: s.tile.boil, color: "var(--ed-boiler)", value: n.boil },
       { label: s.pop.toBattery, color: "var(--ed-battery)", value: n.bchg },
       { label: s.tile.gridOut, color: "var(--ed-grid)", value: n.gout }
-    ], c = (u, g, y) => m`<div role="list" aria-label=${u} class="day-col">
+    ], c = (u, g, v) => m`<div role="list" aria-label=${u} class="day-col">
         <div class="day-total"><span>${u}</span><b>${o(g)}</b></div>
-        ${y.map((v) => m`<div role="listitem" class="day-item"><i style="background:${v.color}" aria-hidden="true"></i><span>${v.label}</span><b>${o(v.value)}</b></div>`)}
+        ${v.map((y) => m`<div role="listitem" class="day-item"><i style="background:${y.color}" aria-hidden="true"></i><span>${y.label}</span><b>${o(y.value)}</b></div>`)}
       </div>`;
     return m`<ed-sheet open .heading=${s.pop.day} .closeLabel=${s.close} @hdk-close=${() => this.closePop()}><div class="pop day">
         <div class="day-cols">${c(s.pop.sources, r, d)} ${c(s.pop.consumption, l, h)}</div>
@@ -9638,10 +9646,10 @@ function Oi(e, t, a, s, n) {
     if (p.state === "unknown" || p.state === "unavailable" || p.state === h) continue;
     const f = h === void 0;
     h = p.state;
-    const [x, , k, w] = p.state.split("|"), L = a.wallbox.endReason[x];
-    if (!L || f && p.at < t) continue;
+    const [x, , k, w] = p.state.split("|"), E = a.wallbox.endReason[x];
+    if (!E || f && p.at < t) continue;
     const T = [];
-    k !== void 0 && k !== "" && Number.isFinite(Number(k)) && T.push(o.soc(s(Number(k)))), w !== void 0 && w !== "" && Number.isFinite(Number(w)) && T.push(o.delivered(w.replace(".", ","))), i.push({ at: p.at, kind: "why", text: L, extra: T });
+    k !== void 0 && k !== "" && Number.isFinite(Number(k)) && T.push(o.soc(s(Number(k)))), w !== void 0 && w !== "" && Number.isFinite(Number(w)) && T.push(o.delivered(w.replace(".", ","))), i.push({ at: p.at, kind: "why", text: E, extra: T });
   }
   for (const p of da(e.status)) {
     const f = p.to === "Charging" ? o.charging : p.to === "Disconnected" ? o.unplugged : p.from === "Disconnected" ? o.plugged : p.from === "Charging" ? o.stopped : p.to !== "Waiting" ? o.wallbox(p.to) : void 0;
@@ -9650,24 +9658,24 @@ function Oi(e, t, a, s, n) {
   for (const p of da(e.mode)) i.push({ at: p.at, kind: "mode", text: o.mode(a.chargeModes[p.to] ?? p.to) });
   i.sort((p, f) => p.at - f.at);
   const c = { end: 5, start: 4, status: 3, mode: 2, why: 1 }, u = (p) => p.charAt(0).toLocaleLowerCase() + p.slice(1), g = [];
-  let y = [];
-  const v = () => {
-    if (!y.length) return;
-    const p = [...y].sort((w, L) => c[L.kind] - c[w.kind])[0], f = y.find((w) => w.kind === "why"), x = p.kind === "end" && f ? `${p.text}: ${f.text}` : p.text, k = y.filter((w) => w !== p && w.kind !== "why" && !(p.kind === "start" && w.kind === "mode")).map((w) => u(w.text));
+  let v = [];
+  const y = () => {
+    if (!v.length) return;
+    const p = [...v].sort((w, E) => c[E.kind] - c[w.kind])[0], f = v.find((w) => w.kind === "why"), x = p.kind === "end" && f ? `${p.text}: ${f.text}` : p.text, k = v.filter((w) => w !== p && w.kind !== "why" && !(p.kind === "start" && w.kind === "mode")).map((w) => u(w.text));
     if (f?.extra?.length) k.push(...f.extra);
     else {
-      const w = Number(la(e.soc, p.kind === "end" ? p.at - 1 : y[y.length - 1].at + Ne));
+      const w = Number(la(e.soc, p.kind === "end" ? p.at - 1 : v[v.length - 1].at + Ne));
       Number.isFinite(w) && k.push(o.soc(s(w)));
     }
-    if (y[0].at >= t) {
-      const w = y.every((L) => L.kind === "status");
-      g.push({ at: y[0].at, title: x, detail: k, statusOnly: w, charging: w && p.text === o.charging });
+    if (v[0].at >= t) {
+      const w = v.every((E) => E.kind === "status");
+      g.push({ at: v[0].at, title: x, detail: k, statusOnly: w, charging: w && p.text === o.charging });
     }
-    y = [];
+    v = [];
   };
   for (const p of i)
-    y.length && p.at - y[0].at > Ne && v(), y.push(p);
-  v();
+    v.length && p.at - v[0].at > Ne && y(), v.push(p);
+  y();
   const b = [];
   for (let p = 0; p < g.length; p++) {
     const f = g[p];
@@ -9710,18 +9718,18 @@ const Ni = (e) => class extends e {
   renderCar(t, a) {
     const s = this.t, n = t.entities, o = t.num.flows, i = a.carLink, r = this.chargeMode(t), l = r === "Auto" ? it(this.hass, n.wallbox.step) : void 0, d = this.targetId(t, r), h = d ? Number(this.shown(d)) : NaN, c = Number.isFinite(h) ? h : 100, u = Q(a.car, o.idle_threshold) && i !== "disconnected", g = Ma(a.loadShare.car, o, s);
     it(this.hass, n.wallbox.block_charging);
-    const y = this.shown(n.wallbox.boost), v = y === "on" ? `var(${Jt[g.main]})` : this.sourceColor(g);
+    const v = this.shown(n.wallbox.boost), y = v === "on" ? `var(${Jt[g.main]})` : this.sourceColor(g);
     let b, p;
-    const f = r ? r === "Boost" : y === "on", x = f ? [this.boostMark()] : [], k = m`<span class="auto-mark">${s.car.autoMark}</span>`, w = r ? r === "Přetoky" : y === "off", L = it(this.hass, n.wallbox.shadow) === "on", T = L && (l === "start" || l === "dnes_hotovo") ? `${l}_stin` : l, S = (W) => it(this.hass, W), A = T ? s.car.step[T] : w ? Ci(S, t, a, s, this._now) : f && !u ? Ai(S, t, s, this._now, Date.parse(pt(this.hass, n.wallbox.boost)?.last_changed ?? "")) : void 0;
-    (l === "konci" || S(n.wallbox.block_by_automation) === "on") && i !== "disconnected" ? b = s.car.ending : u ? (b = [s.car.charging(g.text), ...l === "nabiji" ? [k] : x], p = v) : i === "connected" || i === "charging" ? b = A ? [s.car.connected, A, ...x] : [s.car.connectedIdle, ...x] : i === "disconnected" && (b = s.car.disconnected);
-    const M = Da(p ?? "#d8d8dc", p ? 42 : 28), E = pt(this.hass, n.car.image)?.attributes?.entity_picture, R = a.carSoc, $ = Sa([Q(a.car, o.idle_threshold) ? a.car : void 0], o.kw_from), z = c < 100, tt = s.car.chargeLevel(R === void 0 ? s.noData : U(R), z ? U(c) : void 0), P = n.wallbox, D = this.modeControl(t, r, y);
+    const f = r ? r === "Boost" : v === "on", x = f ? [this.boostMark()] : [], k = m`<span class="auto-mark">${s.car.autoMark}</span>`, w = r ? r === "Přetoky" : v === "off", E = it(this.hass, n.wallbox.shadow) === "on", T = E && (l === "start" || l === "dnes_hotovo") ? `${l}_stin` : l, S = (W) => it(this.hass, W), C = T ? s.car.step[T] : w ? Ci(S, t, a, s, this._now) : f && !u ? Ai(S, t, s, this._now, Date.parse(ht(this.hass, n.wallbox.boost)?.last_changed ?? "")) : void 0;
+    (l === "konci" || S(n.wallbox.block_by_automation) === "on") && i !== "disconnected" ? b = s.car.ending : u ? (b = [s.car.charging(g.text), ...l === "nabiji" ? [k] : x], p = y) : i === "connected" || i === "charging" ? b = C ? [s.car.connected, C, ...x] : [s.car.connectedIdle, ...x] : i === "disconnected" && (b = s.car.disconnected);
+    const M = Da(p ?? "#d8d8dc", p ? 42 : 28), L = ht(this.hass, n.car.image)?.attributes?.entity_picture, R = a.carSoc, $ = Sa([Q(a.car, o.idle_threshold) ? a.car : void 0], o.kw_from), z = c < 100, tt = s.car.chargeLevel(R === void 0 ? s.noData : U(R), z ? U(c) : void 0), P = n.wallbox, D = this.modeControl(t, r, v);
     return m`<section class="panel car-panel" aria-labelledby="h-car">
         <!-- The height does not grow with car.image_scale: the picture of the car has transparent margins, so the space would stay
              empty above the charge (uživatel 16. 11. 2026: „mezera nad 76% je hrozně velká, i když auto je celkem malé“). -->
         <div class="car-top" style="height:${n.wallbox.mode ? 188 : 168}px">
           <div class="car-art" aria-hidden="true" style="transform:scale(${t.num.car.image_scale})">
             <div class="glow" style="background:radial-gradient(closest-side, ${M}, transparent)"></div><div class="shadow"></div>
-            ${typeof E == "string" && E ? m`<img src=${E} alt="" />` : _}
+            ${typeof L == "string" && L ? m`<img src=${L} alt="" />` : _}
           </div>
           ${t.carLink ? m`<div class="car-art car-hitbox" style="transform:scale(${t.num.car.image_scale})">
                 <button type="button" class="car-hit" aria-label=${s.car.openDashboard} @pointerdown=${this.carDown} @pointerup=${this.carRelease} @pointercancel=${this.carCancel} @pointerleave=${this.carRelease} @contextmenu=${(W) => W.preventDefault()} @click=${this.carClick}></button>
@@ -9735,10 +9743,10 @@ const Ni = (e) => class extends e {
             </h2>
             ${this.stateLine(b, p)}
           </div>
-          ${this._carInfo ? this.renderCarInfo(t, a, b, p, { chargeMode: r, step: T, shadow: L, charging: u, manualBoost: f }) : _}
+          ${this._carInfo ? this.renderCarInfo(t, a, b, p, { chargeMode: r, step: T, shadow: E, charging: u, manualBoost: f }) : _}
           <div class="car-soc">
-            <span class="soc">${R === void 0 ? C : O(R)}<small>${this._i18n.percent("")}</small>${R === void 0 ? m`<span class="sr-only">${s.noData}</span>` : _}</span>
-            <span class="range">${s.car.range} <b>${a.carRange === void 0 ? C : `${O(a.carRange)} km`}</b></span>
+            <span class="soc">${R === void 0 ? A : O(R)}<small>${this._i18n.percent("")}</small>${R === void 0 ? m`<span class="sr-only">${s.noData}</span>` : _}</span>
+            <span class="range">${s.car.range} <b>${a.carRange === void 0 ? A : `${O(a.carRange)} km`}</b></span>
             ${n.wallbox.mode ? this.renderEta(this.eta(t, r, R, a, u)) : _}
           </div>
         </div>
@@ -9748,12 +9756,12 @@ const Ni = (e) => class extends e {
             ${z ? m`<div class="limit" style="left:${Io(c)}"></div>` : _}
           </div>
         </div>
-        ${u ? this.renderCarSources(a, o, rt(a.car ?? 0, $), y === "on") : _}
+        ${u ? this.renderCarSources(a, o, rt(a.car ?? 0, $), v === "on") : _}
         ${P.boost ? m`<div class="mode">
               <div class="mode-head"><span id="mode-l">${s.car.mode}</span><span class="mode-sub">${D.value ? (
       // All descriptions in one place, the others invisible: the tallest sets the height, so switching moves nothing (CURRENT_SPEC.md, Klidné přepínání režimů).
       D.subs.map((W, ft) => m`<span class=${D.options[ft].value === D.value ? "shown" : "spare"}>${It(W)}</span>`)
-    ) : C}</span></div>
+    ) : A}</span></div>
               <ed-segmented
                 compact guarded .options=${D.options} .value=${D.value} .pending=${this.isPending(D.id)} label=${s.car.modeLabel} .hint=${s.hint.holdDragOrDouble} ?disabled=${!D.value}
                 .holdMs=${t.num.ui.hold_ms} .doubleTapMs=${t.num.ui.double_tap_ms} .hintSeconds=${t.num.ui.hint_seconds}
@@ -9761,7 +9769,7 @@ const Ni = (e) => class extends e {
               ></ed-segmented>
               ${this.renderChargeSettings(t, r, f)}
             </div>` : _}
-        ${this.carVisible(t, a) ? this.renderWallboxGroup(t, a, u, v, $) : _}
+        ${this.carVisible(t, a) ? this.renderWallboxGroup(t, a, u, y, $) : _}
       </section>`;
   }
   /** The mode chosen in Home Assistant (wallbox.mode), undefined without the key or without a known value. */
@@ -9794,7 +9802,7 @@ const Ni = (e) => class extends e {
    * an estimate of the time: (target − charge) × capacity ÷ power; Boost at its power, Auto at the lowest one (power_min).
    */
   renderTargetField(t, a) {
-    const s = this.t, n = this.targetId(t, a), o = pt(this.hass, n), i = n ? Number(this.shown(n)) : NaN, r = Number.isFinite(i), l = Tt(o, "min") ?? 50, d = Tt(o, "max") ?? 100, h = Tt(o, "step") ?? 5, c = r ? m`${O(i)}<small>${this._i18n.percent("")}</small>` : C;
+    const s = this.t, n = this.targetId(t, a), o = ht(this.hass, n), i = n ? Number(this.shown(n)) : NaN, r = Number.isFinite(i), l = Tt(o, "min") ?? 50, d = Tt(o, "max") ?? 100, h = Tt(o, "step") ?? 5, c = r ? m`${O(i)}<small>${this._i18n.percent("")}</small>` : A;
     return m`<div class="field">
           <span class="field-label">${s.car.target}</span><span class="field-value">${c}</span>
           <ed-slider
@@ -9828,7 +9836,7 @@ const Ni = (e) => class extends e {
    * dominantní“; the pattern of Cílové teploty): the power in Boost, „Nabít do“ in Auto and Boost; no row in Přetoky.
    */
   renderChargeSettings(t, a, s) {
-    const n = this.t, o = t.entities.wallbox, i = s && o.charging_power ? V(this.hass, o.charging_power) : void 0, r = s && !!o.charging_power, l = o.mode ? this.targetId(t, a) : void 0, d = s ? void 0 : o.solar_start, h = d ? V(this.hass, d) : void 0, c = r || !!l || !!d, u = !!this._open.charge, g = l ? Number(this.shown(l)) : NaN, y = [
+    const n = this.t, o = t.entities.wallbox, i = s && o.charging_power ? V(this.hass, o.charging_power) : void 0, r = s && !!o.charging_power, l = o.mode ? this.targetId(t, a) : void 0, d = s ? void 0 : o.solar_start, h = d ? V(this.hass, d) : void 0, c = r || !!l || !!d, u = !!this._open.charge, g = l ? Number(this.shown(l)) : NaN, v = [
       ...r ? [m`${n.car.powerShort} <b>${i === void 0 ? this.noData() : `${O(i * t.num.wallbox.phases / 1e3, 1)} kW`}</b>`] : [],
       ...l ? [m`${n.car.targetShort} <b>${Number.isFinite(g) ? U(g) : this.noData()}</b>`] : [],
       // The start only when it is the one setting (Přetoky): next to the target the summary wrapped to two lines at 393 px.
@@ -9837,7 +9845,7 @@ const Ni = (e) => class extends e {
     return m`<div class="fold ${c ? "open" : ""}" ?inert=${!c}><div><div class="charge-settings">
         <button type="button" class="rowbtn" aria-expanded=${u ? "true" : "false"} @click=${() => this.toggle("charge")}>
           <span class="rowbtn-title">${n.car.settings}</span>
-          <span class="rowbtn-value">${c ? Ct(y, { whole: !0 }) : _}</span>
+          <span class="rowbtn-value">${c ? Ct(v, { whole: !0 }) : _}</span>
           <svg class="chevron ${u ? "turned" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d=${et.expand}></path></svg>
         </button>
         <div class="fold ${u && c ? "open" : ""}" ?inert=${!u || !c}><div class="charge-fields">
@@ -9855,7 +9863,7 @@ const Ni = (e) => class extends e {
   }
   /** „kód|čas|nabití auta|energie“ of the last end of a Boost (input_text.nabijeni_auta_posledni_konec through wallbox.step). */
   lastEndRecord(t) {
-    const a = pt(this.hass, t.entities.wallbox.step)?.attributes?.posledni_konec;
+    const a = ht(this.hass, t.entities.wallbox.step)?.attributes?.posledni_konec;
     if (typeof a != "string" || !a.includes("|")) return;
     const [s, n, o, i] = a.split("|"), r = Date.parse(n), l = this.t.wallbox.endReason[s];
     if (!l || !Number.isFinite(r)) return;
@@ -9867,28 +9875,29 @@ const Ni = (e) => class extends e {
    * se stala poslední akce a co bude následovat.“): now, the last end of a Boost with its reason, what comes next.
    */
   renderCarInfo(t, a, s, n, o) {
-    const i = this.t, r = i.car.info, l = this.lastEndRecord(t), d = a.carSoc, h = this.targetId(t, o.chargeMode), c = h ? Number(this.shown(h)) : NaN, u = Number.isFinite(c) ? c >= 100 ? i.car.etaFull : U(c) : void 0;
-    let g;
-    if (a.carLink === "disconnected") g = r.nextDisconnected(i.chargeModes[o.chargeMode ?? ""] ?? i.boostOptions.off);
-    else if (Number.isFinite(c) && c < 100 && d !== void 0 && d >= c) g = r.nextDone;
-    else if (o.manualBoost) g = Number.isFinite(c) && c < 100 ? r.nextBoost(u) : r.nextBoostFull;
-    else if (o.chargeMode === "Auto" && o.shadow) g = r.nextShadow;
+    const i = this.t, r = i.car.info, l = this.lastEndRecord(t), d = a.carSoc, h = this.targetId(t, o.chargeMode), c = h ? Number(this.shown(h)) : NaN, u = Number.isFinite(c) ? c >= 100 ? i.car.etaFull : U(c) : void 0, g = o.chargeMode === "Auto" && ht(this.hass, t.entities.wallbox.step)?.attributes?.topeni_boost === !0;
+    let v;
+    if (g && a.carLink !== "disconnected") v = r.nextAutoHeating;
+    else if (a.carLink === "disconnected") v = r.nextDisconnected(i.chargeModes[o.chargeMode ?? ""] ?? i.boostOptions.off);
+    else if (Number.isFinite(c) && c < 100 && d !== void 0 && d >= c) v = r.nextDone;
+    else if (o.manualBoost) v = Number.isFinite(c) && c < 100 ? r.nextBoost(u) : r.nextBoostFull;
+    else if (o.chargeMode === "Auto" && o.shadow) v = r.nextShadow;
     else if (o.chargeMode === "Auto" && o.step === "nabiji")
-      g = (pt(this.hass, t.entities.wallbox.step)?.attributes?.zimni_boost === !0 ? r.nextAutoWinter : r.nextAutoCharging)(u ?? i.car.etaFull);
-    else if (o.chargeMode === "Auto") g = o.step === "ceka_rezervu" ? r.nextAutoReserve : r.nextAutoWait;
+      v = (ht(this.hass, t.entities.wallbox.step)?.attributes?.zimni_boost === !0 ? r.nextAutoWinter : r.nextAutoCharging)(u ?? i.car.etaFull);
+    else if (o.chargeMode === "Auto") v = o.step === "ceka_rezervu" ? r.nextAutoReserve : r.nextAutoWait;
     else {
-      const k = V(this.hass, t.entities.wallbox.solar_start), w = `${O((k !== void 0 ? k * t.num.wallbox.phases : t.num.wallbox.power_min) / 1e3, 1)} kW`, L = (A) => it(this.hass, A), T = t.entities.wallbox, S = Aa(L, T.window, T.window_start, T.window_end, this._now);
-      L(T.block_charging) === "on" && L(T.block_by_automation) !== "on" ? g = r.nextBlocked : L(T.block_solar) === "on" ? g = r.nextSolarBlocked : S ? g = r.nextWindow(S) : a.soc !== void 0 && !a.batFull ? g = r.nextBattery(w) : g = r.nextSurplus(w);
+      const w = V(this.hass, t.entities.wallbox.solar_start), E = `${O((w !== void 0 ? w * t.num.wallbox.phases : t.num.wallbox.power_min) / 1e3, 1)} kW`, T = (j) => it(this.hass, j), S = t.entities.wallbox, C = Aa(T, S.window, S.window_start, S.window_end, this._now);
+      T(S.block_charging) === "on" && T(S.block_by_automation) !== "on" ? v = r.nextBlocked : T(S.block_solar) === "on" ? v = r.nextSolarBlocked : C ? v = r.nextWindow(C) : a.soc !== void 0 && !a.batFull ? v = r.nextBattery(E) : v = r.nextSurplus(E);
     }
-    const y = l ? l.today ? st(l.at) : `${zs(l.at)} ${st(l.at)}` : void 0, v = l ? [
+    const y = l ? l.today ? st(l.at) : `${zs(l.at)} ${st(l.at)}` : void 0, b = l ? [
       ...l.soc !== void 0 ? [r.atEnd(U(l.soc))] : [],
       ...l.kwh !== void 0 ? [r.delivered(`${O(l.kwh, 1)} kWh`)] : []
-    ] : [], b = l?.soc !== void 0 && d !== void 0 && l.soc - d >= 2 ? r.socDrop(U(l.soc), U(d)) : void 0, p = this._carTimeline, f = p?.status === "ready" ? p.rows : [], x = f.length ? f.map((k) => m`<li class="ev"><time>${st(k.at)}</time><span class="line" aria-hidden="true"></span><span class="t"><b>${k.title}</b>${k.detail.length ? m`<span>${k.detail.join(" · ")}</span>` : _}</span></li>`) : p?.status === "loading" || p?.status === "error" ? m`<li class="ev"><time></time><span class="line" aria-hidden="true"></span><span class="t"><span>${p.status === "error" ? r.error : r.loading}</span></span></li>` : l ? m`<li class="ev"><time>${y}</time><span class="line" aria-hidden="true"></span><span class="t"><b>${r.lastEnd(y, l.why)}</b>${v.length ? m`<span>${v.join(" · ")}</span>` : _}</span></li>` : m`<li class="ev"><time></time><span class="line" aria-hidden="true"></span><span class="t"><span>${r.empty}</span></span></li>`;
+    ] : [], p = l?.soc !== void 0 && d !== void 0 && l.soc - d >= 2 ? r.socDrop(U(l.soc), U(d)) : void 0, f = this._carTimeline, x = f?.status === "ready" ? f.rows : [], k = x.length ? x.map((w) => m`<li class="ev"><time>${st(w.at)}</time><span class="line" aria-hidden="true"></span><span class="t"><b>${w.title}</b>${w.detail.length ? m`<span>${w.detail.join(" · ")}</span>` : _}</span></li>`) : f?.status === "loading" || f?.status === "error" ? m`<li class="ev"><time></time><span class="line" aria-hidden="true"></span><span class="t"><span>${f.status === "error" ? r.error : r.loading}</span></span></li>` : l ? m`<li class="ev"><time>${y}</time><span class="line" aria-hidden="true"></span><span class="t"><b>${r.lastEnd(y, l.why)}</b>${b.length ? m`<span>${b.join(" · ")}</span>` : _}</span></li>` : m`<li class="ev"><time></time><span class="line" aria-hidden="true"></span><span class="t"><span>${r.empty}</span></span></li>`;
     return m`<ed-sheet open .heading=${r.heading} .closeLabel=${i.close} @hdk-close=${() => this._carInfo = !1}><div class="pop car-info">
         <ol class="timeline" aria-label=${r.today}>
-          ${x}
-          <li class="ev now"><span class="when">${r.now}</span><span class="line" aria-hidden="true"></span><span class="t">${this.stateLine(s, n)}${d !== void 0 ? m`<span>${i.car.info.timeline.soc(U(d))}</span>` : _}${b ? m`<span>${b}</span>` : _}</span></li>
-          <li class="ev next"><span class="when">${r.next}</span><span class="line" aria-hidden="true"></span><span class="t"><span class="next-text">${g}</span></span></li>
+          ${k}
+          <li class="ev now"><span class="when">${r.now}</span><span class="line" aria-hidden="true"></span><span class="t">${this.stateLine(s, n)}${d !== void 0 ? m`<span>${i.car.info.timeline.soc(U(d))}</span>` : _}${p ? m`<span>${p}</span>` : _}</span></li>
+          <li class="ev next"><span class="when">${r.next}</span><span class="line" aria-hidden="true"></span><span class="t"><span class="next-text">${v}</span></span></li>
         </ol>
       </div></ed-sheet>`;
   }
@@ -9924,7 +9933,7 @@ const Ni = (e) => class extends e {
   renderStartField(t, a) {
     const s = this.t, { phases: n, start_min: o, start_max: i } = t.num.wallbox, r = V(this.hass, a), l = r === void 0 ? void 0 : r * n / 1e3, d = 100 * n / 1e3, h = o / 1e3, c = i / 1e3;
     return m`<div class="field">
-          <span class="field-label">${s.car.start}</span><span class="field-value">${l === void 0 ? C : O(l, 1)}<small> kW</small></span>
+          <span class="field-label">${s.car.start}</span><span class="field-value">${l === void 0 ? A : O(l, 1)}<small> kW</small></span>
           <ed-slider
             .min=${h} .max=${c} .step=${d} .tickStep=${c * 2} .value=${l ?? h}
             label=${s.car.startLabel} valueText=${l === void 0 ? s.noData : `${O(l, 1)} kW`}
@@ -9938,17 +9947,17 @@ const Ni = (e) => class extends e {
   renderPowerField(t) {
     const a = t.entities.wallbox.charging_power;
     if (!a) return _;
-    const { phases: s, power_min: n, power_max: o, power_step: i } = t.num.wallbox, r = pt(this.hass, a), l = V(this.hass, a), d = l === void 0 ? void 0 : l * s / 1e3;
+    const { phases: s, power_min: n, power_max: o, power_step: i } = t.num.wallbox, r = ht(this.hass, a), l = V(this.hass, a), d = l === void 0 ? void 0 : l * s / 1e3;
     let h = n / 1e3, c = o / 1e3;
     const u = Tt(r, "min"), g = Tt(r, "max");
     return u !== void 0 && (h = Math.max(h, u * s / 1e3)), g !== void 0 && (c = Math.min(c, g * s / 1e3)), m`<div class="field">
-          <span class="field-label">${this.t.car.power}</span><span class="field-value">${d === void 0 ? C : O(d, 1)}<small> kW</small></span>
+          <span class="field-label">${this.t.car.power}</span><span class="field-value">${d === void 0 ? A : O(d, 1)}<small> kW</small></span>
           <ed-slider
             .min=${h} .max=${c} .step=${i / 1e3} .value=${d ?? h}
             label=${this.t.car.powerLabel} valueText=${d === void 0 ? this.t.noData : `${O(d, 1)} kW`}
             minLabel="${O(h, 1)} kW" maxLabel="${O(c, 1)} kW"
             ?disabled=${d === void 0}
-            @hdk-change=${(y) => this.setNumber(a, Math.round(y.detail.value * 1e3 / s), this.t.car.power)}
+            @hdk-change=${(v) => this.setNumber(a, Math.round(v.detail.value * 1e3 / s), this.t.car.power)}
           ></ed-slider>
         </div>`;
   }
@@ -9956,17 +9965,17 @@ const Ni = (e) => class extends e {
     const i = this.t, r = t.entities.wallbox, l = !!this._open.wallbox, d = !!(r.block_charging || r.priority), h = a.carLink, c = s ? (
       // The power is once, at „Odkud auto nabíjí“ (uživatel 16. 11. 2026: „dole ve Wallbox kartě nechat jen stav a poslední aktualizaci“).
       m`${i.wallbox.charging}`
-    ) : h === "connected" || h === "charging" ? m`${i.wallbox.idle}` : h === "disconnected" ? m`${i.wallbox.disconnected}` : m`${C}`, u = eo(it(this.hass, t.entities.car.last_message), this._now, i), g = s ? void 0 : this.lastEnd(t), y = [c, ...g ?? [], ...u ? [i.wallbox.fromCar(u)] : []], v = this.shown(r.block_charging), b = this.shown(r.priority);
+    ) : h === "connected" || h === "charging" ? m`${i.wallbox.idle}` : h === "disconnected" ? m`${i.wallbox.disconnected}` : m`${A}`, u = eo(it(this.hass, t.entities.car.last_message), this._now, i), g = s ? void 0 : this.lastEnd(t), v = [c, ...g ?? [], ...u ? [i.wallbox.fromCar(u)] : []], y = this.shown(r.block_charging), b = this.shown(r.priority);
     return m`<ul class="group">
         <li class=${l ? "open" : ""}>
           <button type="button" class="row row-btn" aria-expanded=${l ? "true" : "false"} ?disabled=${!d} @click=${() => this.toggle("wallbox")}>
             <span class="badge" aria-hidden="true" style=${s ? `--bc:${n}` : ""}><svg viewBox="0 0 24 24"><path d=${et.wallbox}></path></svg></span>
-            <span class="row-text"><span class="row-title">${i.wallbox.title}</span><span class="row-sub wrap">${y.length > 1 ? Ct(y) : c}</span></span>
+            <span class="row-text"><span class="row-title">${i.wallbox.title}</span><span class="row-sub wrap">${v.length > 1 ? Ct(v) : c}</span></span>
             <span></span>
             ${d ? m`<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d=${et.expand}></path></svg>` : m`<span></span>`}
           </button>
           ${d ? m`<div class="fold ${l ? "open" : ""}" ?inert=${!l}><div>
-                ${r.block_charging ? this.switchRow(i.wallbox.block, r.block_charging, v === "on" ? i.wallbox.blockOn : i.wallbox.blockOff, v === "on") : _}
+                ${r.block_charging ? this.switchRow(i.wallbox.block, r.block_charging, y === "on" ? i.wallbox.blockOn : i.wallbox.blockOff, y === "on") : _}
                 ${r.priority ? this.switchRow(i.wallbox.priority, r.priority, b === "on" ? i.wallbox.priorityOn : i.wallbox.priorityOff, !1) : _}
               </div></div>` : _}
         </li>
@@ -9990,12 +9999,12 @@ function Ii(e, t, a, s) {
   const n = e === void 0 ? 0 : Math.max(0, Math.min(1, (e - t) / (a - t))), [o, i] = be(0, zt), [r, l] = be(0.5, zt), [d, h] = be(1, zt), c = (b, p) => `A${zt} ${zt} 0 0 1 ${b.toFixed(2)} ${p.toFixed(2)}`, u = K`<path d=${`M${o.toFixed(2)} ${i.toFixed(2)} ${c(r, l)} ${c(d, h)}`} fill="none" stroke="var(--ed-gauge-track)" stroke-width="10" stroke-linecap="round"></path>`, g = Array.from({ length: Re }, (b, p) => {
     const f = (p + 0.5) / Re;
     return e === void 0 || f > n ? null : K`<path d=${Pi(p / Re, Math.min(1, (p + 1) / Re + 4e-3))} fill="none" stroke=${ca(s, t + f * (a - t))} stroke-width="10"></path>`;
-  }), [y, v] = be(n, zt);
+  }), [v, y] = be(n, zt);
   return K`<svg viewBox="0 0 124 112" width="108" height="98" aria-hidden="true">
     ${u}${g}
     ${e !== void 0 && n > 0 ? K`<circle cx=${o.toFixed(1)} cy=${i.toFixed(1)} r="5" fill=${ca(s, t)}></circle>` : null}
     ${e !== void 0 && n >= 0.99 ? K`<circle cx=${d.toFixed(1)} cy=${h.toFixed(1)} r="5" fill=${ca(s, a)}></circle>` : null}
-    ${e === void 0 ? null : K`<circle class="knob" cx=${y.toFixed(1)} cy=${v.toFixed(1)} r="6.5" fill="#ffffff" stroke="var(--ed-tile)" stroke-width="2.5"></circle>`}
+    ${e === void 0 ? null : K`<circle class="knob" cx=${v.toFixed(1)} cy=${y.toFixed(1)} r="6.5" fill="#ffffff" stroke="var(--ed-tile)" stroke-width="2.5"></circle>`}
   </svg>`;
 }
 const Fi = (e) => class extends e {
@@ -10004,7 +10013,7 @@ const Fi = (e) => class extends e {
     let u;
     if (i) u = [s.water.boilerHeats(r.text), ...h ? [this.boostMark()] : []];
     else if (a.boil !== void 0) {
-      const g = h ? void 0 : Li((y) => it(this.hass, y), t, a, s, this._now);
+      const g = h ? void 0 : Li((v) => it(this.hass, v), t, a, s, this._now);
       u = [s.water.noHeating, ...h ? [this.boostMark()] : g ? [g] : []];
     }
     return m`<section class="panel" aria-labelledby="h-water">
@@ -10018,21 +10027,21 @@ const Fi = (e) => class extends e {
   gauge(t, a, s, n, o, i = !1) {
     return m`<div class="arc" role="img" aria-label=${o}>
         ${Ii(t, a, s, n.tempScale)}
-        <div class="arc-num ${i ? "dim" : ""}"><b class=${t === void 0 ? "nodata" : ""}>${t === void 0 ? C : O(t)}</b>${t === void 0 ? m`<span class="sr-only">${this.t.noData}</span>` : m`<span>°C</span>`}</div>
+        <div class="arc-num ${i ? "dim" : ""}"><b class=${t === void 0 ? "nodata" : ""}>${t === void 0 ? A : O(t)}</b>${t === void 0 ? m`<span class="sr-only">${this.t.noData}</span>` : m`<span>°C</span>`}</div>
         <span class="arc-min" aria-hidden="true">${O(a)}</span><span class="arc-max" aria-hidden="true">${O(s)}</span>
       </div>`;
   }
   renderBoilerTile(t, a, s, n, o) {
-    const i = this.t, r = t.entities.boiler, l = this.shown(r.boost), d = l === "on", h = V(this.hass, r.target_temperature), c = V(this.hass, r.boost_target_temperature), u = d ? c : h, g = t.num.water.gauge_min, y = Math.max(t.num.water.gauge_max, h ?? 0), v = a.boilTemp, b = !!this._open.targets, p = !!(r.target_temperature || r.boost_target_temperature), f = i.water.boilerLabel(
-      v === void 0 ? i.noData : `${O(v)} °C`,
+    const i = this.t, r = t.entities.boiler, l = this.shown(r.boost), d = l === "on", h = V(this.hass, r.target_temperature), c = V(this.hass, r.boost_target_temperature), u = d ? c : h, g = t.num.water.gauge_min, v = Math.max(t.num.water.gauge_max, h ?? 0), y = a.boilTemp, b = !!this._open.targets, p = !!(r.target_temperature || r.boost_target_temperature), f = i.water.boilerLabel(
+      y === void 0 ? i.noData : `${O(y)} °C`,
       s ? i.water.heatingWith(rt(a.boil, o)) : i.water.notHeating,
       u === void 0 ? void 0 : `${O(u)} °C`,
       O(g),
-      `${O(y)} °C`
+      `${O(v)} °C`
     );
     return m`<div class="source">
         <div class="source-top">
-          ${this.gauge(v, g, y, t, f)}
+          ${this.gauge(y, g, v, t, f)}
           <div class="source-body">
             <div>
               <div class="source-title">${i.water.boilerTitle}</div>
@@ -10066,15 +10075,15 @@ const Fi = (e) => class extends e {
   renderTargets(t, a, s) {
     const n = this.t, o = t.entities.boiler, i = t.num.boiler, r = (l, d, h, c, u, g) => {
       if (!l) return _;
-      const y = pt(this.hass, l);
-      let v = i.target_min, b = i.target_max;
-      const p = Tt(y, "min"), f = Tt(y, "max");
-      return p !== void 0 && (v = Math.max(v, p)), f !== void 0 && (b = Math.min(b, f)), u !== void 0 && (v = Math.max(v, u)), g !== void 0 && (b = Math.min(b, g)), m`<div class="field">
-          <span class="field-label">${h}<span class="hint">${c}</span></span><span class="field-value">${d === void 0 ? C : O(d)}<small> °C</small></span>
+      const v = ht(this.hass, l);
+      let y = i.target_min, b = i.target_max;
+      const p = Tt(v, "min"), f = Tt(v, "max");
+      return p !== void 0 && (y = Math.max(y, p)), f !== void 0 && (b = Math.min(b, f)), u !== void 0 && (y = Math.max(y, u)), g !== void 0 && (b = Math.min(b, g)), m`<div class="field">
+          <span class="field-label">${h}<span class="hint">${c}</span></span><span class="field-value">${d === void 0 ? A : O(d)}<small> °C</small></span>
           <ed-slider
-            .min=${v} .max=${b} .step=${i.target_step} .value=${d ?? v}
+            .min=${y} .max=${b} .step=${i.target_step} .value=${d ?? y}
             label=${n.water.targetSliderLabel(h)} valueText=${d === void 0 ? n.noData : n.water.targetSliderSpoken(`${d} °C`, h)}
-            minLabel="${O(v)} °C" maxLabel="${O(b)} °C"
+            minLabel="${O(y)} °C" maxLabel="${O(b)} °C"
             ?disabled=${d === void 0}
             @hdk-change=${(x) => this.setNumber(l, x.detail.value, n.water.targetWhat(h))}
           ></ed-slider>
@@ -10108,21 +10117,21 @@ const Fi = (e) => class extends e {
         <div class="link ${n ? "on" : ""}" aria-hidden="true"></div>`;
   }
   renderTankTile(t) {
-    const a = this.t, s = t.entities.tank, n = t.num.tank, o = s.water_heater, i = pt(this.hass, o), r = this.shown(o), l = r === "off", d = r === "heat", h = Tt(i, "temperature"), c = this._tankTemp, u = c && c.id === o ? c.value : h, g = t.num.water.gauge_min, y = Math.max(t.num.water.gauge_max, V(this.hass, t.entities.boiler.target_temperature) ?? 0), v = l ? n.temp_min : u, b = Array.isArray(i?.attributes?.operation_list) ? i.attributes.operation_list : Object.keys(a.tank.modes), p = Object.keys(a.tank.modes).filter((A) => b.includes(A)).map((A) => ({ value: A, label: a.tank.modes[A] })), f = !!this._open.tank, { min: x, max: k } = this.tankRange(t), w = r === void 0 ? C : a.tank.modes[r] ?? r, L = l ? a.tank.keepsMinimum : d ? void 0 : a.tank.byPlan, T = v === void 0 ? this.noData() : m`<b class=${l ? "off" : ""}>${O(l ? n.temp_min : v)} °C</b>`, S = a.tank.label(
-      v === void 0 ? a.tank.settingNoData : l ? a.tank.settingOff(`${O(n.temp_min)} °C`) : a.tank.settingSet(`${O(v)} °C`),
+    const a = this.t, s = t.entities.tank, n = t.num.tank, o = s.water_heater, i = ht(this.hass, o), r = this.shown(o), l = r === "off", d = r === "heat", h = Tt(i, "temperature"), c = this._tankTemp, u = c && c.id === o ? c.value : h, g = t.num.water.gauge_min, v = Math.max(t.num.water.gauge_max, V(this.hass, t.entities.boiler.target_temperature) ?? 0), y = l ? n.temp_min : u, b = Array.isArray(i?.attributes?.operation_list) ? i.attributes.operation_list : Object.keys(a.tank.modes), p = Object.keys(a.tank.modes).filter((C) => b.includes(C)).map((C) => ({ value: C, label: a.tank.modes[C] })), f = !!this._open.tank, { min: x, max: k } = this.tankRange(t), w = r === void 0 ? A : a.tank.modes[r] ?? r, E = l ? a.tank.keepsMinimum : d ? void 0 : a.tank.byPlan, T = y === void 0 ? this.noData() : m`<b class=${l ? "off" : ""}>${O(l ? n.temp_min : y)} °C</b>`, S = a.tank.label(
+      y === void 0 ? a.tank.settingNoData : l ? a.tank.settingOff(`${O(n.temp_min)} °C`) : a.tank.settingSet(`${O(y)} °C`),
       w,
       O(g),
-      `${O(y)} °C`
+      `${O(v)} °C`
     );
     return m`<div class="source">
         <div class="source-top">
-          ${this.gauge(v, g, y, t, S, l)}
+          ${this.gauge(y, g, v, t, S, l)}
           <div class="source-body">
             <div>
               <div class="source-title">${a.tank.title}</div>
-              <div class="source-line">${Ct([m`<span class="src" style="--c:${d ? "var(--ed-text)" : "var(--ed-secondary)"}">${r === void 0 ? this.noData() : w}</span>`, ...r === void 0 || L === void 0 ? [] : [m`<span class="dim">${L}</span>`]])}</div>
+              <div class="source-line">${Ct([m`<span class="src" style="--c:${d ? "var(--ed-text)" : "var(--ed-secondary)"}">${r === void 0 ? this.noData() : w}</span>`, ...r === void 0 || E === void 0 ? [] : [m`<span class="dim">${E}</span>`]])}</div>
             </div>
-            ${o ? m`<ed-segmented compact .options=${p} .value=${r ?? ""} .pending=${this.isPending(o)} label=${a.tank.modeLabel} ?disabled=${r === void 0} @hdk-select=${(A) => this.setTank(o, A.detail.value)}></ed-segmented>` : _}
+            ${o ? m`<ed-segmented compact .options=${p} .value=${r ?? ""} .pending=${this.isPending(o)} label=${a.tank.modeLabel} ?disabled=${r === void 0} @hdk-select=${(C) => this.setTank(o, C.detail.value)}></ed-segmented>` : _}
           </div>
         </div>
         ${o ? m`<div class="subrow">
@@ -10135,13 +10144,13 @@ const Fi = (e) => class extends e {
                 <div class="detail">
                   <div class="field ${l ? "off" : ""}">
                     <span class="field-label">${a.tank.temperature}<span class="hint">${l ? a.tank.hintOff : d ? a.tank.hintManual : a.tank.hintPlan}</span></span>
-                    <span class="field-value">${v === void 0 ? C : O(v)}<small> °C</small></span>
+                    <span class="field-value">${y === void 0 ? A : O(y)}<small> °C</small></span>
                     <ed-slider
-                      .min=${x} .max=${k} .step=${n.temp_step} .tickStep=${5} .value=${v ?? x}
+                      .min=${x} .max=${k} .step=${n.temp_step} .tickStep=${5} .value=${y ?? x}
                       label=${a.tank.sliderLabel} valueText=${u === void 0 ? a.noData : a.tank.sliderSpoken(`${u} °C`)}
                       minLabel="${O(x)} °C" maxLabel="${O(k)} °C"
                       ?disabled=${u === void 0 || l}
-                      @hdk-change=${(A) => this.setTankTemperature(o, A.detail.value, r)}
+                      @hdk-change=${(C) => this.setTankTemperature(o, C.detail.value, r)}
                     ></ed-slider>
                   </div>
                 </div>
@@ -10175,4 +10184,4 @@ window.customCards.some((e) => e.type === "ha-energie-dashboard") || window.cust
   description: Ue(In()).t.cardDescription,
   preview: !1
 });
-console.info("%c ENERGIE-DASHBOARD %c 0.8.2 · 2026-12-23 14:32 UTC · po e6e8bdf ", "color:#000;background:#FFD60A;font-weight:700", "color:inherit");
+console.info("%c ENERGIE-DASHBOARD %c 0.8.3 · 2026-12-23 15:05 UTC · po 45fc260 ", "color:#000;background:#FFD60A;font-weight:700", "color:inherit");

@@ -14,7 +14,7 @@ import type { Colors, EntitySections, NumberSettings, SectionName, TempStop } fr
 export const SECTION_KEYS: { [Name in SectionName]: Record<keyof EntitySections[Name], string | undefined> } = {
   pv: { power: undefined, total_generation: undefined },
   battery: {
-    power: undefined, state_of_charge: undefined, depth_of_discharge: "number",
+    power: undefined, state_of_charge: undefined, depth_of_discharge: undefined,
     state_of_health: undefined, voltage: undefined, current: undefined, temperature: undefined,
     min_cell_voltage: undefined, max_cell_voltage: undefined, min_cell_temperature: undefined, max_cell_temperature: undefined,
     total_charge: undefined, total_discharge: undefined, inverter_temperature_air: undefined, inverter_temperature_radiator: undefined,

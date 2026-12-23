@@ -31,7 +31,7 @@ pv:
 battery:
   power: sensor.goodwe_battery_power                    # výkon baterie (W), kladné = vybíjení
   state_of_charge: sensor.goodwe_battery_state_of_charge  # nabití baterie (%)
-  depth_of_discharge: number.goodwe_depth_of_discharge_on_grid  # hloubka vybití ze střídače (%); rezerva = 100 − hodnota (80 % → rezerva 20 %)
+  depth_of_discharge: number.goodwe_depth_of_discharge_on_grid  # hloubka vybití ze střídače (%), entita number nebo sensor; rezerva = 100 − hodnota (80 % → rezerva 20 %)
   reserve: 20                                           # % rezerva baterie, jen když střídač hloubku vybití nehlásí (pod ní je výplň dlaždice Baterie oranžová)
   reserve_margin: 2                                     # % nad rezervou, do kterých je baterie, která se už nevybíjí, „na rezervě“ (střídač se zastaví kousek nad limitem)
   full: 97                                              # % od kterých je baterie, která se už nenabíjí, plná (důvod „baterie plná“ za „Přebytek jde do sítě“)

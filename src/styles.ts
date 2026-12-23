@@ -106,9 +106,11 @@ export const styles = [
     overflow: visible;
   }
 
-  /* The enlarged car picture must not reach over the edges of its card. */
+  /* The enlarged car picture must not reach over the edges of its card. „clip“, not only „hidden“: a hidden panel can still be
+     scrolled sideways by the browser (focus or a tap on a row below), and its content then stayed 28 px to the left. */
   .panel.car-panel {
     overflow: hidden;
+    overflow: clip;
   }
 
   .panel h2 {

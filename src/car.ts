@@ -348,8 +348,12 @@ export const withCar = <T extends Constructor<Controlled>>(Base: T) =>
       const targetId = this.targetId(s, at.chargeMode);
       const target = targetId ? Number(this.shown(targetId)) : NaN;
       const goal = Number.isFinite(target) ? (target >= 100 ? t.car.etaFull : formatPercent(target)) : undefined;
+      // The house heats the car from the grid above the target (attribute topeni_boost of wallbox.step; uživatel 23. 12. 2026:
+      // „Q19 Ano klimatizuju a chci aby to nahrivalo ze site“), so „charged, nothing next“ would not be true.
+      const heating = at.chargeMode === "Auto" && entityState(this.hass, s.entities.wallbox.step)?.attributes?.topeni_boost === true;
       let next: string;
-      if (model.carLink === "disconnected") next = i.nextDisconnected(t.chargeModes[at.chargeMode ?? ""] ?? t.boostOptions.off);
+      if (heating && model.carLink !== "disconnected") next = i.nextAutoHeating;
+      else if (model.carLink === "disconnected") next = i.nextDisconnected(t.chargeModes[at.chargeMode ?? ""] ?? t.boostOptions.off);
       else if (Number.isFinite(target) && target < 100 && soc !== undefined && soc >= target) next = i.nextDone;
       else if (at.manualBoost) next = Number.isFinite(target) && target < 100 ? i.nextBoost(goal!) : i.nextBoostFull;
       else if (at.chargeMode === "Auto" && at.shadow) next = i.nextShadow;
