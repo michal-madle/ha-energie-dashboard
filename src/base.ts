@@ -2,7 +2,7 @@
 import { html } from "lit";
 import type { PropertyValues, TemplateResult } from "lit";
 import { normalizeConfig } from "./config";
-import { isOn } from "./model";
+import { batteryReserve, isOn } from "./model";
 import type { FlowModel, SourceText } from "./model";
 import type { DashboardConfig, HomeAssistant, Settings } from "./types";
 import { entityState, readEnergy, readNumber, useFormat } from "./utils";
@@ -258,16 +258,11 @@ export class CardBase extends LitElement {
     return { ...v, house };
   }
 
-  /** Battery reserve in %: 100 − the inverter's depth of discharge (on-grid); the configured number only when the inverter does not report it. */
   batteryReserve(s: Settings): number {
-    const depth = readNumber(this.hass, s.entities.battery.depth_of_discharge);
-    return depth !== undefined && depth >= 0 && depth <= 100 ? 100 - depth : s.num.battery.reserve;
+    return batteryReserve(this.hass, s);
   }
 
-  /**
-   * The level in % at which the battery discharges no further: the inverter stops a little above the reserve and does not
-   * start again for a small load (uživatel 23. 12. 2026: „u vybijeni uz se jako vybita chova treba 52% kdyz je limit 50%“).
-   */
+  /** The level in % at which the estimates take the battery as empty: the inverter may stop anywhere up to `battery.reserve_margin` above the reserve. */
   batteryEmpty(s: Settings): number {
     return this.batteryReserve(s) + s.num.battery.reserve_margin;
   }

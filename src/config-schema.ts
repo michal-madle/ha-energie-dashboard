@@ -73,8 +73,9 @@ const range = (value: number, min: number, max: number, what: string, integer = 
 export const NUMBERS: { [Section in keyof NumberSettings]: { [Key in keyof NumberSettings[Section]]: Range } } = {
   battery: {
     reserve: range(20, 0, 100, "% battery reserve"),
-    reserve_margin: range(2, 0, 20, "% above the reserve from which the battery discharges no further (it counts as on its reserve)"),
-    full: range(98, 50, 100, "% from which the battery counts as full (it need not charge any further)"),
+    reserve_margin: range(2, 0, 20, "% above the reserve up to which a battery that no longer discharges counts as on its reserve"),
+    full: range(97, 50, 100, "% from which a battery that no longer charges counts as full"),
+    rest_power: range(50, 0, 1000, "W, a battery that charges or discharges less than this rests (full, on its reserve)"),
     capacity: range(11.2, 0.1, 1000, "kWh usable capacity (time estimates, equivalent cycles, load in C)"),
     imbalance_good: range(15, 0, 1000, "mV cell imbalance up to which it is called excellent"),
     imbalance_warn: range(30, 0, 1000, "mV cell imbalance up to which it is called good (above it needs attention)"),

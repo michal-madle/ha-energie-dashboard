@@ -33,8 +33,9 @@ battery:
   state_of_charge: sensor.goodwe_battery_state_of_charge  # nabití baterie (%)
   depth_of_discharge: number.goodwe_depth_of_discharge_on_grid  # hloubka vybití ze střídače (%); rezerva = 100 − hodnota (80 % → rezerva 20 %)
   reserve: 20                                           # % rezerva baterie, jen když střídač hloubku vybití nehlásí (pod ní je výplň dlaždice Baterie oranžová)
-  reserve_margin: 2                                     # % nad rezervou, od kterých se baterie už nevybíjí (střídač se zastaví kousek nad limitem): platí jako „na rezervě“
-  full: 98                                              # % od kterého je baterie plná (kousek pod 100 % už se nemusí dobíjet; důvod „baterie plná“ za „Přebytek jde do sítě“)
+  reserve_margin: 2                                     # % nad rezervou, do kterých je baterie, která se už nevybíjí, „na rezervě“ (střídač se zastaví kousek nad limitem)
+  full: 97                                              # % od kterých je baterie, která se už nenabíjí, plná (důvod „baterie plná“ za „Přebytek jde do sítě“)
+  rest_power: 50                                        # W, pod nimi baterie stojí (už se nenabíjí ani nevybíjí): pro „plná“ a „na rezervě“
   # Detail baterie (klepnutí na dlaždici Baterie → Detail baterie); všechno je volitelné, bez entity je hodnota „––“
   state_of_health: sensor.goodwe_battery_state_of_health  # zdraví baterie SOH (%)
   voltage: sensor.goodwe_battery_voltage                # napětí baterie (V)
@@ -166,7 +167,7 @@ wallbox:
   mode: input_select.nabijeni_auta_rezim                # režim Přetoky / Auto / Boost (pomocník HA); bez klíče přepínač Přetoky | Boost na boost
   target_auto: input_number.nabijeni_auta_cil_auto      # „Nabít do“ v režimu Auto (% auta); značka na měřiči pod 100
   target_boost: input_number.nabijeni_auta_cil_boost    # „Nabít do“ v Boostu (% auta)
-  step: sensor.nabijeni_auta_krok                       # kde je pravidlo Auto (kód); atribut posledni_konec „kód|čas“
+  step: sensor.nabijeni_auta_krok                       # kde je pravidlo Auto (kód); atribut posledni_konec „kód|čas“, zimni_boost = Boost nekončí na dně baterie ani bez slunce
   priority: input_boolean.nabijeni_auta_prednost        # přednost auta před vodou (pravidlo Auto)
   shadow: input_boolean.nabijeni_auta_stin              # stínový provoz pravidla Auto: dokud je zapnutý, karta volbu Auto nenabízí
   last_end: input_text.nabijeni_auta_posledni_konec     # proč a kdy skončil Boost; z jeho historie je časová osa dne v (i)

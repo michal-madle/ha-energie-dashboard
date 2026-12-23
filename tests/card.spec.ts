@@ -148,7 +148,7 @@ test.describe("konfigurace (CURRENT_SPEC.md, Konfigurace)", () => {
       const bare = structuredClone(config);
       for (const key of ["titles", "flows", "scale", "ui", "colors", "water"]) delete bare[key];
       for (const [section, keys] of Object.entries({
-        battery: ["reserve", "reserve_margin", "full"], car: ["image_scale"],
+        battery: ["reserve", "reserve_margin", "full", "rest_power"], car: ["image_scale"],
         wallbox: ["phases", "power_min", "power_max", "power_step", "start_min", "start_max", "boost_grace"],
         boiler: ["show", "target_min", "target_max", "target_step", "hold_minutes", "hot_margin"],
         tank: ["temp_min", "temp_max", "temp_step"],
@@ -317,7 +317,8 @@ test.describe("toky energie (CURRENT_SPEC.md, Karta Elektřina = Sankey)", () =>
           // The edges of the plot count as lines: the first and the last cell may be cut by the edge.
           // The plot ends where the horizontal lines end (the strip to the right of it holds the labels of the values).
           const edge = Math.max(0, ...lines.filter((line) => line.getAttribute("y1") === line.getAttribute("y2")).map((line) => Number(line.getAttribute("x2"))));
-          const xs = [...new Set([0, edge, ...lines.filter((line) => line.getAttribute("x1") === line.getAttribute("x2")).map((line) => Number(line.getAttribute("x1")))])].sort((a, b) => a - b);
+          // The plot of Slunce starts 2 units from the edge: its first line is the edge, not a division of its own.
+          const xs = [...new Set([0, edge, ...lines.filter((line) => line.getAttribute("x1") === line.getAttribute("x2")).map((line) => Number(line.getAttribute("x1"))).map((x) => (x <= 2 ? 0 : x))])].sort((a, b) => a - b);
           const ys = [...new Set(lines.filter((line) => line.getAttribute("y1") === line.getAttribute("y2")).map((line) => Number(line.getAttribute("y1"))))].sort((a, b) => a - b);
           const median = (values: number[]) => {
             const gaps = values.slice(1).map((value, i) => value - values[i]).sort((a, b) => a - b);
@@ -582,7 +583,7 @@ test.describe("toky energie (CURRENT_SPEC.md, Karta Elektřina = Sankey)", () =>
       await expect(pop).not.toContainText("pod rezervou");
       await page.keyboard.press("Escape");
     });
-    await test.step("střídač se zastaví kousek nad rezervou: do rezervy + 2 % je baterie na rezervě a odhad výdrže není (uživatel 23. 12. 2026)", async () => {
+    await test.step("na rezervě = nejvýš rezerva + 2 % a už se nevybíjí (uživatel 23. 12. 2026)", async () => {
       await open(page, "full");
       await update(page, { "sensor.goodwe_battery_state_of_charge": "23" });
       expect((await tile(page, "bat")).style).not.toContain("var(--ed-warning)");
@@ -590,14 +591,20 @@ test.describe("toky energie (CURRENT_SPEC.md, Karta Elektřina = Sankey)", () =>
       const pop = popup(page, "Baterie");
       await expect(pop).toContainText("Vydrží asi 20 min");
       await expect(pop).not.toContainText("na rezervě");
-      await update(page, { "sensor.goodwe_battery_state_of_charge": "22" });
+      await update(page, { "sensor.goodwe_battery_state_of_charge": "22" }); // 22 %, ale vybíjí 351 W
+      await expect(pop).toContainText("vybíjí 351 W");
+      await expect(pop).not.toContainText("na rezervě");
+      await update(page, { "sensor.goodwe_battery_power": "-8" }); // zastavila se
       await expect(pop).toContainText("na rezervě");
       await expect(pop).not.toContainText("Vydrží");
-      await page.keyboard.press("Escape");
-      expect((await tile(page, "bat")).style).toContain("var(--ed-warning)");
       await update(page, { "number.goodwe_depth_of_discharge_on_grid": "50", "sensor.goodwe_battery_state_of_charge": "53" });
-      expect((await tile(page, "bat")).style).not.toContain("var(--ed-warning)");
+      await expect(pop).not.toContainText("na rezervě");
       await update(page, { "sensor.goodwe_battery_state_of_charge": "52" });
+      await expect(pop).toContainText("na rezervě");
+      // Pod rezervou (bez sítě) je na rezervě, i když vybíjí.
+      await update(page, { "sensor.goodwe_battery_state_of_charge": "45", "sensor.goodwe_battery_power": "351" });
+      await expect(pop).toContainText("na rezervě");
+      await page.keyboard.press("Escape");
       expect((await tile(page, "bat")).style).toContain("var(--ed-warning)");
     });
     await test.step("rezerva baterie se bere z nastavení střídače (100 − hloubka vybití), jinak z battery.reserve", async () => {
@@ -1262,6 +1269,21 @@ test.describe("karty auto a teplá voda (CURRENT_SPEC.md, Auto, Wallbox, Bojler,
       await update(page, { "input_number.nabijeni_auta_cil_boost": "100.0" });
       await expect(page.locator("ed-sheet .car-info")).toContainText("Boost skončí, až auto přestane brát.");
     });
+    await test.step("Boost domu: mimo zimu končí i na dně baterie a bez slunce, zimní ne; čekání na rezervu (uživatel 23. 12. 2026: „Q15 oprav“)", async () => {
+      await open(page, "full");
+      const step = (state: string, zimni_boost: boolean) => update(page, { "input_select.nabijeni_auta_rezim": "Auto", "sensor.nabijeni_auta_krok": { state, attributes: { posledni_konec: "", zimni_boost } } });
+      await update(page, { "sensor.vin_stav_nabiti_predikce_integrace": "50", "sensor.wallbox_charge_status": "Charging", "switch.wallbox_boost": "on" });
+      await step("nabiji", false);
+      await page.getByRole("button", { name: /BMW i3, Co se děje s autem/ }).click();
+      const info = page.locator("ed-sheet .car-info");
+      await expect(info).toContainText("při poklesu baterie domu na dno, nebo když slunce nestačí");
+      await step("nabiji", true);
+      await expect(info).toContainText("nebo když auto přestane brát. V zimě kvůli baterii domu ani slunci nekončí.");
+      await expect(info).not.toContainText("na dno");
+      await update(page, { "sensor.wallbox_charge_status": "Waiting", "switch.wallbox_boost": "off" });
+      await step("ceka_rezervu", false);
+      await expect(info).toContainText("Dům zapne nabíjení sám, až bude baterie domu na rezervě, nejpozději v nastavený čas.");
+    });
     await test.step("zvolený segment: tmavě šedý #636366 s bílým popiskem, světle bílý s černým (Q289)", async () => {
       const colors = async () => page.evaluate(() => {
         const seg = document.querySelector("ha-energie-dashboard")!.shadowRoot!.querySelector("ed-segmented")!.shadowRoot!;
@@ -1332,11 +1354,16 @@ test.describe("karty auto a teplá voda (CURRENT_SPEC.md, Auto, Wallbox, Bojler,
       // Full battery, the surplus to the grid, the boiler at its target, the car charges.
       await update(page, { "sensor.goodwe_battery_power": "0", "sensor.goodwe_battery_state_of_charge": "100", "sensor.tuv_power_total": "0", "sensor.tuv_temperature": "59", "sensor.goodwe_house_consumption": "4800", "sensor.goodwe_meter_active_power_total": "2000" });
       await expect(stateLine(page, 0)).toHaveText("Přebytek jde do sítě · baterie plná");
-      // Full from 98 % (uživatel 23. 12. 2026): it stops a little below 100 % and does not charge any further.
-      await update(page, { "sensor.goodwe_battery_state_of_charge": "97" });
+      // Full = 97 % or more and no longer charging (uživatel 23. 12. 2026); a resting battery takes up to 50 W.
+      await update(page, { "sensor.goodwe_battery_state_of_charge": "96" });
       await expect(stateLine(page, 0)).toHaveText("Přebytek jde do sítě");
-      await update(page, { "sensor.goodwe_battery_state_of_charge": "98" });
+      await update(page, { "sensor.goodwe_battery_state_of_charge": "97" });
       await expect(stateLine(page, 0)).toHaveText("Přebytek jde do sítě · baterie plná");
+      await update(page, { "sensor.goodwe_battery_state_of_charge": "99", "sensor.goodwe_battery_power": "-700" });
+      await expect(stateLine(page, 0)).not.toContainText("baterie plná");
+      await update(page, { "sensor.goodwe_battery_power": "-25" });
+      await expect(stateLine(page, 0)).toHaveText("Přebytek jde do sítě · baterie plná");
+      await update(page, { "sensor.goodwe_battery_power": "0" });
       await expect(stateLine(page, 2)).toHaveText("Bez ohřevu · nahřáto");
       await update(page, { "sensor.tuv_temperature": "45" });
       await expect(stateLine(page, 2)).toHaveText("Bez ohřevu");
@@ -2202,7 +2229,7 @@ test.describe("baterie (CURRENT_SPEC.md, Baterie)", () => {
     await expect(pop.locator(".pop-big")).toHaveText("88 %");
     await expect(pop.getByRole("img", { name: "Nabití 88 %, rezerva 20 %" })).toBeVisible();
     // (100 − 88) % z 11,2 kWh při 0,8 kW = 1,68 h, zaokrouhleno na 5 minut.
-    await expect(pop).toContainText("Plná za asi 1 h 25 min");
+    await expect(pop).toContainText("Plná za asi 1 h 15 min");
     await expect(pop).toContainText("Dnes nabito");
     await expect(pop).not.toContainText("Dnes vybito");
     await expect(pop.getByRole("button", { name: "Detail baterie" })).toBeVisible();

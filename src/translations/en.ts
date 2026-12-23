@@ -146,6 +146,8 @@ export const en: Texts = {
       nextBattery: (power: string) => `First the house battery charges; then the car starts once the surplus reaches ${power}. Surplus has no target.`,
       nextAutoWait: "The house starts charging by itself once the house battery, the surplus and the water meet the rule.",
       nextAutoCharging: (goal: string) => `The house ends charging at ${goal}, when the house battery falls to its floor, or when the sun is not enough.`,
+      nextAutoWinter: (goal: string) => `The house ends charging at ${goal}, or when the car stops taking power. In winter it does not end because of the house battery or the sun.`,
+      nextAutoReserve: "The house starts charging by itself once the house battery is at its reserve, at the latest at the set time.",
       nextShadow: "The rule Auto is only on trial: it starts nothing, it only notes when it would charge.",
       nextDone: "Nothing, the car is charged to the target.",
       nextDisconnected: (mode: string) => `After plugging in it charges by the chosen mode (now ${mode}).`,

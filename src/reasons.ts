@@ -49,7 +49,7 @@ export function carReason(read: Read, s: Settings, model: FlowModel, t: Texts, n
   if (!isOn(model.sun, idle)) return t.reasons.noSun;
   // Only the boiler heated from the surplus takes it from the car; its Boost heats from the grid as well.
   if (isOn(model.boil, idle) && read(s.entities.boiler.boost) !== "on") return t.reasons.waterFirst;
-  if (isOn(model.batIn, idle) && (model.soc === undefined || model.soc < s.num.battery.full)) return t.reasons.batteryCharges;
+  if (isOn(model.batIn, idle) && !model.batFull) return t.reasons.batteryCharges;
   // Enough surplus goes to the grid for the lowest charging power, and the car still does not take it (full, own limit).
   if ((model.exp ?? 0) >= s.num.wallbox.power_min) return t.reasons.carNotTaking;
   return t.reasons.littleSurplus;
@@ -83,6 +83,6 @@ export function gridReason(read: Read, s: Settings, model: FlowModel, t: Texts):
   if (model.summary !== t.summary.exportSurplus) return undefined;
   const mode = read(s.entities.battery.operation_mode);
   if (mode && mode !== "general") return t.reasons.inverterMode(t.reasons.inverterModes[mode] ?? mode);
-  if (model.soc !== undefined && model.soc >= s.num.battery.full) return t.reasons.batteryFull;
+  if (model.batFull) return t.reasons.batteryFull;
   return undefined;
 }

@@ -114,7 +114,7 @@ export const withElectricity = <T extends Constructor<Housed>>(Base: T) =>
       const idle = s.num.flows.idle_threshold;
       const link = model.carLink;
       const soc = model.soc;
-      const low = soc !== undefined && soc <= this.batteryEmpty(s);
+      const low = model.batAtReserve;
       const batLevel = (active: boolean): Level | undefined =>
         soc === undefined ? undefined : { f: soc / 100, active, color: low ? "var(--ed-warning)" : "var(--ed-battery)", a1: low ? 0.5 : 0.58 };
       const batText = (discharging: boolean) =>
@@ -288,7 +288,7 @@ export const withElectricity = <T extends Constructor<Housed>>(Base: T) =>
       const p = (watts: number | undefined) => (watts === undefined ? NO_DATA : formatPower(watts, unit));
       const on = (watts: number | undefined) => isOn(watts, idle);
       const soc = model.soc;
-      const low = soc !== undefined && soc <= this.batteryEmpty(s);
+      const low = model.batAtReserve;
       // Each tile of the battery and of the grid opens only its own direction (uživatel 29. 10.).
       const battery = (out: boolean): PopInfo => ({
         title: out ? t.tile.bat : t.tile.batIn,

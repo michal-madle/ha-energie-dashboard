@@ -254,7 +254,7 @@ export const withBattery = <T extends Constructor<CardBase>>(Base: T) =>
       const idle = s.num.flows.idle_threshold;
       const out = tile.key === "bat";
       const soc = model.soc;
-      const low = soc !== undefined && soc <= this.batteryEmpty(s);
+      const low = model.batAtReserve;
       const watts = out ? model.batDis : model.batIn;
       const on = isOn(watts, idle);
       const now = on

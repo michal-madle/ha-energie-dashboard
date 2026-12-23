@@ -353,7 +353,12 @@ export const withCar = <T extends Constructor<Controlled>>(Base: T) =>
       else if (Number.isFinite(target) && target < 100 && soc !== undefined && soc >= target) next = i.nextDone;
       else if (at.manualBoost) next = Number.isFinite(target) && target < 100 ? i.nextBoost(goal!) : i.nextBoostFull;
       else if (at.chargeMode === "Auto" && at.shadow) next = i.nextShadow;
-      else if (at.chargeMode === "Auto") next = at.step === "nabiji" ? i.nextAutoCharging(goal ?? t.car.etaFull) : i.nextAutoWait;
+      else if (at.chargeMode === "Auto" && at.step === "nabiji") {
+        // The Boost of the winter branch does not end at the floor of the house battery nor without the sun (attribute zimni_boost
+        // of wallbox.step, yaml/packages/nabijeni_auta.yaml; uživatel 23. 12. 2026: „Q15 oprav“).
+        const winter = entityState(this.hass, s.entities.wallbox.step)?.attributes?.zimni_boost === true;
+        next = (winter ? i.nextAutoWinter : i.nextAutoCharging)(goal ?? t.car.etaFull);
+      } else if (at.chargeMode === "Auto") next = at.step === "ceka_rezervu" ? i.nextAutoReserve : i.nextAutoWait;
       else {
         // The start of the AZ Router (per phase × phases) when known, otherwise the lowest charging power; the same reasons
         // as the state line come first, so now and next never contradict (dashboard-critic 16. 11. 2026).
@@ -365,7 +370,7 @@ export const withCar = <T extends Constructor<Controlled>>(Base: T) =>
         if (read(w.block_charging) === "on" && read(w.block_by_automation) !== "on") next = i.nextBlocked;
         else if (read(w.block_solar) === "on") next = i.nextSolarBlocked;
         else if (window) next = i.nextWindow(window);
-        else if ((model.soc ?? 0) < s.num.battery.full && model.soc !== undefined) next = i.nextBattery(power);
+        else if (model.soc !== undefined && !model.batFull) next = i.nextBattery(power);
         else next = i.nextSurplus(power);
       }
       const when = end ? (end.today ? formatClock(end.at) : `${formatDayShort(end.at)} ${formatClock(end.at)}`) : undefined;

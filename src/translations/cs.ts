@@ -167,6 +167,8 @@ export const cs = {
       nextBattery: (power: string) => `Nejdřív se nabije baterie domu; pak se auto rozjede, až bude přetok aspoň ${power}. Přetoky nemají cíl.`,
       nextAutoWait: "Dům zapne nabíjení sám, až baterie domu, přebytek a voda splní podmínky pravidla.",
       nextAutoCharging: (goal: string) => `Dům ukončí nabíjení na ${goal}, při poklesu baterie domu na dno, nebo když slunce nestačí.`,
+      nextAutoWinter: (goal: string) => `Dům ukončí nabíjení na ${goal}, nebo když auto přestane brát. V zimě kvůli baterii domu ani slunci nekončí.`,
+      nextAutoReserve: "Dům zapne nabíjení sám, až bude baterie domu na rezervě, nejpozději v nastavený čas.",
       nextShadow: "Pravidlo Auto zatím jen zkouší: nic nezapne, jen zapíše, kdy by nabíjelo.",
       nextDone: "Nic, auto je nabité do cíle.",
       nextDisconnected: (mode: string) => `Po připojení začne nabíjet podle zvoleného režimu (teď ${mode}).`,

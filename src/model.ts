@@ -45,6 +45,9 @@ export interface FlowModel {
   loadShare: Record<LoadSink, Record<Source, number>>;
   flows: Flow[];
   soc?: number;
+  /** Full: from `battery.full` up and no longer charging. On its reserve: up to the reserve + `battery.reserve_margin` and no longer discharging. */
+  batFull: boolean;
+  batAtReserve: boolean;
   carSoc?: number;
   carRange?: number;
   boilTemp?: number;
@@ -67,6 +70,25 @@ export function carLink(status: string | undefined): CarLink {
   if (status === "Waiting") return "connected";
   if (status === "Charging") return "charging";
   return undefined;
+}
+
+/** Battery reserve in %: 100 − the inverter's depth of discharge (on-grid); the configured number only when the inverter does not report it. */
+export function batteryReserve(hass: HomeAssistant | undefined, s: Settings): number {
+  const depth = readNumber(hass, s.entities.battery.depth_of_discharge);
+  return depth !== undefined && depth >= 0 && depth <= 100 ? 100 - depth : s.num.battery.reserve;
+}
+
+/**
+ * The battery stops a little before its limits and rests there (uživatel 23. 12. 2026: „Nabita baterie znamena "baterie je 97+
+ * a už se nenabíjí"“, „Baterie na rezerve znamena "baterie je 52- a už se nevybíjí" (50 je rezerva, v lete 20)“). Below the
+ * reserve it counts as on it even when it discharges (without the grid).
+ */
+export function batteryRest(soc: number | undefined, batIn: number | undefined, batDis: number | undefined, reserve: number, n: NumberSettings["battery"]): Pick<FlowModel, "batFull" | "batAtReserve"> {
+  if (soc === undefined) return { batFull: false, batAtReserve: false };
+  return {
+    batFull: soc >= n.full && (batIn ?? 0) < n.rest_power,
+    batAtReserve: soc < reserve || (soc <= reserve + n.reserve_margin && (batDis ?? 0) < n.rest_power),
+  };
 }
 
 export function buildModel(hass: HomeAssistant | undefined, settings: Settings, t: Texts): FlowModel {
@@ -135,9 +157,11 @@ export function buildModel(hass: HomeAssistant | undefined, settings: Settings, 
     if (parts && parts.sun + parts.bat + parts.grid > 0) loadShare[load] = parts;
   }
 
+  const soc = readNumber(hass, e.battery.state_of_charge);
   const model: FlowModel = {
     sun, batDis, batIn, imp, exp, other, car, boil, share, loadShare, flows,
-    soc: readNumber(hass, e.battery.state_of_charge),
+    soc,
+    ...batteryRest(soc, batIn, batDis, batteryReserve(hass, settings), settings.num.battery),
     carSoc: readNumber(hass, e.car.state_of_charge),
     carRange: readNumber(hass, e.car.range),
     boilTemp: readNumber(hass, e.boiler.temperature),
@@ -157,7 +181,8 @@ export function summarize(m: FlowModel, flows: NumberSettings["flows"], t: Texts
   const sunCovers = on(m.sun) && !on(m.imp) && !on(m.batDis);
   if (sunCovers) {
     let text: string;
-    if ((m.exp ?? 0) > flows.export_notice && !on(m.batIn)) text = t.summary.exportSurplus;
+    // A full battery takes a few watts now and then (up to battery.rest_power): the surplus still goes to the grid.
+    if ((m.exp ?? 0) > flows.export_notice && (!on(m.batIn) || m.batFull)) text = t.summary.exportSurplus;
     else if (on(m.car)) text = t.summary.sunChargesCar(on(m.batIn));
     else if (on(m.batIn)) text = t.summary.sunChargesBattery;
     else text = t.summary.sunCoversHouse;

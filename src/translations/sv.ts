@@ -146,6 +146,8 @@ export const sv: Texts = {
       nextBattery: (power: string) => `Först laddas husbatteriet; sedan startar bilen när överskottet når ${power}. Överskott har inget mål.`,
       nextAutoWait: "Huset startar laddningen själv när husbatteriet, överskottet och vattnet uppfyller regeln.",
       nextAutoCharging: (goal: string) => `Huset avslutar laddningen vid ${goal}, när husbatteriet når sin gräns, eller när solen inte räcker.`,
+      nextAutoWinter: (goal: string) => `Huset avslutar laddningen vid ${goal}, eller när bilen slutar ta emot. På vintern slutar den inte på grund av husbatteriet eller solen.`,
+      nextAutoReserve: "Huset startar laddningen själv när husbatteriet är nere på reserven, senast vid inställd tid.",
       nextShadow: "Regeln Auto testas bara: den startar inget, den noterar bara när den skulle ladda.",
       nextDone: "Inget, bilen är laddad till målet.",
       nextDisconnected: (mode: string) => `Efter anslutning laddar den enligt valt läge (nu ${mode}).`,
